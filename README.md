@@ -171,13 +171,13 @@ E-mail, telefone, LinkedIn, YouTube, Instagram e a bio curta ficam em `src/lib/s
 
 ## Publicar no GitHub Pages (atual)
 
-O site está publicado em https://ctodarealpro.github.io/, a partir do repositório `ctodarealpro/ctodarealpro.github.io`.
+O site está publicado em https://ctodareal.pro/ (domínio ativado em 2026-12-06, com HTTPS obrigatório), a partir do repositório `ctodarealpro/ctodarealpro.github.io`. O endereço https://ctodarealpro.github.io/ redireciona para o domínio.
 
 - A cada push ou merge na branch `main`, o workflow `.github/workflows/deploy.yml` gera e publica o site em menos de 1 minuto. Também dá para rodar manualmente na aba **Actions**.
 - Para mudanças, trabalhe numa branch e abra um pull request. O site só muda depois do merge.
 - O assistente "Pergunte ao CTO" lê `PUBLIC_ASK_CTO_ENDPOINT` e `PUBLIC_TURNSTILE_SITE_KEY` das variáveis do repositório (**Settings > Secrets and variables > Actions > Variables**). Depois de preencher, rode a publicação de novo.
 
-### Apontar o domínio ctodareal.pro (quando for ativar)
+### Como o domínio ctodareal.pro foi apontado (referência)
 
 O DNS do domínio fica na HostGator (cPanel, **Zone Editor**). Hoje o site em `ctodareal.pro` é um site do Canva (IP `103.169.142.0`, via Cloudflare). O e-mail é da HostGator e usa o registro próprio `mail.ctodareal.pro` (`162.241.2.122`), que não muda.
 
@@ -188,7 +188,7 @@ O DNS do domínio fica na HostGator (cPanel, **Zone Editor**). Hoje o site em `c
    `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
    Opcional, IPv6: quatro AAAA de `2606:50c0:8000::153` a `2606:50c0:8003::153`.
 5. **www:** troque `www` por um CNAME para `ctodarealpro.github.io`.
-6. **No repositório:** crie `public/CNAME` com a linha `ctodareal.pro` e faça o merge. Em **Settings > Pages** do repositório, confira o domínio e marque **Enforce HTTPS** quando o certificado ficar pronto (pode levar algumas horas).
+6. **No repositório:** em **Settings > Pages**, preencha **Custom domain** com `ctodareal.pro` e marque **Enforce HTTPS** quando o certificado ficar pronto. Como a publicação é feita pelo GitHub Actions, não é preciso arquivo `CNAME`.
 7. Confira com `dig +short ctodareal.pro`: devem aparecer os quatro IPs do GitHub. A propagação leva até 24 horas.
 8. Depois, desconecte o domínio do site no Canva, para o Canva não tentar renovar certificado dele.
 
