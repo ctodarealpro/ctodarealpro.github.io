@@ -1,7 +1,7 @@
 // Tema escuro do realce de código, com as cores da paleta do site.
 export const ctoDaRealTheme = {
   name: 'cto-da-real',
-  type: 'dark',
+  type: /** @type {const} */ ('dark'),
   colors: {
     'editor.background': '#1C1529',
     'editor.foreground': '#BFEFEE',

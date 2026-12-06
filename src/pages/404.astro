@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+---
+
+<BaseLayout
+  title="Página não encontrada · CTO da Real.PRO"
+  description="A página que você procurou não existe ou mudou de endereço."
+  noindex
+>
+  <section class="container not-found">
+    <SectionLabel size="lg">Erro 404</SectionLabel>
+    <h1 class="serif not-found__title">Essa página <em>não existe.</em></h1>
+    <p class="not-found__text">O endereço pode ter mudado ou ter sido digitado errado. Siga por um destes caminhos:</p>
+    <div class="not-found__actions">
+      <Button href="/" size="lg">Voltar para o início</Button>
+      <Button href="/blog/" variant="outline" size="lg">Ler o blog</Button>
+      <Button href="/podcast/" variant="outline" size="lg">Ouvir o podcast</Button>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-top: 120px;
+    padding-bottom: 140px;
+  }
+
+  .not-found__title {
+    max-width: 820px;
+    font-size: clamp(52px, 6.4vw, 92px);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+  }
+
+  .not-found__text {
+    margin: 32px 0 0;
+    max-width: 560px;
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 40px;
+  }
+
+  @media (max-width: 480px) {
+    .not-found {
+      padding-top: 72px;
+      padding-bottom: 96px;
+    }
+  }
+</style>

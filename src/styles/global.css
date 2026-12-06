@@ -82,7 +82,7 @@ h3 {
   z-index: 100;
   background: var(--text);
   color: var(--bg);
-  padding: 12px 18px;
+  padding: 13px 18px;
   border-radius: var(--radius-pill);
   font-weight: 600;
 }
@@ -135,6 +135,14 @@ em.accent {
   font-size: 15px;
   border-bottom: 1px solid var(--accent);
   padding-bottom: 4px;
+  position: relative;
+}
+
+/* Área de toque de 44px sem mudar o visual */
+.link-underline::after {
+  content: '';
+  position: absolute;
+  inset: -12px -6px -10px;
 }
 
 /* Placeholder de imagem do design */

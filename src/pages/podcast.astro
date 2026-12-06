@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PodcastIntro from '../components/PodcastIntro.astro';
+import EpisodeList from '../components/EpisodeList.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+
+const episodes = (await getCollection('episodes')).sort((a, b) => a.data.number - b.data.number);
+---
+
+<BaseLayout
+  title="Podcast A Real Missão do CTO · CTO da Real.PRO"
+  description="Conversas reais com quem lidera tecnologia de verdade. Entrevistas sobre liderança, estratégia e os bastidores da cadeira de CTO."
+  current="podcast"
+  contactHref="#contato"
+>
+  <section class="podcast" aria-labelledby="podcast-titulo">
+    <div class="container podcast__inner">
+      <div class="podcast__intro">
+        <PodcastIntro headingLevel="h1" headingId="podcast-titulo" />
+      </div>
+      <div class="podcast__episodes">
+        <h2 class="sr-only">Episódios</h2>
+        <EpisodeList episodes={episodes} detailed />
+      </div>
+    </div>
+  </section>
+  <div class="spacer"></div>
+  <ContactBlock />
+</BaseLayout>
+
+<style>
+  .podcast {
+    background: var(--surface);
+  }
+
+  .podcast__inner {
+    padding-top: 104px;
+    padding-bottom: 104px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px;
+  }
+
+  .podcast__intro {
+    flex: 1 1 380px;
+    min-width: 0;
+  }
+
+  .podcast__episodes {
+    flex: 1.3 1 480px;
+    min-width: 0;
+  }
+
+  .spacer {
+    height: 96px;
+  }
+
+  @media (max-width: 480px) {
+    .podcast__inner {
+      padding-top: 64px;
+      padding-bottom: 80px;
+    }
+    .spacer {
+      height: 72px;
+    }
+  }
+</style>
