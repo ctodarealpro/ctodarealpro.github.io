@@ -1,46 +1,51 @@
 ---
-import type { CollectionEntry } from 'astro:content';
 import { formatDate } from '../lib/blog';
+import { episodeHref, formatMinutes, pad2, type Episode } from '../lib/episodes';
 
 type Props = {
-  episodes: CollectionEntry<'episodes'>[];
-  /** Mostra data e resumo quando existirem (página /podcast/). */
+  episodes: Episode[];
+  /** Mostra data, duração e resumo (página /podcast/). */
   detailed?: boolean;
+  /** Nível dos nomes dos convidados na hierarquia de títulos. */
+  headingLevel?: 'h3' | 'h4' | 'div';
   class?: string;
 };
 
-const { episodes, detailed = false, class: className } = Astro.props;
-const pad = (n: number) => String(n).padStart(2, '0');
+const { episodes, detailed = false, headingLevel: Name = 'div', class: className } = Astro.props;
 ---
 
 <ol class:list={['episodes', className]}>
   {
-    episodes.map(({ data }) => (
-      <li class="episode">
-        <span class="episode__n" aria-hidden="true">
-          {pad(data.number)}
-        </span>
-        <div class="episode__info">
-          <div class="episode__guest">{data.guest}</div>
-          <div class="episode__role">{data.role}</div>
-          {detailed && data.date && (
-            <div class="episode__role">
-              <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
-            </div>
-          )}
-          {detailed && data.summary && <p class="episode__summary">{data.summary}</p>}
-        </div>
-        <a
-          href={data.youtubeUrl}
-          class="episode__play"
-          aria-label={`Ouvir episódio ${pad(data.number)}, com ${data.guest}`}
-        >
-          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
-            <path d="M4 2.5v11l9-5.5z" />
-          </svg>
-        </a>
-      </li>
-    ))
+    episodes.map((ep) => {
+      const { data } = ep;
+      const href = episodeHref(ep);
+      return (
+        <li class="episode">
+          <span class="episode__n" aria-hidden="true">
+            {pad2(data.number)}
+          </span>
+          <div class="episode__info">
+            <Name class="episode__guest">
+              <a href={href}>{data.guest}</a>
+            </Name>
+            <div class="episode__role">{data.role}</div>
+            {detailed && (data.date || data.duration) && (
+              <div class="episode__role">
+                {data.date && <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>}
+                {data.date && data.duration && ' · '}
+                {data.duration && formatMinutes(data.duration)}
+              </div>
+            )}
+            {detailed && data.summary && <p class="episode__summary">{data.summary}</p>}
+          </div>
+          <a href={href} class="episode__play" aria-label={`Ouvir episódio ${pad2(data.number)}, com ${data.guest}`}>
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+              <path d="M4 2.5v11l9-5.5z" />
+            </svg>
+          </a>
+        </li>
+      );
+    })
   }
 </ol>
 
@@ -76,8 +81,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   .episode__guest {
+    margin: 0;
+    font-family: var(--font-sans);
     font-size: 18px;
     font-weight: 500;
+  }
+
+  .episode__guest a {
+    display: inline-block;
+    padding: 12px 0;
+    margin: -12px 0;
   }
 
   .episode__role {

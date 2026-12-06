@@ -22,14 +22,23 @@ const blog = defineCollection({
 
 const episodes = defineCollection({
   loader: glob({ base: './src/content/episodes', pattern: '**/*.md' }),
-  schema: z.object({
-    number: z.number().int().positive(),
-    guest: z.string(),
-    role: z.string(),
-    youtubeUrl: z.url(),
-    date: z.coerce.date().optional(),
-    summary: z.string().optional(),
-  }),
+  // O nome do arquivo vira o endereço: /podcast/<nome-do-arquivo>/
+  schema: ({ image }) =>
+    z.object({
+      number: z.number().int().positive(),
+      title: z.string(),
+      guest: z.string(),
+      role: z.string(),
+      youtubeUrl: z.url(),
+      spotifyUrl: z.url().optional(),
+      cover: image().optional(),
+      date: z.coerce.date().optional(),
+      /** Duração em segundos */
+      duration: z.number().int().positive().optional(),
+      guestUrl: z.url().optional(),
+      summary: z.string().optional(),
+      chapters: z.array(z.object({ start: z.number().int().nonnegative(), title: z.string() })).default([]),
+    }),
 });
 
 export const collections = { blog, episodes };

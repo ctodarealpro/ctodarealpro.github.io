@@ -1,0 +1,359 @@
+---
+import { getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
+import SectionLabel from '../../components/SectionLabel.astro';
+import EpisodeList from '../../components/EpisodeList.astro';
+import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
+import ContactBlock from '../../components/ContactBlock.astro';
+import { formatDate } from '../../lib/blog';
+import {
+  getEpisodes,
+  episodeHref,
+  youtubeId,
+  formatMinutes,
+  formatTimestamp,
+  isoDuration,
+  pad2,
+  type Episode,
+} from '../../lib/episodes';
+import { SITE } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const episodes = await getEpisodes();
+  return episodes.map((episode) => ({
+    params: { slug: episode.id },
+    props: { episode, others: episodes.filter((e) => e.id !== episode.id) },
+  }));
+}
+
+type Props = { episode: Episode; others: Episode[] };
+const { episode, others } = Astro.props;
+const { data } = episode;
+const { Content } = await render(episode);
+
+const videoId = youtubeId(data.youtubeUrl);
+const url = new URL(episodeHref(episode), Astro.site).href;
+const n = pad2(data.number);
+const pageTitle = `${data.title} · Podcast A Real Missão do CTO`;
+const description = data.summary ?? `Episódio ${n} do podcast A Real Missão do CTO, com ${data.guest}, ${data.role}.`;
+
+const thumbnail = data.cover
+  ? new URL((await getImage({ src: data.cover, width: 1280, format: 'jpg' })).src, Astro.site).href
+  : videoId
+    ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
+    : undefined;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'PodcastEpisode',
+      '@id': `${url}#episodio`,
+      url,
+      name: data.title,
+      episodeNumber: data.number,
+      description,
+      datePublished: data.date?.toISOString().slice(0, 10),
+      timeRequired: data.duration ? isoDuration(data.duration) : undefined,
+      inLanguage: 'pt-BR',
+      image: thumbnail,
+      partOfSeason: { '@type': 'PodcastSeason', seasonNumber: 1 },
+      partOfSeries: {
+        '@type': 'PodcastSeries',
+        name: 'A Real Missão do CTO',
+        url: new URL('/podcast/', Astro.site).href,
+        sameAs: [SITE.youtube, SITE.spotify],
+      },
+      actor: [
+        { '@type': 'Person', name: SITE.author, url: SITE.url },
+        { '@type': 'Person', name: data.guest, jobTitle: data.role, ...(data.guestUrl ? { sameAs: [data.guestUrl] } : {}) },
+      ],
+      sameAs: [data.youtubeUrl, data.spotifyUrl].filter(Boolean),
+      associatedMedia: { '@id': `${url}#video` },
+    },
+    videoId && {
+      '@type': 'VideoObject',
+      '@id': `${url}#video`,
+      name: data.title,
+      description,
+      thumbnailUrl: thumbnail,
+      uploadDate: data.date?.toISOString(),
+      duration: data.duration ? isoDuration(data.duration) : undefined,
+      contentUrl: data.youtubeUrl,
+      embedUrl: `https://www.youtube.com/embed/${videoId}`,
+      inLanguage: 'pt-BR',
+      hasPart: data.chapters.map((c, i) => ({
+        '@type': 'Clip',
+        name: c.title,
+        startOffset: c.start,
+        endOffset: data.chapters[i + 1]?.start ?? data.duration,
+        url: `${data.youtubeUrl}&t=${c.start}`,
+      })),
+    },
+  ].filter(Boolean),
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={description}
+  image={data.cover}
+  imageAlt={`Capa do episódio ${n}: ${data.guest}`}
+  type="article"
+  current="podcast"
+  contactHref="#contato"
+  publishedTime={data.date}
+  jsonLd={jsonLd}
+>
+  <div class="container ep-top">
+    <a href="/podcast/" class="ep-top__back">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        ><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg
+      >
+      Todos os episódios
+    </a>
+    <span class="ep-top__crumb">Podcast · Temporada 1</span>
+  </div>
+
+  <article>
+    <header class="ep-head">
+      <span class="tag-label">Episódio {n}</span>
+      <h1 class="serif ep-head__title">{data.title}</h1>
+      {data.summary && <p class="ep-head__desc">{data.summary}</p>}
+      <div class="ep-head__meta">
+        <div>
+          <div class="ep-head__guest">
+            {data.guestUrl ? <a href={data.guestUrl}>{data.guest}</a> : data.guest}
+          </div>
+          <div class="ep-head__info">
+            {data.role}
+            {data.date && (
+              <>
+                {' · '}
+                <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
+              </>
+            )}
+            {data.duration && ` · ${formatMinutes(data.duration)}`}
+          </div>
+        </div>
+        <div class="ep-head__actions">
+          {
+            data.spotifyUrl && (
+              <Button href={data.spotifyUrl} size="md">
+                Ouvir no Spotify
+              </Button>
+            )
+          }
+          <Button href={data.youtubeUrl} variant="outline">Assistir no YouTube</Button>
+        </div>
+      </div>
+    </header>
+
+    <div class="ep-video">
+      {
+        videoId ? (
+          <YouTubeEmbed id={videoId} title={data.title} cover={data.cover} />
+        ) : (
+          <div class="img-placeholder ep-video__placeholder">[Vídeo do episódio]</div>
+        )
+      }
+    </div>
+
+    <div class="prose">
+      <h2>Sobre o episódio</h2>
+      <Content />
+
+      {
+        data.chapters.length > 0 && (
+          <>
+            <h2>Capítulos</h2>
+            <ol class="chapters">
+              {data.chapters.map((c) => (
+                <li>
+                  <a href={`${data.youtubeUrl}&t=${c.start}s`} data-yt-start={c.start}>
+                    <span class="chapters__time">{formatTimestamp(c.start)}</span>
+                    <span>{c.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </>
+        )
+      }
+    </div>
+  </article>
+
+  <section class="container more" aria-labelledby="mais-episodios">
+    <SectionLabel as="h2" id="mais-episodios">Mais episódios</SectionLabel>
+    <EpisodeList episodes={others} headingLevel="h3" />
+  </section>
+
+  <ContactBlock />
+</BaseLayout>
+
+<style>
+  .ep-top {
+    padding-top: 48px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .ep-top__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-2);
+  }
+
+  .ep-top__crumb {
+    font-family: var(--font-label);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .ep-head {
+    max-width: calc(880px + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: 56px var(--gutter);
+  }
+
+  .ep-head__title {
+    margin-top: 20px;
+    font-size: clamp(44px, 5.6vw, 80px);
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+  }
+
+  .ep-head__desc {
+    margin: 28px 0 0;
+    font-size: 22px;
+    line-height: 1.55;
+    color: var(--text-2);
+  }
+
+  .ep-head__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+
+  .ep-head__guest {
+    font-weight: 600;
+    font-size: 16px;
+  }
+
+  .ep-head__guest a {
+    border-bottom: 1px solid var(--accent);
+  }
+
+  .ep-head__info {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .ep-head__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .ep-video {
+    max-width: calc(1040px + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+
+  .ep-video__placeholder {
+    aspect-ratio: 16 / 9;
+    border-radius: 24px;
+  }
+
+  .chapters {
+    list-style: none;
+    margin: 0 0 28px;
+    padding: 0;
+    font-size: 17px;
+  }
+
+  .chapters li {
+    margin: 0;
+    border-top: 1px solid var(--border-2);
+  }
+
+  .chapters li:last-child {
+    border-bottom: 1px solid var(--border-2);
+  }
+
+  .prose .chapters a {
+    display: flex;
+    gap: 20px;
+    align-items: baseline;
+    padding: 12px 0;
+    min-height: 44px;
+    border-bottom: 0;
+    color: var(--text-body);
+  }
+
+  .prose .chapters a:hover {
+    color: var(--accent-hover);
+  }
+
+  .chapters__time {
+    flex-shrink: 0;
+    width: 64px;
+    font-family: var(--font-label);
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: 0.06em;
+    color: var(--teal);
+  }
+
+  .more {
+    padding-top: 64px;
+    padding-bottom: 104px;
+  }
+
+  .more :global(.episodes) {
+    margin-top: 32px;
+  }
+
+  @media (max-width: 480px) {
+    .ep-head {
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+    .ep-head__title {
+      font-size: 38px;
+    }
+    .ep-head__desc {
+      font-size: 19px;
+    }
+  }
+</style>

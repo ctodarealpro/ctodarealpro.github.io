@@ -10,6 +10,7 @@ export const SITE = {
   linkedin: 'https://www.linkedin.com/in/marco-aurelio-cevey',
   youtube: 'https://www.youtube.com/@ctodareal',
   instagram: 'https://www.instagram.com/marco.ctodareal',
+  spotify: 'https://open.spotify.com/show/6T0zxnILMPg3F0Q5ARYKog',
   bio: 'Cofundador da YouDeserve, conselheiro no ecossistema de inovação de Lages e criador do podcast A Real Missão do CTO.',
 } as const;
 

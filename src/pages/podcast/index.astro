@@ -1,11 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PodcastIntro from '../components/PodcastIntro.astro';
-import EpisodeList from '../components/EpisodeList.astro';
-import ContactBlock from '../components/ContactBlock.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PodcastIntro from '../../components/PodcastIntro.astro';
+import EpisodeList from '../../components/EpisodeList.astro';
+import { getEpisodes } from '../../lib/episodes';
+import ContactBlock from '../../components/ContactBlock.astro';
 
-const episodes = (await getCollection('episodes')).sort((a, b) => a.data.number - b.data.number);
+const episodes = await getEpisodes();
 ---
 
 <BaseLayout
@@ -21,7 +21,7 @@ const episodes = (await getCollection('episodes')).sort((a, b) => a.data.number 
       </div>
       <div class="podcast__episodes">
         <h2 class="sr-only">Episódios</h2>
-        <EpisodeList episodes={episodes} detailed />
+        <EpisodeList episodes={episodes} detailed headingLevel="h3" />
       </div>
     </div>
   </section>
