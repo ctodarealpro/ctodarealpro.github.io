@@ -179,19 +179,20 @@ O site está publicado em https://ctodarealpro.github.io/, a partir do repositó
 
 ### Apontar o domínio ctodareal.pro (quando for ativar)
 
-O DNS do domínio fica na HostGator (cPanel, **Zone Editor**). O e-mail usa o registro próprio `mail.ctodareal.pro`, que não muda.
+O DNS do domínio fica na HostGator (cPanel, **Zone Editor**). Hoje o site em `ctodareal.pro` é um site do Canva (IP `103.169.142.0`, via Cloudflare). O e-mail é da HostGator e usa o registro próprio `mail.ctodareal.pro` (`162.241.2.122`), que não muda.
 
-1. **Antes de tudo, proteja o domínio:** no GitHub, em **Settings > Pages** da conta `ctodarealpro` (configurações da conta, não do repositório), adicione `ctodareal.pro` em **Verified domains** e crie o registro TXT que o GitHub pedir. Isso impede outra conta de usar o domínio.
-2. **Webmail e FTP:** hoje `webmail` e `ftp` são CNAME para `ctodareal.pro`. Troque os dois por registros **A** para `103.169.142.0` (o servidor atual da HostGator), senão eles passam a apontar para o GitHub.
-3. **SPF:** no TXT `v=spf1 a mx include:websitewelcome.com ~all`, troque `a` por `ip4:103.169.142.0`. Assim o e-mail continua autorizado do mesmo servidor.
+1. **Antes de tudo, proteja o domínio:** no GitHub, em **Settings > Pages** da conta `ctodarealpro` (configurações da conta, não do repositório), adicione `ctodareal.pro` em **Verified domains** e crie o registro TXT que o GitHub pedir (`_github-pages-challenge-ctodarealpro`). Isso impede outra conta de usar o domínio.
+2. **Webmail e FTP:** hoje `webmail` e `ftp` são CNAME para `ctodareal.pro`, ou seja, apontam para o Canva e não funcionam. Troque os dois por registros **A** para `162.241.2.122` (servidor da HostGator).
+3. **SPF:** no TXT `v=spf1 a mx include:websitewelcome.com ~all`, tire o `a` (ele autoriza o IP do site, que não envia e-mail). Fica `v=spf1 mx include:websitewelcome.com ~all`.
 4. **Domínio principal:** apague o registro A atual de `ctodareal.pro` (`103.169.142.0`) e crie quatro registros A:
    `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
    Opcional, IPv6: quatro AAAA de `2606:50c0:8000::153` a `2606:50c0:8003::153`.
 5. **www:** troque `www` por um CNAME para `ctodarealpro.github.io`.
 6. **No repositório:** crie `public/CNAME` com a linha `ctodareal.pro` e faça o merge. Em **Settings > Pages** do repositório, confira o domínio e marque **Enforce HTTPS** quando o certificado ficar pronto (pode levar algumas horas).
 7. Confira com `dig +short ctodareal.pro`: devem aparecer os quatro IPs do GitHub. A propagação leva até 24 horas.
+8. Depois, desconecte o domínio do site no Canva, para o Canva não tentar renovar certificado dele.
 
-Para voltar atrás, basta restaurar o registro A antigo (`103.169.142.0`) e o `www`.
+Para voltar para o site do Canva, basta restaurar o registro A antigo (`103.169.142.0`) e o `www`.
 
 ## Publicar na Netlify (alternativa)
 
