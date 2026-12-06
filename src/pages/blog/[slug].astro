@@ -8,6 +8,8 @@ import ContactBlock from '../../components/ContactBlock.astro';
 import marco from '../../assets/marco-pb.jpg';
 import { getPosts, formatDate, readingTime, tagHref, type Post } from '../../lib/blog';
 import { SITE } from '../../lib/site';
+import { aiLinks, shareLinks, withUtm } from '../../lib/share';
+import BrandIcon from '../../components/BrandIcon.astro';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -29,8 +31,9 @@ const { Content } = await render(post);
 const minutes = readingTime(post.body);
 const url = new URL(Astro.url.pathname, Astro.site).href;
 
-const shareLinkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
-const shareX = `https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(data.title)}`;
+const summarize = aiLinks(data.title, url, post.id);
+const share = shareLinks(data.title, url, post.id);
+const copyUrl = withUtm(url, 'copy_link', 'share', post.id);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -104,6 +107,22 @@ const jsonLd = {
           </div>
         </div>
       </div>
+
+      <div class="ai-sum">
+        <p class="ai-sum__label" id="resuma-com-ia">Resuma este post com IA:</p>
+        <ul class="ai-sum__list" aria-labelledby="resuma-com-ia">
+          {
+            summarize.map((l) => (
+              <li>
+                <a class={`ai-sum__btn ai-sum__btn--${l.id}`} href={l.href} target="_blank" rel="noopener">
+                  <BrandIcon name={l.id} />
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </header>
 
     <div class="post-cover">
@@ -129,12 +148,28 @@ const jsonLd = {
   </article>
 
   <div class="share">
-    <span class="share__label" id="compartilhar">Compartilhar</span>
+    <span class="share__label" id="compartilhar">Compartilhe este artigo</span>
     <ul class="share__list" aria-labelledby="compartilhar">
-      <li><a class="share__btn" href={shareLinkedIn} target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a class="share__btn" href={shareX} target="_blank" rel="noopener">X</a></li>
+      {
+        share.map((l) => (
+          <li>
+            <a
+              class={`share__btn share__btn--${l.id}`}
+              href={l.href}
+              target={l.href.startsWith('mailto:') ? undefined : '_blank'}
+              rel="noopener"
+              aria-label={l.id === 'gmail' ? 'Compartilhar por e-mail' : `Compartilhar no ${l.label}`}
+              title={l.label}
+            >
+              <BrandIcon name={l.id} size={22} />
+            </a>
+          </li>
+        ))
+      }
       <li>
-        <button type="button" class="share__btn" data-copy-link={url}>Copiar link</button>
+        <button type="button" class="share__btn" data-copy-link={copyUrl} aria-label="Copiar link" title="Copiar link">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg>
+        </button>
       </li>
     </ul>
     <span class="share__status" role="status" aria-live="polite"></span>
@@ -176,13 +211,14 @@ const jsonLd = {
       const status = btn.closest('.share')?.querySelector('.share__status');
       try {
         await navigator.clipboard.writeText(btn.dataset.copyLink ?? location.href);
-        btn.textContent = 'Link copiado';
+        btn.classList.add('is-copied');
         if (status) status.textContent = 'Link copiado para a área de transferência.';
       } catch {
         if (status) status.textContent = 'Não foi possível copiar. Copie o endereço na barra do navegador.';
       }
       setTimeout(() => {
-        btn.textContent = 'Copiar link';
+        btn.classList.remove('is-copied');
+        if (status) status.textContent = '';
       }, 2500);
     });
   });
@@ -329,22 +365,81 @@ const jsonLd = {
   .share__btn {
     display: inline-flex;
     align-items: center;
-    height: 46px;
-    padding: 0 18px;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--border-strong);
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    border: 1.5px solid currentColor;
     background: transparent;
     color: var(--text);
-    font: inherit;
-    font-size: 15px;
     cursor: pointer;
-    transition: border-color 0.15s ease;
+    transition:
+      background-color 0.15s ease,
+      transform 0.15s ease;
   }
 
   .share__btn:hover {
-    border-color: var(--accent-hover);
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    transform: translateY(-1px);
+  }
+
+  .share__btn.is-copied {
+    color: var(--teal);
+  }
+
+  .share__btn--whatsapp { color: #25d366; }
+  .share__btn--linkedin { color: #3b8fe0; }
+  .share__btn--gmail { color: #ea4335; }
+  .share__btn--facebook { color: #4a90f5; }
+
+  /* Resuma com IA */
+  .ai-sum {
+    margin-top: 28px;
+  }
+
+  .ai-sum__label {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 600;
     color: var(--text);
   }
+
+  .ai-sum__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .ai-sum__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    transition:
+      filter 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  .ai-sum__btn:hover {
+    color: #fff;
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+  }
+
+  .ai-sum__btn--chatgpt { background: #0d0d0d; border-color: var(--border-strong); }
+  .ai-sum__btn--gemini { background: #1a73e8; }
+  .ai-sum__btn--grok { background: #000; border-color: var(--border-strong); }
+  .ai-sum__btn--claude { background: #ae5630; }
+  .ai-sum__btn--perplexity { background: #1f5c63; }
 
   .share__status {
     flex-basis: 100%;

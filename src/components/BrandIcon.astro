@@ -1,0 +1,10 @@
+---
+import { brandIcons, type BrandIcon } from '../lib/brand-icons';
+
+type Props = { name: BrandIcon; size?: number };
+const { name, size = 18 } = Astro.props;
+---
+
+<svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+  <path d={brandIcons[name]} fill-rule="evenodd" clip-rule="evenodd"></path>
+</svg>
