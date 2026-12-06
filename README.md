@@ -169,11 +169,35 @@ Botões, links, filtros, ícones e destaques em itálico mudam juntos.
 
 E-mail, telefone, LinkedIn, YouTube, Instagram e a bio curta ficam em `src/lib/site.ts`. O botão "Agendar uma conversa" usa `SCHEDULE_HREF`, no mesmo arquivo. Hoje ele abre o e-mail. Quando houver agenda online, troque o link ali.
 
-## Publicar na Netlify
+## Publicar no GitHub Pages (atual)
+
+O site está publicado em https://ctodarealpro.github.io/, a partir do repositório `ctodarealpro/ctodarealpro.github.io`.
+
+- A cada push ou merge na branch `main`, o workflow `.github/workflows/deploy.yml` gera e publica o site em menos de 1 minuto. Também dá para rodar manualmente na aba **Actions**.
+- Para mudanças, trabalhe numa branch e abra um pull request. O site só muda depois do merge.
+- O assistente "Pergunte ao CTO" lê `PUBLIC_ASK_CTO_ENDPOINT` e `PUBLIC_TURNSTILE_SITE_KEY` das variáveis do repositório (**Settings > Secrets and variables > Actions > Variables**). Depois de preencher, rode a publicação de novo.
+
+### Apontar o domínio ctodareal.pro (quando for ativar)
+
+O DNS do domínio fica na HostGator (cPanel, **Zone Editor**). O e-mail usa o registro próprio `mail.ctodareal.pro`, que não muda.
+
+1. **Antes de tudo, proteja o domínio:** no GitHub, em **Settings > Pages** da conta `ctodarealpro` (configurações da conta, não do repositório), adicione `ctodareal.pro` em **Verified domains** e crie o registro TXT que o GitHub pedir. Isso impede outra conta de usar o domínio.
+2. **Webmail e FTP:** hoje `webmail` e `ftp` são CNAME para `ctodareal.pro`. Troque os dois por registros **A** para `103.169.142.0` (o servidor atual da HostGator), senão eles passam a apontar para o GitHub.
+3. **SPF:** no TXT `v=spf1 a mx include:websitewelcome.com ~all`, troque `a` por `ip4:103.169.142.0`. Assim o e-mail continua autorizado do mesmo servidor.
+4. **Domínio principal:** apague o registro A atual de `ctodareal.pro` (`103.169.142.0`) e crie quatro registros A:
+   `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
+   Opcional, IPv6: quatro AAAA de `2606:50c0:8000::153` a `2606:50c0:8003::153`.
+5. **www:** troque `www` por um CNAME para `ctodarealpro.github.io`.
+6. **No repositório:** crie `public/CNAME` com a linha `ctodareal.pro` e faça o merge. Em **Settings > Pages** do repositório, confira o domínio e marque **Enforce HTTPS** quando o certificado ficar pronto (pode levar algumas horas).
+7. Confira com `dig +short ctodareal.pro`: devem aparecer os quatro IPs do GitHub. A propagação leva até 24 horas.
+
+Para voltar atrás, basta restaurar o registro A antigo (`103.169.142.0`) e o `www`.
+
+## Publicar na Netlify (alternativa)
 
 O arquivo `netlify.toml` já está pronto (build `npm run build`, pasta `dist`).
 
-1. Suba o repositório para o GitHub.
+1. O repositório já está no GitHub.
 2. Na Netlify, clique em **Add new site > Import an existing project** e escolha o repositório.
 3. Confirme as configurações (elas vêm do `netlify.toml`) e publique.
 4. Em **Domain management**, adicione `ctodareal.pro` e siga as instruções de DNS.
