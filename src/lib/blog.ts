@@ -46,3 +46,16 @@ export function readingTime(body: string | undefined): number {
   const words = text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
   return Math.max(1, Math.ceil(words / 200));
 }
+
+/** Quantos posts aparecem na grade de cada página do índice. */
+export const PAGE_SIZE = 9;
+
+/** Separa o post em destaque (o marcado com `featured`, ou o mais recente) dos demais. */
+export function splitFeatured(posts: Post[]): { featured?: Post; rest: Post[] } {
+  const featured = posts.find((p) => p.data.featured) ?? posts[0];
+  return { featured, rest: posts.filter((p) => p !== featured) };
+}
+
+/** Número de páginas do índice (a primeira é /blog/, as outras /blog/pagina/N/). */
+export const pageCount = (rest: Post[]) => Math.max(1, Math.ceil(rest.length / PAGE_SIZE));
+export const pageHref = (n: number) => (n <= 1 ? '/blog/' : `/blog/pagina/${n}/`);

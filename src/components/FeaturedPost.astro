@@ -1,0 +1,124 @@
+---
+import { Image } from 'astro:assets';
+import { formatDate, postHref, readingTime, type Post } from '../lib/blog';
+
+type Props = {
+  /** Sem post, mostra os placeholders do design. */
+  post?: Post;
+};
+
+const { post } = Astro.props;
+const href = post ? postHref(post) : undefined;
+const CoverWrapper = post ? 'a' : 'div';
+---
+
+<section class="container featured" aria-label="Artigo em destaque">
+  <CoverWrapper href={href} class="featured__cover-link" tabindex={post ? '-1' : undefined} aria-hidden={post ? 'true' : undefined}>
+    {
+      post?.data.cover ? (
+        <Image
+          src={post.data.cover}
+          alt={post.data.coverAlt ?? ''}
+          widths={[600, 1000, 1400]}
+          sizes="(max-width: 1000px) 100vw, 640px"
+          class="featured__cover"
+          loading="eager"
+        />
+      ) : (
+        <div class="featured__cover img-placeholder">[Imagem de capa do destaque]</div>
+      )
+    }
+  </CoverWrapper>
+  <div class="featured__text">
+    <span class="tag-label">Em destaque · {post ? post.data.tag : 'Liderança'}</span>
+    <h2 class="serif featured__title">{post ? post.data.title : '[Título do artigo em destaque]'}</h2>
+    <p class="featured__desc">
+      {post ? post.data.description : '[Resumo do artigo em duas ou três linhas, sem repetir o título.]'}
+    </p>
+    <span class="featured__meta">
+      {
+        post ? (
+          <>
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time> ·{' '}
+            {readingTime(post.body)} min de leitura
+          </>
+        ) : (
+          '[Data] · [X] min de leitura'
+        )
+      }
+    </span>
+    {
+      post && (
+        <a href={href} class="link-underline featured__link">
+          Ler o artigo<span class="sr-only">: {post.data.title}</span>
+        </a>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .featured {
+    padding-top: 56px;
+    padding-bottom: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .featured__cover-link {
+    flex: 1.2 1 480px;
+    min-width: 0;
+    display: block;
+  }
+
+  .featured__cover {
+    display: flex;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 24px;
+    border: 1px solid var(--border-2);
+  }
+
+  .featured__text {
+    flex: 1 1 380px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .featured__title {
+    font-size: clamp(40px, 4.4vw, 60px);
+    line-height: 1.05;
+  }
+
+  .featured__desc {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+
+  .featured__meta {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .featured__link {
+    align-self: flex-start;
+  }
+
+  @media (max-width: 480px) {
+    .featured {
+      gap: 32px;
+    }
+    .featured__cover-link,
+    .featured__text {
+      flex-basis: 100%;
+    }
+  }
+</style>

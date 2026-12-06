@@ -1,0 +1,91 @@
+---
+import Button from './Button.astro';
+---
+
+<section class="container newsletter" aria-labelledby="newsletter-titulo">
+  <div class="newsletter__box">
+    <div class="newsletter__text">
+      <h2 id="newsletter-titulo" class="serif newsletter__title">Receba as notas <em>por e-mail</em></h2>
+      <p>Um texto novo quando houver algo útil para compartilhar, sem excesso de mensagens.</p>
+    </div>
+    <!--
+      TODO: integrar a newsletter.
+      O formulário está pronto e acessível, mas ainda não envia nada.
+      Quando escolher o serviço de e-mail, coloque a URL dele no atributo action,
+      ajuste o name do campo se o serviço pedir e remova o onsubmit.
+    -->
+    <form class="newsletter__form" action="#" method="post" onsubmit="return false;">
+      <label for="newsletter-email" class="sr-only">Seu e-mail</label>
+      <input
+        id="newsletter-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+        class="input"
+        placeholder="Seu melhor e-mail"
+      />
+      <Button type="submit">Quero receber</Button>
+    </form>
+  </div>
+</section>
+
+<style>
+  .newsletter {
+    padding-bottom: 96px;
+  }
+
+  .newsletter__box {
+    background: var(--surface);
+    border: 1px solid var(--border-3);
+    border-radius: 28px;
+    padding: clamp(36px, 5vw, 64px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 36px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .newsletter__text {
+    flex: 1 1 380px;
+    min-width: 0;
+  }
+
+  .newsletter__title {
+    font-size: clamp(38px, 4vw, 52px);
+    line-height: 1.05;
+  }
+
+  .newsletter__text p {
+    margin: 16px 0 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+
+  .newsletter__form {
+    flex: 1 1 380px;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .newsletter__form .input {
+    flex: 1 1 220px;
+    height: 52px;
+    padding: 0 18px;
+  }
+
+  .newsletter__form :global(.btn) {
+    height: 52px;
+    padding: 0 24px;
+  }
+
+  @media (max-width: 480px) {
+    .newsletter__form :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>

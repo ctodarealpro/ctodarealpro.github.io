@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogHeader from '../../components/BlogHeader.astro';
+import FeaturedPost from '../../components/FeaturedPost.astro';
+import PostGrid from '../../components/PostGrid.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import Button from '../../components/Button.astro';
+import { getPosts, splitFeatured, pageCount, pageHref, PAGE_SIZE } from '../../lib/blog';
+
+const posts = await getPosts();
+const { featured, rest } = splitFeatured(posts);
+const pages = pageCount(rest);
+const showGrid = posts.length === 0 || rest.length > 0;
+---
+
+<BaseLayout
+  title="Blog · CTO da Real.PRO"
+  description="Notas da cadeira de CTO: textos sobre liderança técnica, estratégia e IA aplicada, escritos a partir do que acontece na prática."
+  current="blog"
+>
+  <BlogHeader />
+  <FeaturedPost post={featured} />
+  {
+    showGrid && (
+      <section class="container listing" aria-label="Artigos">
+        <PostGrid
+          posts={rest.slice(0, PAGE_SIZE)}
+          placeholderTags={['Liderança', 'Estratégia', 'IA na prática', 'Estratégia', 'Liderança', 'IA na prática']}
+        />
+        {pages > 1 && (
+          <div class="listing__more">
+            <Button href={pageHref(2)} variant="outline" class="listing__more-btn">
+              Ver mais artigos
+            </Button>
+          </div>
+        )}
+      </section>
+    )
+  }
+  <Newsletter />
+</BaseLayout>
+
+<style>
+  .listing {
+    padding-top: 24px;
+    padding-bottom: 88px;
+  }
+
+  .listing__more {
+    text-align: center;
+    margin-top: 64px;
+  }
+
+  .listing__more :global(.listing__more-btn) {
+    height: 52px;
+    padding: 0 28px;
+  }
+</style>

@@ -1,0 +1,129 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import { TAGS, tagHref, type Tag } from '../lib/blog';
+
+type Props = {
+  /** Tema ativo. Sem tema, "Todos" fica ativo. */
+  active?: Tag;
+  /** Mostra os filtros como "Todos" ativo mesmo em páginas internas (paginação). */
+  label?: string;
+};
+
+const { active, label = 'Blog' } = Astro.props;
+const filters = [{ label: 'Todos', href: '/blog/', tag: undefined }, ...TAGS.map((t) => ({ label: t, href: tagHref(t), tag: t }))];
+const isCurrentPage = (href: string) => Astro.url.pathname === href;
+---
+
+<section class="container blog-head">
+  <SectionLabel class="blog-head__label">{label}</SectionLabel>
+  <div class="blog-head__row">
+    <h1 class="serif blog-head__title">Notas da <em>cadeira de CTO</em></h1>
+    <p class="blog-head__text">
+      Textos sobre liderança técnica, estratégia e IA aplicada, escritos a partir do que acontece na prática.
+    </p>
+  </div>
+</section>
+
+<nav class="container filters" aria-label="Filtrar por tema">
+  <ul>
+    {
+      filters.map((f) => {
+        const selected = f.tag === active;
+        return (
+          <li>
+            <a
+              href={f.href}
+              class:list={['filter', { 'filter--active': selected }]}
+              aria-current={selected && isCurrentPage(f.href) ? 'page' : selected ? 'true' : undefined}
+            >
+              {f.label}
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</nav>
+
+<style>
+  .blog-head {
+    padding-top: 88px;
+    padding-bottom: 48px;
+  }
+
+  .blog-head :global(.blog-head__label) {
+    margin-bottom: 24px;
+  }
+
+  .blog-head__row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+  }
+
+  .blog-head__title {
+    max-width: 820px;
+    font-size: clamp(56px, 7vw, 104px);
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+
+  .blog-head__text {
+    margin: 0;
+    max-width: 380px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+
+  .filters {
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .filters ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .filter {
+    display: inline-flex;
+    align-items: center;
+    height: 46px;
+    padding: 0 20px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--text);
+    font-size: 15px;
+    transition: border-color 0.15s ease;
+  }
+
+  .filter:hover {
+    border-color: var(--accent-hover);
+    color: var(--text);
+  }
+
+  .filter--active,
+  .filter--active:hover {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 600;
+  }
+
+  @media (max-width: 480px) {
+    .blog-head {
+      padding-top: 64px;
+    }
+    .blog-head__title {
+      font-size: 48px;
+    }
+  }
+</style>

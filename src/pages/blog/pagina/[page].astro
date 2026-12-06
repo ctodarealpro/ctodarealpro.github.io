@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BlogHeader from '../../../components/BlogHeader.astro';
+import PostGrid from '../../../components/PostGrid.astro';
+import Newsletter from '../../../components/Newsletter.astro';
+import Button from '../../../components/Button.astro';
+import { getPosts, splitFeatured, pageCount, pageHref, PAGE_SIZE } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const { rest } = splitFeatured(await getPosts());
+  const pages = pageCount(rest);
+  // A página 1 é o próprio /blog/. Daqui saem /blog/pagina/2/, /blog/pagina/3/ ...
+  return Array.from({ length: Math.max(0, pages - 1) }, (_, i) => {
+    const page = i + 2;
+    return {
+      params: { page: String(page) },
+      props: { page, pages, posts: rest.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE) },
+    };
+  });
+}
+
+const { page, pages, posts } = Astro.props;
+---
+
+<BaseLayout
+  title={`Blog, página ${page} · CTO da Real.PRO`}
+  description="Notas da cadeira de CTO: textos sobre liderança técnica, estratégia e IA aplicada."
+  current="blog"
+>
+  <BlogHeader label={`Blog · Página ${page}`} />
+  <section class="container listing" aria-label={`Artigos, página ${page} de ${pages}`}>
+    <PostGrid posts={posts} />
+    <nav class="listing__pager" aria-label="Paginação">
+      <Button href={pageHref(page - 1)} variant="outline">Artigos mais recentes</Button>
+      {
+        page < pages && (
+          <Button href={pageHref(page + 1)} variant="outline">
+            Ver mais artigos
+          </Button>
+        )
+      }
+    </nav>
+  </section>
+  <Newsletter />
+</BaseLayout>
+
+<style>
+  .listing {
+    padding-top: 56px;
+    padding-bottom: 88px;
+  }
+
+  .listing__pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 64px;
+  }
+</style>

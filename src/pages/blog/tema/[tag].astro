@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BlogHeader from '../../../components/BlogHeader.astro';
+import PostGrid from '../../../components/PostGrid.astro';
+import Newsletter from '../../../components/Newsletter.astro';
+import { getPosts, TAGS, TAG_SLUGS } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return TAGS.map((tag) => ({
+    params: { tag: TAG_SLUGS[tag] },
+    props: { tag, posts: posts.filter((p) => p.data.tag === tag) },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<BaseLayout
+  title={`${tag} · Blog · CTO da Real.PRO`}
+  description={`Artigos do blog CTO da Real sobre ${tag.toLowerCase()}.`}
+  current="blog"
+>
+  <BlogHeader active={tag} label={`Blog · ${tag}`} />
+  <section class="container listing" aria-label={`Artigos sobre ${tag}`}>
+    <PostGrid posts={posts} placeholderTags={[tag, tag, tag]} />
+  </section>
+  <Newsletter />
+</BaseLayout>
+
+<style>
+  .listing {
+    padding-top: 56px;
+    padding-bottom: 88px;
+  }
+</style>
