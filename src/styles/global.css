@@ -92,9 +92,9 @@ h3 {
   color: var(--bg);
 }
 
-/* Contêiner padrão: 1200px com 32px de respiro lateral */
+/* Contêiner padrão: 1200px de conteúdo com 32px de respiro lateral */
 .container {
-  max-width: var(--max-width);
+  max-width: calc(var(--max-width) + 2 * var(--gutter));
   margin: 0 auto;
   padding-left: var(--gutter);
   padding-right: var(--gutter);

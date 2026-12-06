@@ -1,0 +1,98 @@
+---
+import { Image } from 'astro:assets';
+import { formatDate, postHref, readingTime, type Post, type Tag } from '../lib/blog';
+
+type Props = {
+  /** Sem post, o card mostra os placeholders do design. */
+  post?: Post;
+  /** Tema mostrado no placeholder. */
+  placeholderTag?: Tag;
+  titleSize?: 'md' | 'lg';
+  headingLevel?: 'h2' | 'h3';
+};
+
+const { post, placeholderTag, titleSize = 'lg', headingLevel: Heading = 'h3' } = Astro.props;
+const Wrapper = post ? 'a' : 'div';
+---
+
+<Wrapper href={post ? postHref(post) : undefined} class:list={['post-card', { 'post-card--placeholder': !post }]}>
+  {
+    post?.data.cover ? (
+      <Image
+        src={post.data.cover}
+        alt={post.data.coverAlt ?? ''}
+        widths={[400, 760]}
+        sizes="(max-width: 700px) 100vw, 380px"
+        class="post-card__cover"
+      />
+    ) : (
+      <div class="post-card__cover img-placeholder" aria-hidden={post ? 'true' : undefined}>
+        [Imagem de capa]
+      </div>
+    )
+  }
+  <span class="tag-label">{post ? post.data.tag : placeholderTag}</span>
+  <Heading class:list={['post-card__title', `post-card__title--${titleSize}`]}>
+    {post ? post.data.title : '[Título do artigo]'}
+  </Heading>
+  <span class="post-card__meta">
+    {
+      post ? (
+        <>
+          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time> ·{' '}
+          {readingTime(post.body)} min de leitura
+        </>
+      ) : (
+        '[Data] · [X] min de leitura'
+      )
+    }
+  </span>
+</Wrapper>
+
+<style>
+  .post-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+  }
+
+  .post-card__cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid var(--border-2);
+  }
+
+  div.post-card__cover {
+    display: flex;
+  }
+
+  .post-card__title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--text);
+    transition: color 0.15s ease;
+  }
+
+  .post-card__title--md {
+    font-size: 28px;
+  }
+
+  .post-card__title--lg {
+    font-size: 30px;
+  }
+
+  a.post-card:hover .post-card__title {
+    color: var(--accent-hover);
+  }
+
+  .post-card__meta {
+    font-size: 14px;
+    color: var(--muted);
+  }
+</style>

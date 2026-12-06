@@ -1,0 +1,59 @@
+---
+/**
+ * Caixa "Em resumo" para usar dentro de posts .mdx:
+ *
+ *   import Resumo from '../../components/Resumo.astro';
+ *
+ *   <Resumo>
+ *   - Primeiro ponto
+ *   - Segundo ponto
+ *   </Resumo>
+ */
+type Props = { title?: string };
+const { title = 'Em resumo' } = Astro.props;
+---
+
+<aside class="resumo">
+  <p class="resumo__title">{title}</p>
+  <slot />
+</aside>
+
+<style>
+  .resumo {
+    margin: 56px 0;
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border-3);
+    border-radius: 20px;
+  }
+
+  .resumo__title {
+    margin: 0 0 14px !important;
+    font-family: var(--font-label);
+    font-weight: 600;
+    font-size: 14px !important;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+
+  .resumo :global(ul) {
+    margin: 0;
+    padding-left: 22px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text-body);
+  }
+
+  .resumo :global(li) {
+    margin-bottom: 10px;
+  }
+
+  .resumo :global(li:last-child) {
+    margin-bottom: 0;
+  }
+
+  .resumo :global(p:last-child) {
+    margin-bottom: 0;
+  }
+</style>

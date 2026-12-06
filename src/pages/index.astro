@@ -1,4 +1,782 @@
 ---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import PostCard from '../components/PostCard.astro';
+import EpisodeList from '../components/EpisodeList.astro';
+import PodcastIntro from '../components/PodcastIntro.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import marco from '../assets/marco-pb.jpg';
+import mascote from '../assets/mascote.png';
+import { getPosts, TAGS } from '../lib/blog';
+import { SITE, SCHEDULE_HREF } from '../lib/site';
+
+const posts = (await getPosts()).slice(0, 3);
+const episodes = (await getCollection('episodes')).sort((a, b) => a.data.number - b.data.number);
+
+const services = [
+  {
+    title: 'Consultoria estratégica em tecnologia',
+    text: 'Análise, diagnóstico e orientação prática para alinhar a tecnologia aos objetivos do negócio, da ideação à execução.',
+    icon: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  },
+  {
+    title: 'CTO & Board as a Service',
+    text: 'Liderança técnica sob demanda ou assento no conselho: decisões estratégicas, estrutura de time e validação de soluções.',
+    icon: '<circle cx="12" cy="7" r="3"/><path d="M6 20v-1a6 6 0 0 1 12 0v1"/><circle cx="4.5" cy="10" r="2"/><circle cx="19.5" cy="10" r="2"/><path d="M2 18a3 3 0 0 1 3-3M22 18a3 3 0 0 0-3-3"/>',
+  },
+  {
+    title: 'Technology Scouting',
+    text: 'Mapeamento e curadoria de tecnologias emergentes que fazem sentido para o seu momento e o seu mercado.',
+    icon: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/><path d="M10.5 7.5v6M7.5 10.5h6"/>',
+  },
+  {
+    title: 'Matchmaking de talentos tech',
+    text: 'Conexão com os profissionais certos: freelancers, part-timers, squads ou devs para projetos pontuais.',
+    icon: '<path d="M9 15l6-6"/><path d="M11 6.5l1.5-1.5a4 4 0 0 1 5.5 5.5L16.5 12"/><path d="M13 17.5L11.5 19a4 4 0 0 1-5.5-5.5L7.5 12"/>',
+  },
+  {
+    title: 'Gestão, compliance e adoção de IA generativa',
+    text: 'Apoio para a empresa adotar IA generativa com governança: políticas de uso, segurança de dados, conformidade com a LGPD e acompanhamento da adoção pelo time, no todo ou em casos específicos.',
+    icon: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/><path d="M5 16v4M3 18h4"/>',
+  },
+];
+
+const aiItems = [
+  {
+    title: 'Diagnóstico de IA',
+    text: 'Mapeamos processos, dados e custos para achar onde a IA gera retorno de verdade e o que não vale o esforço agora.',
+  },
+  {
+    title: 'Agentes e automações',
+    text: 'Agentes conectados ao CRM, ERP e ferramentas do dia a dia via MCP e APIs, com humano no controle das decisões.',
+  },
+  {
+    title: 'Governança e time',
+    text: 'Política de uso, segurança de dados e capacitação para o time usar IA com critério, não por modismo.',
+  },
+];
+
+const pad = (n: number) => String(n).padStart(2, '0');
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.author,
+  jobTitle: 'CTO',
+  url: SITE.url,
+  email: `mailto:${SITE.email}`,
+  telephone: '+5549999573676',
+  image: new URL('/og-default.png', SITE.url).href,
+  description: SITE.description,
+  sameAs: [SITE.linkedin, SITE.youtube, SITE.instagram],
+  knowsAbout: ['Estratégia de tecnologia', 'Liderança técnica', 'IA generativa', 'Produtos digitais', 'Startups'],
+};
 ---
-<BaseLayout title="CTO da Real.PRO" current="home"><p class="container">base</p></BaseLayout>
+
+<BaseLayout
+  title="CTO da Real.PRO · Tecnologia a serviço do negócio, sem teatro"
+  description={SITE.description}
+  current="home"
+  jsonLd={personJsonLd}
+>
+  <!-- Abertura -->
+  <section id="topo" class="container hero">
+    <div class="hero__text">
+      <SectionLabel size="lg" class="hero__label">Business · Tech · Dev · IA</SectionLabel>
+      <h1 class="serif hero__title">Tecnologia a serviço do <em>negócio</em>, sem teatro.</h1>
+      <p class="hero__lead">
+        Sou Marco Aurélio Cevey. Ajudo startups e empresas em crescimento a tomar decisões de tecnologia que fazem
+        sentido para o caixa, o time e o cliente. Da ideia à execução.
+      </p>
+      <div class="hero__actions">
+        <Button href={SCHEDULE_HREF} size="lg">Agendar uma conversa</Button>
+        <Button href="#podcast" variant="outline" size="lg">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="var(--teal)">
+            <path d="M4 2.5v11l9-5.5z"></path>
+          </svg>
+          Ouvir o podcast
+        </Button>
+      </div>
+    </div>
+    <div class="hero__photo">
+      <Image
+        src={marco}
+        alt="Marco Aurélio Cevey"
+        widths={[420, 800]}
+        sizes="(max-width: 480px) 100vw, 420px"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="hero__badge">
+        <div class="hero__badge-n">12+</div>
+        <div class="hero__badge-text">anos em produto e<br />negócios digitais</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Faixa Biz, Tech, Dev -->
+  <section class="band" aria-label="Biz, Tech, Dev">
+    <div class="container band__inner">
+      <p class="band__title">
+        Biz<span>,</span> Tech<span>,</span> Dev<span>.</span>
+      </p>
+      <p class="band__quote">A tecnologia é o meio. O fim é o negócio de pé.</p>
+    </div>
+  </section>
+
+  <!-- Serviços -->
+  <section id="servicos" class="container services" aria-labelledby="servicos-titulo">
+    <div class="section-head">
+      <div>
+        <SectionLabel>Como te ajudo</SectionLabel>
+        <h2 id="servicos-titulo" class="h2">Cinco formas de trabalharmos juntos</h2>
+      </div>
+      <a href="#contato" class="link-underline">Solicitar orçamento</a>
+    </div>
+    <div class="services__grid">
+      {
+        services.map((s, i) => (
+          <article class="service">
+            <div class="service__top">
+              <span class="service__icon">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="var(--accent)"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  set:html={s.icon}
+                />
+              </span>
+              <span class="service__n" aria-hidden="true">
+                {pad(i + 1)}
+              </span>
+            </div>
+            <h3 class="serif service__title">{s.title}</h3>
+            <p class="service__text">{s.text}</p>
+          </article>
+        ))
+      }
+      <a href="#contato" class="service service--cta">
+        <span class="serif service__cta-text">Não sabe por onde começar? <em>Vamos conversar.</em></span>
+        <span class="service__cta-btn">Solicitar orçamento</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- IA na prática -->
+  <section id="ia" class="ai" aria-labelledby="ia-titulo">
+    <div class="container ai__inner">
+      <div class="ai__text">
+        <SectionLabel>IA na prática</SectionLabel>
+        <h2 id="ia-titulo" class="h2 serif">IA que entra na operação, <em>não só no slide.</em></h2>
+        <p class="ai__lead">
+          Antes de escolher ferramenta, a gente descobre onde a IA paga a conta. Depois coloca para rodar, conectada
+          aos sistemas que você já usa.
+        </p>
+        <div class="ai__items">
+          {
+            aiItems.map((item, i) => (
+              <div class="ai__item">
+                <span class="ai__n" aria-hidden="true">
+                  {pad(i + 1)}
+                </span>
+                <div>
+                  <h3 class="ai__item-title">{item.title}</h3>
+                  <p class="ai__item-text">{item.text}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Card do assistente "Pergunte ao CTO da Real" -->
+      <div class="assistant" role="region" aria-labelledby="assistente-titulo">
+        <div class="assistant__head">
+          <Image src={mascote} alt="" width={56} height={56} densities={[1, 2]} />
+          <div>
+            <h3 id="assistente-titulo" class="assistant__title">Pergunte ao CTO da Real</h3>
+            <div class="assistant__sub">Assistente treinado no blog e no podcast</div>
+          </div>
+        </div>
+        <div class="assistant__q">
+          Tenho uma startup de 8 pessoas. Preciso de um CTO full time ou dá para começar sob demanda?
+        </div>
+        <div class="assistant__a">
+          [Resposta gerada a partir dos conteúdos do CTO da Real, com link para o episódio ou artigo de origem e
+          convite para uma conversa.]
+        </div>
+        <!--
+          TODO: integrar o assistente "Pergunte ao CTO da Real".
+          O formulário está pronto e acessível, mas ainda não envia nada.
+          Ligue aqui o serviço escolhido (por exemplo, um endpoint externo que responda a partir do blog e do podcast).
+        -->
+        <form class="assistant__form" action="#" onsubmit="return false;">
+          <label for="pergunta" class="sr-only">Sua pergunta</label>
+          <input id="pergunta" name="pergunta" type="text" class="input" placeholder="Escreva sua dúvida de tecnologia" />
+          <Button type="submit">Perguntar</Button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Podcast -->
+  <section id="podcast" class="podcast" aria-labelledby="podcast-titulo">
+    <div class="container podcast__inner">
+      <div class="podcast__intro">
+        <PodcastIntro headingId="podcast-titulo" showAllLink />
+      </div>
+      <EpisodeList episodes={episodes} class="podcast__list" />
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section id="blog" class="container blog" aria-labelledby="blog-titulo">
+    <div class="section-head section-head--blog">
+      <div>
+        <SectionLabel>Blog</SectionLabel>
+        <h2 id="blog-titulo" class="h2">Notas da cadeira de CTO</h2>
+      </div>
+      <a href="/blog/" class="link-underline">Ver todos os artigos</a>
+    </div>
+    <div class="blog__grid">
+      {
+        posts.length > 0
+          ? posts.map((post) => <PostCard post={post} titleSize="md" />)
+          : TAGS.map((tag) => <PostCard placeholderTag={tag} titleSize="md" />)
+      }
+    </div>
+  </section>
+
+  <!-- Sobre -->
+  <section id="sobre" class="about" aria-labelledby="sobre-titulo">
+    <div class="container about__inner">
+      <h2 id="sobre-titulo" class="serif about__title">Empreendedor que escreve código e lê balanço.</h2>
+      <div class="about__text">
+        <p>
+          São mais de 12 anos desenvolvendo produtos e negócios digitais, com foco em startups e tecnologia
+          emergente. Minha abordagem junta profundidade técnica com visão de negócio para transformar ideias em
+          soluções concretas e sustentáveis.
+        </p>
+        <p>{SITE.bio}</p>
+        <a href={SITE.linkedin} class="link-underline about__link">Ver trajetória no LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <ContactBlock />
+</BaseLayout>
+
+<style>
+  /* Abertura */
+  .hero {
+    padding-top: 96px;
+    padding-bottom: 88px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .hero__text {
+    flex: 999 1 560px;
+    min-width: 0;
+  }
+
+  .hero :global(.hero__label) {
+    margin-bottom: 28px;
+  }
+
+  .hero__title {
+    font-size: clamp(52px, 6.4vw, 92px);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+  }
+
+  .hero__lead {
+    margin: 32px 0 0;
+    max-width: 560px;
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 40px;
+  }
+
+  .hero__photo {
+    flex: 1 1 340px;
+    max-width: 420px;
+    position: relative;
+  }
+
+  .hero__photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 30%;
+    border-radius: 220px 220px 24px 24px;
+    border: 1px solid var(--border-3);
+  }
+
+  .hero__badge {
+    position: absolute;
+    left: -28px;
+    bottom: 36px;
+    background: var(--text);
+    color: var(--bg);
+    padding: 18px 22px;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  .hero__badge-n {
+    font-family: var(--font-serif);
+    font-size: 44px;
+    line-height: 1;
+  }
+
+  .hero__badge-text {
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 480px) {
+    .hero {
+      padding-top: 64px;
+      padding-bottom: 72px;
+      gap: 48px;
+    }
+    .hero__title {
+      font-size: 46px;
+    }
+    .hero__lead {
+      font-size: 17px;
+    }
+    .hero__badge {
+      left: 12px;
+      bottom: 20px;
+    }
+  }
+
+  /* Faixa */
+  .band {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-band);
+  }
+
+  .band__inner {
+    padding-top: 40px;
+    padding-bottom: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 48px;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .band__title {
+    margin: 0;
+    font-family: var(--font-label);
+    font-weight: 700;
+    font-size: clamp(44px, 5vw, 72px);
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+
+  .band__title span {
+    color: var(--accent);
+  }
+
+  .band__quote {
+    margin: 0;
+    max-width: 440px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 24px;
+    line-height: 1.35;
+    color: var(--text-2);
+  }
+
+  /* Cabeçalho de seção com link à direita */
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 56px;
+  }
+
+  .section-head--blog {
+    margin-bottom: 48px;
+  }
+
+  /* Serviços */
+  .services {
+    padding-top: 112px;
+    padding-bottom: 96px;
+  }
+
+  .services__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .service {
+    background: var(--bg);
+    padding: 36px 30px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    /* 300px de conteúdo + padding, como no design */
+    min-height: 376px;
+  }
+
+  .service__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .service__icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: var(--chip);
+    border: 1px solid var(--border-3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .service__n {
+    font-family: var(--font-label);
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--faint);
+  }
+
+  .service__title {
+    font-size: 30px;
+    line-height: 1.1;
+  }
+
+  .service__text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-3);
+  }
+
+  .service--cta {
+    background: var(--surface);
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .service__cta-text {
+    font-size: 30px;
+    line-height: 1.15;
+    color: var(--text);
+  }
+
+  .service__cta-btn {
+    align-self: flex-start;
+    background: var(--accent);
+    color: var(--bg);
+    padding: 14px 22px;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    font-size: 15px;
+    transition: background-color 0.15s ease;
+  }
+
+  .service--cta:hover .service__cta-btn {
+    background: var(--accent-hover);
+  }
+
+  .service--cta:focus-visible {
+    outline-offset: -4px;
+  }
+
+  @media (max-width: 480px) {
+    .services {
+      padding-top: 80px;
+      padding-bottom: 72px;
+    }
+    .service {
+      min-height: 0;
+      padding: 32px 24px 36px;
+    }
+  }
+
+  /* IA na prática */
+  .ai {
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .ai__inner {
+    padding-top: 104px;
+    padding-bottom: 104px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px;
+    align-items: flex-start;
+  }
+
+  .ai__text {
+    flex: 1.1 1 480px;
+    min-width: 0;
+  }
+
+  .ai__lead {
+    margin: 24px 0 0;
+    max-width: 520px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+
+  .ai__items {
+    display: flex;
+    flex-direction: column;
+    margin-top: 40px;
+  }
+
+  .ai__item {
+    display: flex;
+    gap: 24px;
+    padding: 24px 0;
+    border-top: 1px solid var(--border-2);
+  }
+
+  .ai__n {
+    font-family: var(--font-label);
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--accent);
+    width: 32px;
+    flex-shrink: 0;
+  }
+
+  .ai__item-title {
+    font-size: 19px;
+    font-weight: 600;
+  }
+
+  .ai__item-text {
+    margin: 8px 0 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-3);
+  }
+
+  .assistant {
+    flex: 1 1 400px;
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border-3);
+    border-radius: 24px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .assistant__head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .assistant__head img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+  }
+
+  .assistant__title {
+    font-weight: 600;
+    font-size: 17px;
+  }
+
+  .assistant__sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .assistant__q {
+    align-self: flex-end;
+    max-width: 85%;
+    background: var(--border-2);
+    padding: 14px 16px;
+    border-radius: 16px 16px 4px 16px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .assistant__a {
+    max-width: 92%;
+    background: var(--text);
+    color: var(--bg);
+    padding: 14px 16px;
+    border-radius: 16px 16px 16px 4px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .assistant__form {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .assistant__form .input {
+    flex: 1;
+    height: 48px;
+  }
+
+  .assistant__form :global(.btn) {
+    height: 48px;
+    padding: 0 20px;
+  }
+
+  @media (max-width: 480px) {
+    .ai__inner {
+      padding-top: 80px;
+      padding-bottom: 80px;
+    }
+    .assistant {
+      padding: 20px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .assistant__form {
+      flex-direction: column;
+    }
+  }
+
+  /* Podcast */
+  .podcast {
+    background: var(--surface);
+  }
+
+  .podcast__inner {
+    padding-top: 104px;
+    padding-bottom: 104px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px;
+  }
+
+  .podcast__intro {
+    flex: 1 1 380px;
+    min-width: 0;
+  }
+
+  .podcast :global(.podcast__list) {
+    flex: 1.3 1 480px;
+    min-width: 0;
+  }
+
+  @media (max-width: 480px) {
+    .podcast__inner {
+      padding-top: 80px;
+      padding-bottom: 80px;
+    }
+  }
+
+  /* Blog */
+  .blog {
+    padding-top: 112px;
+    padding-bottom: 96px;
+  }
+
+  .blog__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 28px;
+  }
+
+  @media (max-width: 480px) {
+    .blog {
+      padding-top: 80px;
+      padding-bottom: 72px;
+    }
+  }
+
+  /* Sobre */
+  .about {
+    border-top: 1px solid var(--border);
+  }
+
+  .about__inner {
+    padding-top: 104px;
+    padding-bottom: 104px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px;
+    align-items: flex-start;
+  }
+
+  .about__title {
+    flex: 1 1 340px;
+    min-width: 0;
+    font-size: clamp(40px, 4.4vw, 58px);
+    line-height: 1.05;
+  }
+
+  .about__text {
+    flex: 1.4 1 460px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--text-2);
+  }
+
+  .about__text p {
+    margin: 0;
+  }
+
+  .about__link {
+    align-self: flex-start;
+    margin-top: 8px;
+    color: var(--text);
+  }
+
+  @media (max-width: 480px) {
+    .about__inner {
+      padding-top: 80px;
+      padding-bottom: 80px;
+    }
+  }
+</style>

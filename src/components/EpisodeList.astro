@@ -1,0 +1,122 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/blog';
+
+type Props = {
+  episodes: CollectionEntry<'episodes'>[];
+  /** Mostra data e resumo quando existirem (página /podcast/). */
+  detailed?: boolean;
+  class?: string;
+};
+
+const { episodes, detailed = false, class: className } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<ol class:list={['episodes', className]}>
+  {
+    episodes.map(({ data }) => (
+      <li class="episode">
+        <span class="episode__n" aria-hidden="true">
+          {pad(data.number)}
+        </span>
+        <div class="episode__info">
+          <div class="episode__guest">{data.guest}</div>
+          <div class="episode__role">{data.role}</div>
+          {detailed && data.date && (
+            <div class="episode__role">
+              <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+            </div>
+          )}
+          {detailed && data.summary && <p class="episode__summary">{data.summary}</p>}
+        </div>
+        <a
+          href={data.youtubeUrl}
+          class="episode__play"
+          aria-label={`Ouvir episódio ${pad(data.number)}, com ${data.guest}`}
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+            <path d="M4 2.5v11l9-5.5z" />
+          </svg>
+        </a>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .episodes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .episode {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 22px 0;
+    border-top: 1px solid var(--border-2);
+  }
+
+  .episode__n {
+    font-family: var(--font-label);
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--faint);
+    width: 44px;
+    flex-shrink: 0;
+  }
+
+  .episode__info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .episode__guest {
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  .episode__role {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .episode__summary {
+    margin: 12px 0 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-3);
+  }
+
+  .episode__play {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--teal);
+    transition: border-color 0.15s ease;
+  }
+
+  .episode__play:hover {
+    border-color: var(--accent-hover);
+    color: var(--teal);
+  }
+
+  @media (max-width: 420px) {
+    .episode {
+      gap: 16px;
+    }
+    .episode__n {
+      width: 36px;
+    }
+  }
+</style>
