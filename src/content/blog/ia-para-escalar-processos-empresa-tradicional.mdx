@@ -1,0 +1,114 @@
+---
+title: 'Como usar IA para escalar os processos de uma empresa tradicional, em 6 etapas'
+description: 'A maioria das empresas testa IA e não vê retorno. O problema quase nunca é a ferramenta. Veja os dados e um passo a passo para levar a IA do piloto para a operação.'
+date: 2026-12-06
+tag: Estratégia
+featured: false
+cover: ./imagens/capa-ia-escalar-processos.jpg
+coverAlt: Ilustração de uma fábrica e um escritório cujos papéis, pastas e caixas passam por um portal e saem como fluxos digitais, acompanhados por uma pessoa em uma mesa de controle.
+draft: false
+---
+
+import Resumo from '../../components/Resumo.astro';
+
+Empresa tradicional tem uma vantagem que muita startup não tem: processos que funcionam, clientes fiéis e anos de dados guardados em planilhas, e-mails e sistemas. O que costuma faltar é escala. Cada novo cliente pede mais gente no comercial, no financeiro, no atendimento.
+
+A IA generativa chegou como a promessa de resolver isso. E muitas empresas já testaram. O problema é que poucas conseguiram transformar o teste em resultado.
+
+Neste artigo eu mostro por que isso acontece e proponho um caminho em seis etapas para usar IA para dar escala aos seus processos, sem virar mais um piloto esquecido.
+
+<Resumo>
+- Testar IA é fácil. Escalar é difícil: só 37% das empresas atribuem algum impacto no lucro operacional à IA, segundo a McKinsey.
+- Segundo a BCG, 70% dos desafios de IA estão em pessoas e processos, e só 10% no algoritmo.
+- O que mais gera resultado é redesenhar o processo, não colar IA em cima do processo antigo.
+- Comece por um processo repetitivo, meça antes e depois, mantenha uma pessoa decidindo e só então expanda.
+</Resumo>
+
+## O abismo entre testar e ter resultado
+
+A pesquisa State of AI 2026, da McKinsey, ouviu 1.719 executivos. **44% dizem que já escalam IA na empresa.** Mas só **37% atribuem algum impacto no lucro operacional (EBIT) à IA**, número praticamente igual ao do ano anterior. E o grupo que realmente se destaca continua em torno de **6%** ([McKinsey](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai)).
+
+A BCG chegou a uma conclusão parecida: **74% das empresas têm dificuldade para gerar e escalar valor com IA** ([BCG](https://www.bcg.com/press/24october2024-ai-adoption-in-2024-74-of-companies-struggle-to-achieve-and-scale-value)).
+
+E talvez você tenha visto a manchete de que "95% dos pilotos de IA falham". Ela veio de um estudo do MIT de 2025, com base pequena, e a frase é uma simplificação da imprensa. Mas a mensagem central do estudo é útil: as ferramentas genéricas funcionam bem para a pessoa, e mal para o processo, porque não aprendem com o contexto da empresa ([The Register](https://www.theregister.com/2025/08/18/generative_ai_zero_return_95_percent)).
+
+No Brasil, a adoção cresce rápido. Segundo o IBGE, o uso de IA na indústria com 100 ou mais funcionários saltou de **16,9% em 2022 para 41,9% em 2024**. As áreas que mais usam são administração (87,9%) e vendas (75,2%) ([Agência IBGE](https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-noticias/noticias/44551-de-2022-a-2024-percentual-de-empresas-industriais-utilizando-inteligencia-artificial-subiu-de-16-9-para-41-9)). Ou seja: muita empresa usando, pouca empresa medindo resultado.
+
+## O problema não é a ferramenta
+
+A BCG resume isso numa regra útil, a **10/20/70**: cerca de **10% dos desafios de IA estão nos algoritmos, 20% na tecnologia e 70% em pessoas e processos** ([BCG](https://www.bcg.com/press/24october2024-ai-adoption-in-2024-74-of-companies-struggle-to-achieve-and-scale-value)).
+
+A McKinsey testou 25 fatores e encontrou que o que mais pesa no resultado financeiro é **redesenhar o fluxo de trabalho**. As empresas de melhor desempenho têm quase três vezes mais chance de redesenhar seus processos de forma profunda ([McKinsey](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-2025)).
+
+Traduzindo: comprar licença de IA e entregar para o time é o começo, não o projeto. O ganho de escala vem quando você repensa o processo sabendo que agora tem uma IA nele.
+
+Se você já fez algum piloto e ele não saiu do lugar, [me conta como foi](mailto:marco.cevey@ctodareal.pro). Quase sempre dá para entender o que travou.
+
+## Como fica na prática: exemplos com números
+
+Alguns casos publicados ajudam a enxergar onde está o ganho. Vale lembrar que casos divulgados por fornecedores mostram o melhor cenário.
+
+- **Grupo Elfa (distribuição, Brasil):** com IA generativa processando pedidos de cotação, cotações simples caíram de 5 minutos para 1, e as complexas, de cerca de 1 hora para 3 minutos. O case é publicado pela AWS ([AWS](https://aws.amazon.com/pt/blogs/aws-brasil/grupo-elfa-como-genai-automatizou-cotacoes-e-apoiou-a-empresa-a-incrementar-r-240m-em-receitas-em-12-meses)).
+- **Finnet (Brasil):** recuperou de 1 a 3 horas por dia de trabalho por colaborador com o Copilot, segundo a Microsoft ([Microsoft](https://news.microsoft.com/source/latam/press-releases/finnet-recupera-ate-tres-horas-diarias-de-trabalho-por-colaborador-com-adocao-responsavel-de-ia/?lang=pt-br)).
+- **Atendimento ao cliente, estudo acadêmico:** um estudo com 5.179 atendentes, publicado pelo NBER, mostrou **14% mais chamados resolvidos por hora** com um assistente de IA, e **34% a mais entre os iniciantes** ([NBER](https://www.nber.org/papers/w31161)).
+
+Repare no último dado. A IA ajudou mais quem tinha menos experiência, porque espalhou para o time o jeito de trabalhar dos melhores atendentes. Em empresa tradicional, onde o conhecimento muitas vezes está na cabeça de poucas pessoas, isso vale ouro.
+
+## As 6 etapas para usar IA e dar escala aos seus processos
+
+### 1. Escolha um processo, não uma ferramenta
+
+Comece pelo processo que mais trava o crescimento. Bons candidatos têm três características: são repetitivos, envolvem muito texto ou documento e consomem horas de gente qualificada. Cotações, triagem de e-mails e pedidos, conferência de documentos, respostas de atendimento e relatórios recorrentes costumam aparecer primeiro.
+
+### 2. Meça o processo antes de mexer
+
+Quanto tempo leva hoje? Quantas pessoas envolve? Qual a taxa de erro? Sem essa linha de base, você não vai saber se a IA ajudou. E vai ter dificuldade para justificar o próximo investimento.
+
+### 3. Organize os dados que o processo usa
+
+O Gartner prevê que, até o fim de 2026, as organizações vão abandonar **60% dos projetos de IA que não têm dados prontos para IA** ([Gartner](https://www.gartner.com/en/newsroom/press-releases/2025-02-26-lack-of-ai-ready-data-puts-ai-projects-at-risk)). Não precisa de um grande projeto de dados. Precisa saber onde estão as informações que aquele processo usa e garantir que a IA consiga acessá-las com segurança.
+
+### 4. Redesenhe o fluxo com a IA dentro dele
+
+Aqui está o ganho real. Em vez de "a pessoa faz e a IA ajuda", pense em "a IA prepara e a pessoa revisa e decide". Conecte a IA aos sistemas que o processo já usa, como CRM, ERP e e-mail, para ela não depender de copiar e colar.
+
+### 5. Mantenha uma pessoa no controle
+
+Toda decisão que envolve dinheiro, cliente ou risco precisa de alguém aprovando. Isso reduz erro, gera confiança no time e cria o histórico que mostra onde a IA acerta e onde ainda precisa de ajuste.
+
+### 6. Meça de novo, ajuste e só então expanda
+
+Compare com a linha de base. Se funcionou, documente e leve o mesmo modelo para o próximo processo. Se não funcionou, entenda o motivo antes de trocar de ferramenta. E cuidado com a pressa de partir para agentes autônomos: o Gartner prevê que **mais de 40% dos projetos de IA agêntica serão cancelados até o fim de 2027**, por custo, valor pouco claro ou falta de controle de risco ([Gartner](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027)).
+
+Quer ajuda para escolher o primeiro processo? [Fale comigo](/#contato). Esse diagnóstico costuma ser o passo que mais economiza tempo e dinheiro depois.
+
+## O papel do CTO nessa transformação
+
+Repare que nenhuma das seis etapas é "escolher o melhor modelo de IA". São decisões sobre processo, dados, pessoas e risco. Essa é a real missão do CTO: conectar a tecnologia ao resultado do negócio.
+
+Na prática, o CTO é quem:
+
+- prioriza os processos pelo retorno, não pela empolgação;
+- garante que dados e integrações sustentem a solução;
+- define onde a IA decide sozinha e onde uma pessoa precisa aprovar;
+- mede o resultado e fala a língua do financeiro.
+
+Muitas empresas tradicionais não têm um CTO, e tudo bem. O papel pode ser exercido sob demanda. O que não pode é ninguém exercer.
+
+Esse tema aparece em vários episódios do podcast [A Real Missão do CTO](/podcast/). Nos episódios, CTOs contam como conectam tecnologia e negócio no dia a dia.
+
+## Por que as empresas tradicionais estão demorando?
+
+**Falta gente preparada.** A pesquisa da AWS com a Strand Partners aponta a falta de talentos e habilidades em IA como uma das principais barreiras no Brasil, citada por quase metade das empresas ([Baguete](https://baguete.com.br/public/noticias/50-das-empresas-brasileiras-ja-adotaram-ia)).
+
+**Treinamento não acompanha o uso.** Segundo a BCG, em 2025 metade dos profissionais da linha de frente já usava IA com frequência, mas só 36% se sentiam bem treinados ([BCG](https://www.bcg.com/publications/2025/ai-at-work-momentum-builds-but-gaps-remain)).
+
+**A IA vira projeto de ferramenta, não de transformação.** A BCG mostrou em 2026 que só **26% dos CEOs integraram a IA a uma transformação mais ampla** da empresa ([BCG](https://www.bcg.com/press/22july2026-ceos-cost-revenue-benefits-ai-struggling-scale)).
+
+**Medo de errar em público.** Em empresa tradicional, o custo de um erro é alto e a cultura costuma ser conservadora. Por isso o caminho de começar pequeno, medir e manter uma pessoa no controle funciona tão bem: ele reduz o risco e constrói confiança.
+
+## Como posso ajudar
+
+É exatamente isso que faço no **Diagnóstico de IA** e na frente de **Agentes e automações**: mapeamos processos, dados e custos para achar onde a IA gera retorno de verdade, e conectamos agentes ao CRM, ERP e às ferramentas do dia a dia, com uma pessoa no controle das decisões. Para empresas sem liderança técnica, também atuo como **CTO as a Service**.
+
+Se você quer dar escala à sua operação com IA sem cair na armadilha do piloto eterno, [vamos conversar](/#contato). Ou, se preferir, [me escreva](mailto:marco.cevey@ctodareal.pro) contando qual processo mais trava o seu crescimento hoje.

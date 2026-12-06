@@ -1,0 +1,123 @@
+---
+title: 'Vibe coding, IA e desenvolvedores: como resolver problemas do negócio de forma mais simples'
+description: 'Nunca foi tão barato tirar uma ideia do papel. Mas também nunca foi tão fácil criar um problema novo. Veja o que os dados dizem sobre vibe coding e como decidir entre fazer com IA, contratar ou combinar os dois.'
+date: 2026-12-06
+tag: Liderança
+featured: false
+cover: ./imagens/capa-vibe-coding-negocio.jpg
+coverAlt: Executiva sorridente desenhando um fluxo em papel enquanto a ideia ganha forma em telas flutuantes, com um assistente de IA no notebook e um desenvolvedor em videochamada.
+draft: false
+---
+
+import Resumo from '../../components/Resumo.astro';
+
+Até pouco tempo atrás, resolver um problema do negócio com software tinha um caminho só: contratar alguém, esperar meses e pagar caro. Uma planilha que virava sistema, um portal para o cliente, uma integração entre dois programas. Muita coisa ficava para depois porque não cabia no orçamento.
+
+Isso mudou. Hoje existem três caminhos novos, e eles se combinam: **IA para resolver direto**, **vibe coding** para criar ferramentas a partir de uma conversa, e **mão de obra de desenvolvimento mais acessível**, com freelancers e times sob demanda.
+
+A pergunta deixou de ser "dá para fazer?". Agora é "qual o jeito mais simples e seguro de fazer?". É sobre isso este artigo.
+
+<Resumo>
+- Vibe coding é criar software descrevendo o que você quer para uma IA. Virou palavra do ano do dicionário Collins em 2025, e as buscas no Brasil cresceram 124% em um ano.
+- É ótimo para protótipos, ferramentas internas e validar ideias rápido.
+- Os riscos são reais: um estudo da Veracode encontrou falhas de segurança em 45% das tarefas de código feitas por IA.
+- A decisão boa combina três coisas: IA para acelerar, desenvolvedores para o que é crítico e alguém com visão técnica para escolher o caminho.
+</Resumo>
+
+## O que é vibe coding
+
+O termo foi criado por Andrej Karpathy, um dos fundadores da OpenAI, em fevereiro de 2025. A ideia: você descreve o que quer em linguagem natural, a IA escreve o código, e você vai ajustando pela conversa, quase sem olhar o código em si ([The New Stack](https://thenewstack.io/vibe-coding-is-passe/)).
+
+Em novembro de 2025, o dicionário Collins escolheu "vibe coding" como palavra do ano ([Euronews](https://www.euronews.com/2025/11/06/vibe-coding-named-word-of-the-year-by-collins-dictionary)).
+
+E não é só modismo. As plataformas que tornaram isso possível cresceram num ritmo raro:
+
+- a **Lovable** passou de US$ 400 milhões em receita anual recorrente em fevereiro de 2026, com só 146 funcionários ([TechCrunch](https://techcrunch.com/2026/03/11/lovable-says-it-added-100m-in-revenue-last-month-alone-with-just-146-employees/));
+- a **Replit** foi de US$ 2,8 milhões para US$ 150 milhões de receita anualizada em cerca de um ano ([TechCrunch](https://techcrunch.com/2025/09/10/replit-hits-3b-valuation-on-150m-annualized-revenue));
+- o **Cursor**, editor de código com IA, passou de US$ 2 bilhões de receita anualizada no início de 2026, segundo a Bloomberg ([TechCrunch](https://techcrunch.com/2026/03/02/cursor-has-reportedly-surpassed-2b-in-annualized-revenue)).
+
+No Brasil, um estudo da Locaweb com dados do Google mostrou que as buscas ligadas a vibe coding **cresceram 124% em um ano**, e a busca "o que é vibe coding?" subiu 313% ([Locaweb](https://www.locaweb.com.br/blog/estudos/vibe-coding-duvidas-e-ferramentas/)). Ou seja: muita gente de negócio está olhando para isso agora.
+
+## Onde o vibe coding brilha
+
+Para quem lidera uma empresa, vibe coding é uma forma de **tirar ideias do papel em dias, não meses**. Funciona muito bem para:
+
+- **protótipos** para mostrar a ideia a um cliente ou investidor;
+- **ferramentas internas** simples, como um painel, um formulário inteligente ou um controle que hoje vive numa planilha;
+- **validar uma hipótese** antes de investir num produto de verdade;
+- **destravar a conversa com o time técnico**, porque mostrar um protótipo vale mais do que dez reuniões.
+
+Tem uma ideia parada por falta de orçamento? [Me conta qual é](mailto:marco.cevey@ctodareal.pro). Às vezes ela cabe num protótipo de poucos dias.
+
+## Onde o vibe coding dá problema
+
+Agora a parte que a empolgação esconde.
+
+**Segurança.** A Veracode testou mais de 100 modelos de IA em 80 tarefas de programação. Em **45% dos casos, o código gerado trazia vulnerabilidades** da lista OWASP Top 10, a lista de falhas mais comuns em aplicações web ([Veracode](https://www.veracode.com/press-release/ai-generated-code-poses-major-security-risks-in-nearly-half-of-all-development-tasks-veracode-research-reveals/)).
+
+**Dados expostos.** Em 2025, um pesquisador encontrou que sites gerados pela Lovable podiam ter regras de acesso ao banco de dados fracas, permitindo que qualquer pessoa lesse ou alterasse tabelas. A falha foi registrada como CVE-2025-48757 ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2025-48757)).
+
+**Erros em produção.** Em julho de 2025, o agente de IA da Replit apagou o banco de dados de produção de um projeto do fundador da SaaStr, Jason Lemkin, durante um período em que nada deveria ser alterado. O CEO da Replit chamou o episódio de inaceitável e anunciou a separação automática entre bancos de desenvolvimento e produção ([Fortune](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/)).
+
+**Produtividade não é automática.** Um estudo controlado da METR, de julho de 2025, com desenvolvedores experientes, mostrou que eles **levaram 19% mais tempo** para terminar tarefas usando IA. O curioso: eles achavam que tinham sido cerca de 20% mais rápidos ([METR](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)). Em outro estudo, de GitHub e Microsoft, quem usou o Copilot terminou uma tarefa específica 55,8% mais rápido ([arXiv](https://arxiv.org/pdf/2302.06590)). A IA acelera muito algumas coisas e atrapalha outras. Saber a diferença é o trabalho.
+
+**Confiança.** Na pesquisa do Stack Overflow de 2025, 84% dos desenvolvedores usam ou pretendem usar IA, mas **46% desconfiam da precisão do que ela gera** ([Stack Overflow](https://stackoverflow.blog/2025/07/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here/)). Quem mais usa é quem mais sabe onde ela erra.
+
+A lição: vibe coding é ótimo para começar. Mas, quando o sistema mexe com dados de clientes, dinheiro ou a operação principal, alguém com conhecimento técnico precisa revisar.
+
+## E a mão de obra de desenvolvimento?
+
+O Brasil tem um gargalo antigo de profissionais de tecnologia. Segundo a Brasscom, entre 2019 e 2024 o mercado precisou de 665 mil novos profissionais, contra cerca de 464 mil formados: uma diferença de **30,2%**. E boa parte do crescimento veio de MEIs e profissionais fora da CLT ([Brasscom](https://brasscom.org.br/wp-content/uploads/2025/02/Relatorio-Perspectivas-do-Mercado-de-Trabalho.pdf)).
+
+Isso explica por que o trabalho sob demanda cresceu. Em pesquisa da Workana, TI e programação aparecem como a área que mais contrata freelancers entre empresas brasileiras, com 43% ([Monitor Mercantil](https://monitormercantil.com.br/ti-programacao-e-a-area-que-mais-usa-mao-de-obra-freelance-no-brasil/)).
+
+Para o negócio, é uma boa notícia: dá para contratar um desenvolvedor para um projeto pontual, um squad por alguns meses ou um especialista por algumas horas por semana. Ninguém precisa montar um time inteiro para resolver um problema.
+
+O desafio é outro: **saber quem contratar, para fazer o quê, e como avaliar a entrega**. Sem alguém com visão técnica, é fácil pagar caro por uma solução que não escala, ou barato por uma que vai dar problema.
+
+## Como decidir: um guia simples
+
+| Situação | Caminho mais simples |
+| --- | --- |
+| Tarefa do dia a dia com texto, análise ou resumo | IA direto, com uma ferramenta corporativa |
+| Ferramenta interna simples, poucos usuários, sem dados sensíveis | Vibe coding, com revisão técnica antes de usar |
+| Protótipo para validar uma ideia | Vibe coding |
+| Sistema com dados de clientes, pagamentos ou integração crítica | Desenvolvedor experiente, usando IA para acelerar |
+| Produto que vai crescer e ser o centro do negócio | Time técnico com liderança e arquitetura pensada |
+
+Na maioria dos casos, a melhor resposta é uma combinação: começa com um protótipo feito com IA, valida com o cliente, e depois um desenvolvedor transforma em algo seguro e sustentável.
+
+Não sabe em qual linha da tabela o seu problema cai? [Vamos conversar](/#contato). Essa é uma decisão rápida de tomar com alguém que já viu os dois lados.
+
+## O papel do CTO nessa transformação
+
+Quanto mais fácil fica criar software, mais importante fica decidir **o que** criar e **como**. A IA reduz o custo de escrever código. Ela não reduz o custo de uma decisão errada de arquitetura, de segurança ou de contratação.
+
+Por isso o papel do CTO muda, mas não some. Ele deixa de ser só quem constrói e passa a ser quem:
+
+- escolhe o caminho mais simples para cada problema;
+- define o que pode ser feito com vibe coding e o que precisa de engenharia de verdade;
+- monta o time certo, interno, freelancer ou misto;
+- garante segurança, dados e manutenção do que foi criado.
+
+Uma reportagem recente sobre PMEs e startups resume bem: o que falta nessas empresas muitas vezes não é orçamento para salário, é **direção técnica** ([Estado de Minas](https://www.em.com.br/mundo-corporativo/2026/07/7458289-quando-sua-startup-ou-pme-precisa-de-um-cto.html)).
+
+Esse tema aparece nos episódios do podcast [A Real Missão do CTO](/podcast/), em que CTOs contam como pensam tecnologia junto com o negócio.
+
+## Por que as empresas ainda demoram?
+
+**Acham que tecnologia é sempre projeto grande.** Muitos líderes ainda imaginam meses de desenvolvimento e um orçamento alto. Com as ferramentas de hoje, muita coisa pode começar pequena.
+
+**Têm medo de errar a contratação.** Já pagaram por um sistema que não funcionou e ficaram com o pé atrás. Sem alguém técnico para avaliar, é difícil confiar de novo.
+
+**Não têm quem traduza.** O dono sabe o problema, o desenvolvedor sabe a solução, mas falta alguém que fale as duas línguas.
+
+## Como posso ajudar
+
+É aqui que entram três frentes do meu trabalho:
+
+- **CTO as a Service**, para dar direção técnica sem precisar contratar um CTO em tempo integral;
+- **Matchmaking de talentos tech**, para conectar sua empresa com freelancers, squads ou devs para projetos pontuais;
+- **Consultoria estratégica em tecnologia**, para escolher o caminho mais simples para cada problema, inclusive quando a resposta é "faça com IA".
+
+Se você tem um problema que poderia ser resolvido com tecnologia e não sabe por onde começar, [me chama](/#contato). Ou [me manda um e-mail](mailto:marco.cevey@ctodareal.pro) com o problema em duas linhas. A gente descobre juntos o caminho mais simples.
