@@ -1,0 +1,51 @@
+/*
+ * Design tokens do CTO da Real.PRO.
+ *
+ * COR DE DESTAQUE: troque só as duas linhas de --accent e --accent-hover abaixo.
+ * Combinações aprovadas:
+ *   #E2589F / #F07AB8  (rosa, padrão)
+ *   #BFEFEE / #DDF8F7  (água)
+ *   #C9A86A / #DCC08C  (dourado)
+ *   #9D7BE0 / #B79CEB  (lilás)
+ */
+:root {
+  --accent: #E2589F;
+  --accent-hover: #F07AB8;
+
+  --bg: #120D1C;
+  --bg-band: #17111F;
+  --surface: #1C1529;
+  --surface-2: #221A33;
+  --chip: #1F1730;
+  --border: #2B2340;
+  --border-2: #33294A;
+  --border-3: #3A2F52;
+  --border-strong: #4A3E63;
+  --text: #F2EDF7;
+  --text-body: #DCD3E8;
+  --text-2: #C2B8D2;
+  --text-3: #B3A8C4;
+  --muted: #9E93B2;
+  --faint: #6E6285;
+  --placeholder: #8F84A3;
+  --teal: #BFEFEE;
+  --podcast: #67B0D4;
+  --contact-accent: #B8287A;
+  --contact-text: #4A4058;
+
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-label: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --max-width: 1200px;
+  --gutter: 32px;
+  --article-width: 680px;
+  --radius-pill: 999px;
+}
+
+@media (max-width: 480px) {
+  :root {
+    --gutter: 20px;
+  }
+}

@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-ctodareal-pro.png';
+import { SITE } from '../lib/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer">
+    <Image src={logo} alt="CTO da Real.PRO" height={40} width={149} densities={[1, 2]} />
+    <ul class="footer__links" aria-label="Redes sociais">
+      <li><a href={SITE.linkedin}>LinkedIn</a></li>
+      <li><a href={SITE.youtube}>YouTube</a></li>
+      <li><a href={SITE.instagram}>Instagram</a></li>
+    </ul>
+    <span>© {year} {SITE.author}</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+  }
+
+  .footer {
+    padding-top: 32px;
+    padding-bottom: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .footer img {
+    display: block;
+    height: 40px;
+    width: auto;
+  }
+
+  .footer__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+  }
+
+  .footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

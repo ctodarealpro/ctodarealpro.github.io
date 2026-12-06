@@ -1,0 +1,105 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Variant = 'primary' | 'outline' | 'light' | 'dark';
+type Size = 'sm' | 'md' | 'lg' | 'xl';
+
+type Props = {
+  href?: string;
+  variant?: Variant;
+  size?: Size;
+  type?: 'button' | 'submit';
+  class?: string;
+} & Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'type' | 'class'>;
+
+const { href, variant = 'primary', size = 'md', type = 'button', class: className, ...rest } = Astro.props;
+const classes = ['btn', `btn--${variant}`, `btn--${size}`, className];
+---
+
+{
+  href ? (
+    <a href={href} class:list={classes} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class:list={classes} {...rest}>
+      <slot />
+    </button>
+  )
+}
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .btn--sm {
+    padding: 11px 19px;
+    font-size: 15px;
+  }
+  .btn--md {
+    padding: 14px 23px;
+    font-size: 15px;
+  }
+  .btn--lg {
+    padding: 15px 27px;
+    font-size: 16px;
+  }
+  .btn--xl {
+    padding: 17px 25px;
+    font-size: 16px;
+  }
+
+  .btn--primary {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .btn--primary:hover {
+    background: var(--accent-hover);
+    color: var(--bg);
+  }
+
+  .btn--outline {
+    border-color: var(--border-strong);
+    background: transparent;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .btn--outline:hover {
+    border-color: var(--accent-hover);
+    color: var(--text);
+  }
+
+  .btn--light {
+    background: var(--text);
+    color: var(--bg);
+  }
+  .btn--light:hover {
+    background: #ffffff;
+    color: var(--bg);
+  }
+
+  .btn--dark {
+    background: var(--bg);
+    color: var(--text);
+  }
+  .btn--dark:hover {
+    background: #2b2340;
+    color: var(--text);
+  }
+</style>

@@ -1,0 +1,99 @@
+---
+import Button from './Button.astro';
+import { SITE, SCHEDULE_HREF } from '../lib/site';
+---
+
+<section id="contato" class="contact" aria-labelledby="contato-titulo">
+  <div class="contact__box">
+    <div class="contact__text">
+      <h2 id="contato-titulo" class="serif contact__title">
+        Vamos conversar<span class="contact__q">?</span>
+      </h2>
+      <p>
+        Agende uma reunião e vamos entender juntos como transformar a sua ideia em uma solução de tecnologia
+        que se sustenta.
+      </p>
+    </div>
+    <div class="contact__actions">
+      <Button href={SCHEDULE_HREF} variant="dark" size="xl">Agendar uma conversa</Button>
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <a href={SITE.phoneHref}>{SITE.phone}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    padding: 0 var(--gutter) 96px;
+  }
+
+  .contact__box {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    background: var(--text);
+    color: var(--bg);
+    border-radius: 28px;
+    padding: clamp(40px, 6vw, 80px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .contact__text {
+    flex: 1 1 460px;
+    min-width: 0;
+  }
+
+  .contact__title {
+    font-size: clamp(44px, 5.4vw, 76px);
+    line-height: 1;
+  }
+
+  .contact__q {
+    color: var(--contact-accent);
+  }
+
+  .contact__text p {
+    margin: 24px 0 0;
+    max-width: 480px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--contact-text);
+  }
+
+  .contact__actions {
+    flex: 0 1 360px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .contact__actions > a:not(.btn) {
+    color: var(--bg);
+    font-size: 15px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin: -8px 0;
+    overflow-wrap: anywhere;
+  }
+
+  .contact__actions > a:not(.btn):hover {
+    color: var(--contact-accent);
+  }
+
+  .contact :global(:focus-visible) {
+    outline-color: var(--bg);
+  }
+
+  @media (max-width: 520px) {
+    .contact__actions {
+      flex-basis: 100%;
+    }
+  }
+</style>

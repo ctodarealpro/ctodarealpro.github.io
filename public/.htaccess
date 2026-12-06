@@ -1,0 +1,2 @@
+# HostGator e outras hospedagens Apache: página 404 do site
+ErrorDocument 404 /404.html

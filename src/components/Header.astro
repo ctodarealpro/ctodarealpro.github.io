@@ -1,0 +1,138 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-ctodareal-pro.png';
+import Button from './Button.astro';
+
+export type NavCurrent = 'home' | 'blog' | 'podcast' | undefined;
+
+type Props = {
+  current?: NavCurrent;
+  /** Destino do botão "Vamos conversar". Use "#contato" quando a página tiver o bloco de contato. */
+  contactHref?: string;
+};
+
+const { current, contactHref = '/#contato' } = Astro.props;
+const onHome = current === 'home';
+
+const links = [
+  { label: 'Serviços', href: onHome ? '#servicos' : '/#servicos' },
+  { label: 'IA', href: onHome ? '#ia' : '/#ia' },
+  { label: 'Podcast', href: onHome ? '#podcast' : '/podcast/', key: 'podcast' },
+  { label: 'Blog', href: onHome ? '#blog' : '/blog/', key: 'blog' },
+  { label: 'Sobre', href: onHome ? '#sobre' : '/#sobre' },
+];
+---
+
+<header class="site-header">
+  <nav class="container nav" aria-label="Principal">
+    <a href={onHome ? '#topo' : '/'} class="nav__logo" aria-label="CTO da Real.PRO, início">
+      <Image
+        src={logo}
+        alt="CTO da Real.PRO, Business Tech Dev"
+        height={52}
+        width={194}
+        densities={[1, 2]}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </a>
+    <ul class="nav__links">
+      {
+        links.map((link) => {
+          const isCurrent = link.key !== undefined && link.key === current;
+          return (
+            <li>
+              <a href={link.href} class="nav__link" aria-current={isCurrent ? 'page' : undefined}>
+                {link.label}
+              </a>
+            </li>
+          );
+        })
+      }
+      <li>
+        <Button href={onHome ? '#contato' : contactHref} size="sm">Vamos conversar</Button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav {
+    padding-top: 22px;
+    padding-bottom: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .nav__logo {
+    display: flex;
+    align-items: center;
+  }
+
+  .nav__logo img {
+    display: block;
+    height: 52px;
+    width: auto;
+  }
+
+  .nav__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 28px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .nav__link[aria-current='page'] {
+    color: var(--accent);
+  }
+
+  @media (max-width: 720px) {
+    .nav {
+      padding-top: 16px;
+      padding-bottom: 16px;
+      gap: 12px;
+    }
+    .nav__logo img {
+      height: 44px;
+    }
+    .nav__links {
+      width: 100%;
+      gap: 4px 20px;
+    }
+    .nav__links li:last-child {
+      margin-left: auto;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .nav__links {
+      gap: 0 16px;
+    }
+    .nav__links li:last-child {
+      margin-left: 0;
+      width: 100%;
+      margin-top: 8px;
+    }
+    .nav__links li:last-child :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>

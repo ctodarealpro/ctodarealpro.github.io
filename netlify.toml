@@ -1,0 +1,7 @@
+# A Netlify usa dist/404.html automaticamente como página de erro.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
