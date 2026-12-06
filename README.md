@@ -87,7 +87,7 @@ Pontos importantes:
   </Resumo>
   ```
 
-O arquivo `src/content/blog/exemplo-de-post.mdx` é um rascunho de exemplo com todos os elementos. Apague quando publicar o primeiro post de verdade.
+Os posts publicados servem de modelo, por exemplo `src/content/blog/qual-ia-usar-na-empresa-shadow-ai.mdx`. As capas ficam em `src/content/blog/imagens/`, em JPG 16:9 com o assunto centralizado (os cards cortam as laterais).
 
 ## Como adicionar um episódio do podcast
 
