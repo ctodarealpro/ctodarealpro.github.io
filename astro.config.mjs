@@ -8,6 +8,10 @@ export default defineConfig({
   site: 'https://ctodareal.pro',
   output: 'static',
   trailingSlash: 'always',
+  // Endereço do site antigo (Canva). Em site estático vira uma página com meta refresh.
+  redirects: {
+    '/pro': '/',
+  },
   build: {
     // Gera /blog/index.html, /podcast/index.html etc. Funciona em qualquer hospedagem estática.
     format: 'directory',
@@ -15,7 +19,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !page.includes('/404'),
+      filter: (page) => !page.includes('/404') && !page.endsWith('/pro/'),
     }),
   ],
   markdown: {
