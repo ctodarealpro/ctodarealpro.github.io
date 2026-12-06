@@ -194,6 +194,14 @@ O DNS do domínio fica na HostGator (cPanel, **Zone Editor**). Hoje o site em `c
 
 Para voltar para o site do Canva, basta restaurar o registro A antigo (`103.169.142.0`) e o `www`.
 
+### Registros TXT que precisam ficar no DNS
+
+- `google-site-verification=...` na raiz: verifica o domínio no Google Search Console (propriedade de domínio `ctodareal.pro`). Se for apagado, o Search Console perde o acesso.
+- `_github-pages-challenge-ctodarealpro`: protege o domínio no GitHub Pages.
+- O `canva-domain-verify` foi removido em 06/12/2026, porque o site não está mais no Canva.
+
+O sitemap `https://ctodareal.pro/sitemap-index.xml` já foi enviado ao Search Console. Ele se atualiza sozinho a cada publicação.
+
 ## Publicar na Netlify (alternativa)
 
 O arquivo `netlify.toml` já está pronto (build `npm run build`, pasta `dist`).
