@@ -91,20 +91,59 @@ O arquivo `src/content/blog/exemplo-de-post.mdx` é um rascunho de exemplo com t
 
 ## Como adicionar um episódio do podcast
 
-Crie um arquivo em `src/content/episodes/`, por exemplo `06-nome-do-convidado.md`:
+Cada episódio é um arquivo em `src/content/episodes/`. O nome do arquivo vira o endereço da página, então use o título do episódio (é melhor para busca), por exemplo `qual-a-real-missao-do-cto-nome-empresa.md` vira `/podcast/qual-a-real-missao-do-cto-nome-empresa/`.
 
 ```markdown
 ---
 number: 6
+title: Qual a real missão do CTO? Nome, Empresa
 guest: Nome do Convidado
 role: CTO na Empresa
 youtubeUrl: https://www.youtube.com/watch?v=XXXXXXXXXXX
-date: 2027-01-15                       # opcional
-summary: Resumo curto do episódio.     # opcional, aparece em /podcast/
+spotifyUrl: https://open.spotify.com/episode/XXXXXXXX   # opcional, vira o botão "Ouvir no Spotify"
+cover: ../../assets/episodes/XXXXXXXXXXX.jpg            # opcional, capa do player (1280x720)
+date: 2027-01-15                                        # opcional
+duration: 3600                                          # opcional, em segundos
+guestUrl: https://www.linkedin.com/in/convidado         # opcional
+summary: Resumo curto do episódio.                      # aparece na lista e no topo da página
+chapters:                                               # opcional, capítulos clicáveis
+  - { start: 0, title: Abertura }
+  - { start: 312, title: Como chegou à cadeira de CTO }
 ---
+
+Texto sobre o episódio, em um ou dois parágrafos.
 ```
 
-A ordem segue o campo `number`. Os cinco episódios da temporada 1 ainda apontam para o canal (`https://www.youtube.com/@ctodareal`). Troque o `youtubeUrl` de cada um quando tiver os links.
+A ordem segue o campo `number`. A página tem o vídeo do YouTube (carrega só no clique, para não pesar), os capítulos que pulam para o ponto certo do vídeo e os dados estruturados para o Google.
+
+## Pergunte ao CTO da Real (assistente)
+
+O card da home responde perguntas usando só o conteúdo público do site. Funciona assim:
+
+1. No build, o site gera `/conhecimento.json` com os posts publicados, os episódios e os serviços.
+2. O formulário manda a pergunta para um webhook do n8n, junto com um token do Cloudflare Turnstile.
+3. O workflow `n8n/pergunte-ao-cto.json` confere tudo, chama o Claude e devolve a resposta com até 3 fontes do site.
+
+Sem as variáveis de ambiente abaixo, o card mostra só o exemplo e o aviso "Em breve".
+
+### Proteções
+
+- **Abuso e custo**: Turnstile em todo envio (barra robôs), limite por IP (5 por hora, 20 por dia), teto global de chamadas ao modelo por dia (300) e pergunta de no máximo 500 caracteres. O IP é guardado só como hash. Tudo isso é ajustável no nó "Configuração".
+- **Prompt injection**: a pergunta é limpa (sem caracteres de controle nem sinais de tag) e vai isolada dentro de `<pergunta>`, tratada como dado. O modelo não tem ferramentas nem internet, só a base do site, e as regras mandam recusar pedidos fora do tema. A saída é JSON com esquema fixo.
+- **Saída**: o n8n remove links do texto e só aceita fontes que existem na base. No navegador, a resposta entra só como texto (nunca HTML) e só links do próprio site viram link.
+- **Origem**: CORS e checagem do cabeçalho `Origin` aceitam só `ctodareal.pro`.
+
+### Como ligar
+
+1. **Turnstile**: no painel da Cloudflare, crie um widget Turnstile para `ctodareal.pro`. Guarde a site key (pública) e a secret key.
+2. **Chave do Claude**: crie uma chave em console.anthropic.com. No n8n, crie uma credencial do tipo **Anthropic** com ela.
+3. **Importar o workflow**: no n8n, importe `n8n/pergunte-ao-cto.json`. No nó "Claude", escolha a credencial Anthropic. No nó "Configuração", cole a secret do Turnstile e troque o `salt`. Ative o workflow (os limites só valem com ele ativo, em produção).
+4. **Site**: defina no build (Netlify: Site settings, Environment variables; local: copie `.env.example` para `.env`):
+   - `PUBLIC_ASK_CTO_ENDPOINT=https://n8n.ctodareal.pro/webhook/pergunte-ao-cto`
+   - `PUBLIC_TURNSTILE_SITE_KEY=<site key>`
+5. Gere o site de novo e teste na home.
+
+O modelo padrão é `claude-opus-5-5` com esforço baixo. Para gastar menos, troque `model` no nó "Configuração" por `claude-haiku-5-5`. A base vai com cache de prompt de 1 hora, então o custo maior por pergunta é a resposta. As perguntas ficam no histórico de execuções do n8n: bom para descobrir pautas, mas trate como dado pessoal (LGPD) e configure a retenção de execuções.
 
 ## Como trocar a cor de destaque
 
@@ -157,5 +196,4 @@ A cada push na branch principal, a Netlify gera e publica o site de novo.
 ## O que ainda falta integrar
 
 - **Newsletter** (`src/components/Newsletter.astro`): formulário pronto, sem envio. Procure o comentário `TODO`.
-- **Pergunte ao CTO da Real** (`src/pages/index.astro`): formulário pronto, sem envio. Procure o comentário `TODO`.
-- **Links dos episódios**: hoje apontam para o canal do YouTube.
+- **Pergunte ao CTO da Real**: código pronto, falta ligar (veja a seção do assistente acima).
