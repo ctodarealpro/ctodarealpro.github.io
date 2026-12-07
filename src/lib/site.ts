@@ -14,5 +14,8 @@ export const SITE = {
   bio: 'Cofundador da YouDeserve, conselheiro no ecossistema de inovação de Lages e criador do podcast A Real Missão do CTO.',
 } as const;
 
-/** "Agendar uma conversa": por enquanto abre o e-mail. Troque aqui quando houver agenda online. */
-export const SCHEDULE_HREF = `mailto:${SITE.email}`;
+/** Mensagem que já vem escrita quando a pessoa abre o WhatsApp pelo site. */
+const SCHEDULE_MESSAGE = 'Olá, Marco! Vim pelo site do CTO da Real.PRO e gostaria de marcar um momento para conversarmos.';
+
+/** "Agendar uma conversa": abre o WhatsApp do Marco com a mensagem acima. */
+export const SCHEDULE_HREF = `https://wa.me/5549999573676?text=${encodeURIComponent(SCHEDULE_MESSAGE)}`;
