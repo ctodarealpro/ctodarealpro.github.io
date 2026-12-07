@@ -1,0 +1,44 @@
+---
+/**
+ * Google Analytics 4. Fica desligado até existir PUBLIC_GA_ID (G-XXXXXXXXXX) no ambiente do build.
+ * Além das visitas, registra os cliques que importam para o negócio:
+ * agendar pelo WhatsApp, e-mail, "Resuma com IA" e compartilhar.
+ */
+const gaId = import.meta.env.PUBLIC_GA_ID;
+---
+
+{
+  gaId && (
+    <>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+      <script is:inline define:vars={{ gaId }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          dataLayer.push(arguments);
+        }
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', gaId);
+
+        document.addEventListener('click', (e) => {
+          const el = e.target instanceof Element ? e.target.closest('a, button') : null;
+          if (!el) return;
+          const href = el.getAttribute('href') || '';
+          const label = (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 80);
+          let name = '';
+          let params = { link_text: label, page_path: location.pathname };
+          if (el.closest('.ai-sum')) {
+            name = 'resumo_ia';
+          } else if (el.closest('.share')) {
+            name = 'compartilhar';
+          } else if (href.includes('wa.me/')) {
+            name = 'contato_whatsapp';
+          } else if (href.startsWith('mailto:')) {
+            name = 'contato_email';
+          }
+          if (name) gtag('event', name, params);
+        });
+      </script>
+    </>
+  )
+}
