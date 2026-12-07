@@ -4,6 +4,7 @@ import BlogHeader from '../../../components/BlogHeader.astro';
 import PostGrid from '../../../components/PostGrid.astro';
 import Newsletter from '../../../components/Newsletter.astro';
 import { getPosts, TAGS, TAG_SLUGS } from '../../../lib/blog';
+import ogBlog from '../../../assets/og/og-blog.jpg';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -20,6 +21,8 @@ const { tag, posts } = Astro.props;
   title={`${tag} · Blog · CTO da Real.PRO`}
   description={`Artigos do blog CTO da Real sobre ${tag.toLowerCase()}.`}
   current="blog"
+  image={ogBlog}
+  imageAlt="Blog do CTO da Real.PRO: notas da cadeira de CTO"
 >
   <BlogHeader active={tag} label={`Blog · ${tag}`} />
   <section class="container listing" aria-label={`Artigos sobre ${tag}`}>

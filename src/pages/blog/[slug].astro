@@ -10,6 +10,7 @@ import { getPosts, formatDate, readingTime, tagHref, type Post } from '../../lib
 import { SITE } from '../../lib/site';
 import { aiLinks, shareLinks, withUtm } from '../../lib/share';
 import BrandIcon from '../../components/BrandIcon.astro';
+import { BLOG_ID, authorNode, breadcrumb } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -35,27 +36,42 @@ const summarize = aiLinks(data.title, url, post.id);
 const share = shareLinks(data.title, url, post.id);
 const copyUrl = withUtm(url, 'copy_link', 'share', post.id);
 
+const ogImage = data.cover
+  ? new URL((await getImage({ src: data.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src, Astro.site)
+      .href
+  : undefined;
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: data.title,
-  description: data.description,
-  datePublished: data.date.toISOString(),
-  dateModified: (data.updated ?? data.date).toISOString(),
-  inLanguage: 'pt-BR',
-  mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-  url,
-  articleSection: data.tag,
-  author: { '@type': 'Person', name: SITE.author, url: SITE.url },
-  publisher: { '@type': 'Person', name: SITE.author, url: SITE.url },
-  image: data.cover
-    ? new URL((await getImage({ src: data.cover, width: 1200, format: 'jpg' })).src, Astro.site).href
-    : new URL('/og-default.png', Astro.site).href,
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      '@id': `${url}#artigo`,
+      headline: data.title,
+      description: data.description,
+      datePublished: data.date.toISOString(),
+      dateModified: (data.updated ?? data.date).toISOString(),
+      inLanguage: 'pt-BR',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+      url,
+      articleSection: data.tag,
+      wordCount: post.body?.split(/\s+/).filter(Boolean).length,
+      timeRequired: `PT${minutes}M`,
+      isPartOf: { '@type': 'Blog', '@id': BLOG_ID, name: 'Blog do CTO da Real.PRO' },
+      author: authorNode,
+      publisher: authorNode,
+      ...(ogImage && { image: { '@type': 'ImageObject', url: ogImage, width: 1200, height: 630 } }),
+    },
+    breadcrumb([
+      ['Início', `${SITE.url}/`],
+      ['Blog', `${SITE.url}/blog/`],
+      [data.title, url],
+    ]),
+  ],
 };
 ---
 
 <BaseLayout
-  title={`${data.title} · CTO da Real.PRO`}
+  title={data.title.length > 55 ? data.title : `${data.title} · CTO da Real.PRO`}
   description={data.description}
   image={data.cover}
   imageAlt={data.coverAlt}

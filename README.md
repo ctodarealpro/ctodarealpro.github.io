@@ -239,6 +239,13 @@ Como ligar:
 
 Eventos registrados além das visitas: `contato_whatsapp`, `contato_email`, `resumo_ia` e `compartilhar`, cada um com o texto do botão e a página. Para virarem conversões, marque `contato_whatsapp` e `contato_email` como eventos principais no Analytics.
 
+## Imagens de compartilhamento e SEO
+
+- Cada post usa a própria capa como imagem de compartilhamento, recortada em 1200x630 (o tamanho que WhatsApp, LinkedIn, X e Facebook esperam). Episódios usam a capa do episódio.
+- Home, blog e podcast têm imagens próprias em `src/assets/og/` (`og-home.jpg`, `og-blog.jpg`, `og-podcast.jpg`). Qualquer página sem imagem usa a da home.
+- Dados estruturados (JSON-LD) ficam em `src/lib/schema.ts`: WebSite e Person na home, Blog no índice do blog, BlogPosting nos posts, PodcastSeries e PodcastEpisode no podcast, e a trilha de navegação (BreadcrumbList) nas páginas internas.
+- O sitemap traz a data de cada post e episódio (`updated`, ou `date`). Ao revisar um post, preencha `updated` no cabeçalho para o Google saber que mudou.
+
 ## O que ainda falta integrar
 
 - **Newsletter** (`src/components/Newsletter.astro`): formulário pronto, sem envio. Procure o comentário `TODO`.

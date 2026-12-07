@@ -6,17 +6,51 @@ import PostGrid from '../../components/PostGrid.astro';
 import Newsletter from '../../components/Newsletter.astro';
 import Button from '../../components/Button.astro';
 import { getPosts, splitFeatured, pageCount, pageHref, PAGE_SIZE } from '../../lib/blog';
+import { SITE } from '../../lib/site';
+import { BLOG_ID, WEBSITE_ID, authorNode, breadcrumb } from '../../lib/schema';
+import ogBlog from '../../assets/og/og-blog.jpg';
 
 const posts = await getPosts();
 const { featured, rest } = splitFeatured(posts);
 const pages = pageCount(rest);
 const showGrid = posts.length === 0 || rest.length > 0;
+
+const blogUrl = `${SITE.url}/blog/`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Blog',
+      '@id': BLOG_ID,
+      url: blogUrl,
+      name: 'Blog do CTO da Real.PRO',
+      description: 'Notas da cadeira de CTO: liderança técnica, estratégia e IA aplicada.',
+      inLanguage: 'pt-BR',
+      isPartOf: { '@id': WEBSITE_ID },
+      author: authorNode,
+      publisher: authorNode,
+      blogPost: posts.map((p) => ({
+        '@type': 'BlogPosting',
+        headline: p.data.title,
+        url: `${blogUrl}${p.id}/`,
+        datePublished: p.data.date.toISOString(),
+      })),
+    },
+    breadcrumb([
+      ['Início', `${SITE.url}/`],
+      ['Blog', blogUrl],
+    ]),
+  ],
+};
 ---
 
 <BaseLayout
   title="Blog · CTO da Real.PRO"
   description="Notas da cadeira de CTO: textos sobre liderança técnica, estratégia e IA aplicada, escritos a partir do que acontece na prática."
   current="blog"
+  image={ogBlog}
+  imageAlt="Blog do CTO da Real.PRO: notas da cadeira de CTO"
+  jsonLd={jsonLd}
 >
   <BlogHeader />
   <FeaturedPost post={featured} />
