@@ -167,7 +167,7 @@ Botões, links, filtros, ícones e destaques em itálico mudam juntos.
 
 ## Dados de contato e redes
 
-E-mail, telefone, LinkedIn, YouTube, Instagram e a bio curta ficam em `src/lib/site.ts`. O botão "Agendar uma conversa" usa `SCHEDULE_HREF`, no mesmo arquivo. Hoje ele abre o e-mail. Quando houver agenda online, troque o link ali.
+E-mail, telefone, LinkedIn, YouTube, Instagram e a bio curta ficam em `src/lib/site.ts`. O botão "Agendar uma conversa" usa `SCHEDULE_HREF`, no mesmo arquivo. Hoje ele abre o WhatsApp do Marco com uma mensagem pronta (`SCHEDULE_MESSAGE`). Para trocar por uma agenda online, mude o link ali.
 
 ## Publicar no GitHub Pages (atual)
 
