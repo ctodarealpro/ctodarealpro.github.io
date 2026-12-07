@@ -3,6 +3,8 @@ interface ImportMetaEnv {
   readonly PUBLIC_ASK_CTO_ENDPOINT?: string;
   /** Site key do Cloudflare Turnstile (pública). */
   readonly PUBLIC_TURNSTILE_SITE_KEY?: string;
+  /** ID de medição do Google Analytics 4 (G-XXXXXXXXXX). Sem ele, o Analytics fica desligado. */
+  readonly PUBLIC_GA_ID?: string;
 }
 
 interface ImportMeta {

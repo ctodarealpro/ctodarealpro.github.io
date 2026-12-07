@@ -226,6 +226,19 @@ A cada push na branch principal, a Netlify gera e publica o site de novo.
 3. Envie **todo o conteúdo** da pasta `dist/` (não a pasta em si) para `public_html/`. Inclua o arquivo oculto `.htaccess`, que liga a página 404 do site.
 4. Para atualizar, gere de novo e envie os arquivos outra vez, substituindo os antigos.
 
+## Google Analytics
+
+O código fica em `src/components/Analytics.astro` e só entra no site quando existe a variável `PUBLIC_GA_ID` no build.
+
+Como ligar:
+
+1. No Google Analytics, crie uma propriedade para o site e um fluxo de dados da Web com o endereço `https://ctodareal.pro`.
+2. Copie o ID de medição (começa com `G-`).
+3. No GitHub, em Settings, Secrets and variables, Actions, aba Variables, crie `PUBLIC_GA_ID` com esse valor.
+4. Rode o deploy de novo (Actions, "Run workflow") ou faça qualquer merge na `main`.
+
+Eventos registrados além das visitas: `contato_whatsapp`, `contato_email`, `resumo_ia` e `compartilhar`, cada um com o texto do botão e a página. Para virarem conversões, marque `contato_whatsapp` e `contato_email` como eventos principais no Analytics.
+
 ## O que ainda falta integrar
 
 - **Newsletter** (`src/components/Newsletter.astro`): formulário pronto, sem envio. Procure o comentário `TODO`.
