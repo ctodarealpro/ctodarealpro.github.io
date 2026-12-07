@@ -19,6 +19,7 @@ import {
   type Episode,
 } from '../../lib/episodes';
 import { SITE } from '../../lib/site';
+import { PODCAST_ID, authorNode, breadcrumb } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const episodes = await getEpisodes();
@@ -62,12 +63,13 @@ const jsonLd = {
       partOfSeason: { '@type': 'PodcastSeason', seasonNumber: 1 },
       partOfSeries: {
         '@type': 'PodcastSeries',
+        '@id': PODCAST_ID,
         name: 'A Real Missão do CTO',
         url: new URL('/podcast/', Astro.site).href,
         sameAs: [SITE.youtube, SITE.spotify],
       },
       actor: [
-        { '@type': 'Person', name: SITE.author, url: SITE.url },
+        authorNode,
         { '@type': 'Person', name: data.guest, jobTitle: data.role, ...(data.guestUrl ? { sameAs: [data.guestUrl] } : {}) },
       ],
       sameAs: [data.youtubeUrl, data.spotifyUrl].filter(Boolean),
@@ -92,6 +94,11 @@ const jsonLd = {
         url: `${data.youtubeUrl}&t=${c.start}`,
       })),
     },
+    breadcrumb([
+      ['Início', `${SITE.url}/`],
+      ['Podcast', `${SITE.url}/podcast/`],
+      [data.title, url],
+    ]),
   ].filter(Boolean),
 };
 ---

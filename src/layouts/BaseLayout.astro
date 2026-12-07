@@ -6,11 +6,12 @@ import Header, { type NavCurrent } from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '../components/Analytics.astro';
 import { SITE } from '../lib/site';
+import ogHome from '../assets/og/og-home.jpg';
 
 type Props = {
   title: string;
   description?: string;
-  /** Imagem do Open Graph. Sem ela, usa /og-default.png. */
+  /** Imagem de compartilhamento. Sai sempre em 1200x630 (recorte central). Sem ela, usa a da home. */
   image?: ImageMetadata;
   imageAlt?: string;
   type?: 'website' | 'article';
@@ -37,10 +38,13 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = image
-  ? new URL((await getImage({ src: image, width: 1200, format: 'jpg' })).src, Astro.site).href
-  : new URL('/og-default.png', Astro.site).href;
-const ogImageAlt = image ? (imageAlt ?? title) : 'CTO da Real.PRO, Business Tech Dev';
+const OG_W = 1200;
+const OG_H = 630;
+const og = await getImage({ src: image ?? ogHome, width: OG_W, height: OG_H, fit: 'cover', format: 'jpg' });
+const ogImage = new URL(og.src, Astro.site).href;
+const ogImageAlt = image
+  ? (imageAlt ?? title)
+  : 'Marco Aurélio Cevey, CTO da Real.PRO: tecnologia a serviço do negócio, sem teatro.';
 ---
 
 <!doctype html>
@@ -53,6 +57,7 @@ const ogImageAlt = image ? (imageAlt ?? title) : 'CTO da Real.PRO, Business Tech
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#120D1C" />
+    {!noindex && <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
     <meta name="author" content={SITE.author} />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -67,6 +72,9 @@ const ogImageAlt = image ? (imageAlt ?? title) : 'CTO da Real.PRO, Business Tech
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content={String(OG_W)} />
+    <meta property="og:image:height" content={String(OG_H)} />
     <meta property="og:image:alt" content={ogImageAlt} />
     {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
     {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}

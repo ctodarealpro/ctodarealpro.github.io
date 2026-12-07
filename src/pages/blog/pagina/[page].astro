@@ -5,6 +5,7 @@ import PostGrid from '../../../components/PostGrid.astro';
 import Newsletter from '../../../components/Newsletter.astro';
 import Button from '../../../components/Button.astro';
 import { getPosts, splitFeatured, pageCount, pageHref, PAGE_SIZE } from '../../../lib/blog';
+import ogBlog from '../../../assets/og/og-blog.jpg';
 
 export async function getStaticPaths() {
   const { rest } = splitFeatured(await getPosts());
@@ -26,6 +27,8 @@ const { page, pages, posts } = Astro.props;
   title={`Blog, página ${page} · CTO da Real.PRO`}
   description="Notas da cadeira de CTO: textos sobre liderança técnica, estratégia e IA aplicada."
   current="blog"
+  image={ogBlog}
+  imageAlt="Blog do CTO da Real.PRO: notas da cadeira de CTO"
 >
   <BlogHeader label={`Blog · Página ${page}`} />
   <section class="container listing" aria-label={`Artigos, página ${page} de ${pages}`}>

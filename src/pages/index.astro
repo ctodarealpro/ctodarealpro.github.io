@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import SectionLabel from '../components/SectionLabel.astro';
@@ -14,24 +14,17 @@ import { getPosts, TAGS } from '../lib/blog';
 import { SITE, SCHEDULE_HREF } from '../lib/site';
 import { services, aiItems } from '../lib/offer';
 import AskCto from '../components/AskCto.astro';
+import { personNode, websiteNode } from '../lib/schema';
 
 const posts = (await getPosts()).slice(0, 3);
 const episodes = await getEpisodes();
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-const personJsonLd = {
+const photo = await getImage({ src: marco, width: 800, format: 'jpg' });
+const homeJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: SITE.author,
-  jobTitle: 'CTO',
-  url: SITE.url,
-  email: `mailto:${SITE.email}`,
-  telephone: '+5549999573676',
-  image: new URL('/og-default.png', SITE.url).href,
-  description: SITE.description,
-  sameAs: [SITE.linkedin, SITE.youtube, SITE.instagram],
-  knowsAbout: ['Estratégia de tecnologia', 'Liderança técnica', 'IA generativa', 'Produtos digitais', 'Startups'],
+  '@graph': [websiteNode, personNode(new URL(photo.src, SITE.url).href)],
 };
 ---
 
@@ -39,7 +32,7 @@ const personJsonLd = {
   title="CTO da Real.PRO · Tecnologia a serviço do negócio, sem teatro"
   description={SITE.description}
   current="home"
-  jsonLd={personJsonLd}
+  jsonLd={homeJsonLd}
 >
   <!-- Abertura -->
   <section id="topo" class="container hero">
