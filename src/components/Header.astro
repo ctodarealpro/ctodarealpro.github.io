@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-ctodareal-pro.png';
 import Button from './Button.astro';
+import { SITE } from '../lib/site';
 
 export type NavCurrent = 'home' | 'blog' | 'podcast' | undefined;
 
@@ -24,7 +25,7 @@ const links = [
 ---
 
 <header class="site-header">
-  <nav class="container nav" aria-label="Principal">
+  <nav class="container nav" aria-label="Principal" data-nav>
     <a href={onHome ? '#topo' : '/'} class="nav__logo" aria-label="CTO da Real.PRO, início">
       <Image
         src={logo}
@@ -36,25 +37,72 @@ const links = [
         fetchpriority="high"
       />
     </a>
-    <ul class="nav__links">
-      {
-        links.map((link) => {
-          const isCurrent = link.key !== undefined && link.key === current;
-          return (
-            <li>
-              <a href={link.href} class="nav__link" aria-current={isCurrent ? 'page' : undefined}>
-                {link.label}
-              </a>
-            </li>
-          );
-        })
-      }
-      <li>
-        <Button href={onHome ? '#contato' : contactHref} size="sm">Vamos conversar</Button>
-      </li>
-    </ul>
+
+    <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="menu-principal" data-nav-toggle>
+      <span class="nav__toggle-label">Menu</span>
+      <span class="nav__toggle-icon" aria-hidden="true"><span></span><span></span></span>
+    </button>
+
+    <div class="nav__panel" id="menu-principal" data-nav-panel>
+      <ul class="nav__links">
+        {
+          links.map((link) => {
+            const isCurrent = link.key !== undefined && link.key === current;
+            return (
+              <li>
+                <a href={link.href} class="nav__link" aria-current={isCurrent ? 'page' : undefined}>
+                  {link.label}
+                </a>
+              </li>
+            );
+          })
+        }
+        <li class="nav__cta">
+          <Button href={onHome ? '#contato' : contactHref} size="sm">Vamos conversar</Button>
+        </li>
+      </ul>
+      <p class="nav__contact">
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </p>
+    </div>
   </nav>
 </header>
+
+<script>
+  // Menu do mobile: abre e fecha o painel. Sem JavaScript, os links continuam visíveis (ver CSS).
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  const toggle = nav?.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const panel = nav?.querySelector<HTMLElement>('[data-nav-panel]');
+
+  if (nav && toggle && panel) {
+    nav.classList.add('is-enhanced');
+    const label = toggle.querySelector('.nav__toggle-label');
+
+    const header = nav.closest<HTMLElement>('header');
+
+    const setOpen = (open: boolean, focusToggle = false) => {
+      if (open && header) nav.style.setProperty('--nav-h', `${Math.round(header.getBoundingClientRect().bottom)}px`);
+      nav.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      if (label) label.textContent = open ? 'Fechar' : 'Menu';
+      document.documentElement.classList.toggle('nav-locked', open);
+      if (open) panel.querySelector<HTMLElement>('a')?.focus();
+      else if (focusToggle) toggle.focus();
+    };
+
+    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+    panel.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) setOpen(false, true);
+    });
+    // Se a tela crescer para o tamanho de desktop com o menu aberto, fecha.
+    window.matchMedia('(min-width: 881px)').addEventListener('change', (e) => {
+      if (e.matches) setOpen(false);
+    });
+  }
+</script>
 
 <style>
   .site-header {
@@ -65,7 +113,6 @@ const links = [
     padding-top: 22px;
     padding-bottom: 22px;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
@@ -80,6 +127,11 @@ const links = [
     display: block;
     height: 52px;
     width: auto;
+  }
+
+  .nav__panel {
+    display: flex;
+    align-items: center;
   }
 
   .nav__links {
@@ -104,35 +156,190 @@ const links = [
     color: var(--accent);
   }
 
-  @media (max-width: 720px) {
+  .nav__toggle,
+  .nav__contact {
+    display: none;
+  }
+
+  /* Mobile e tablet */
+  @media (max-width: 880px) {
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      /* Fundo sólido: backdrop-filter aqui prenderia o painel fixo dentro do cabeçalho. */
+      background: var(--bg);
+    }
+
+    /* Âncoras (#servicos, #contato...) não ficam escondidas sob o cabeçalho fixo. */
+    :global([id]) {
+      scroll-margin-top: 80px;
+    }
+
     .nav {
-      padding-top: 16px;
-      padding-bottom: 16px;
-      gap: 12px;
+      padding-top: 12px;
+      padding-bottom: 12px;
     }
+
     .nav__logo img {
-      height: 44px;
+      height: 42px;
     }
-    .nav__links {
+
+    /* Sem JavaScript: links em linha abaixo do logo, como antes. */
+    .nav:not(.is-enhanced) {
+      flex-wrap: wrap;
+    }
+    .nav:not(.is-enhanced) .nav__panel {
       width: 100%;
+    }
+    .nav:not(.is-enhanced) .nav__links {
       gap: 4px 20px;
     }
-    .nav__links li:last-child {
-      margin-left: auto;
+
+    /* Com JavaScript: botão Menu e painel em tela cheia. */
+    .nav.is-enhanced .nav__toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 44px;
+      padding: 0 16px 0 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav__toggle:hover {
+      border-color: var(--accent-hover);
+    }
+
+    .nav__toggle-icon {
+      position: relative;
+      width: 18px;
+      height: 12px;
+    }
+
+    .nav__toggle-icon span {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition:
+        transform 0.2s ease,
+        top 0.2s ease;
+    }
+
+    .nav__toggle-icon span:first-child {
+      top: 1px;
+    }
+
+    .nav__toggle-icon span:last-child {
+      top: 9px;
+    }
+
+    .nav.is-open .nav__toggle-icon span:first-child {
+      top: 5px;
+      transform: rotate(45deg);
+    }
+
+    .nav.is-open .nav__toggle-icon span:last-child {
+      top: 5px;
+      transform: rotate(-45deg);
+    }
+
+    .nav.is-enhanced .nav__panel {
+      position: fixed;
+      inset: var(--nav-h, 67px) 0 0 0;
+      z-index: 49;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 24px var(--gutter) 32px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      overflow-y: auto;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        visibility 0s linear 0.2s;
+    }
+
+    .nav.is-open .nav__panel {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .nav.is-enhanced .nav__links {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .nav.is-enhanced .nav__link {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 64px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-serif);
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .nav.is-enhanced .nav__link::after {
+      content: '→';
+      font-family: var(--font-sans);
+      font-size: 20px;
+      color: var(--muted);
+    }
+
+    .nav.is-enhanced .nav__link[aria-current='page'] {
+      color: var(--accent);
+    }
+
+    .nav.is-enhanced .nav__cta {
+      margin-top: 28px;
+    }
+
+    .nav.is-enhanced .nav__cta :global(.btn) {
+      width: 100%;
+      height: 52px;
+      font-size: 16px;
+    }
+
+    .nav.is-enhanced .nav__contact {
+      display: block;
+      margin: 20px 0 0;
+      text-align: center;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    :global(html.nav-locked) {
+      overflow: hidden;
     }
   }
 
-  @media (max-width: 420px) {
-    .nav__links {
-      gap: 0 16px;
-    }
-    .nav__links li:last-child {
-      margin-left: 0;
-      width: 100%;
-      margin-top: 8px;
-    }
-    .nav__links li:last-child :global(.btn) {
-      width: 100%;
+  @media (prefers-reduced-motion: reduce) {
+    .nav__panel,
+    .nav__toggle-icon span {
+      transition: none !important;
     }
   }
 </style>
