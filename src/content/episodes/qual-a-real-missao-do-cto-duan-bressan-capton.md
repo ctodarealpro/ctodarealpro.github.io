@@ -9,7 +9,7 @@ cover: ../../assets/episodes/rkgAVM2c6HY.jpg
 date: 2023-12-16
 duration: 3759  # segundos
 guestUrl: https://www.linkedin.com/in/duanbressan/
-summary: "Duan Bressan foi CTO e fundador da PackID by SYOS, startup de monitoramento de cargas frias que ele vendeu. Hoje CEO e investidor na Capton, ele fala de visão de negócio para o CTO, relação com investidores e da integração com uma multinacional após a venda."
+summary: "Duan Bressan foi CTO e fundador da PackID by SYOS, startup de monitoramento de cargas frias que ele vendeu. Hoje CEO e investidor na Capton, ele fala de visão de negócio para o CTO, relação com investidores e a integração com uma multinacional depois da venda."
 chapters:
   - { start: 0, title: "Introdução" }
   - { start: 90, title: "Patrocinadores" }
@@ -25,6 +25,6 @@ chapters:
   - { start: 3632, title: "Próximo Episódio" }
 ---
 
-Quarto episódio da primeira temporada. Duan Bressan foi CTO e fundador da PackID by SYOS, startup de monitoramento de cargas frias, e vendeu a empresa. Hoje ele é CEO e investidor na Capton Impulsionadora de Negócios, sempre unindo estratégia comercial e tecnologia nos negócios em que investe.
+Quarto episódio da primeira temporada. Duan Bressan foi CTO e fundador da PackID by SYOS, startup de monitoramento de cargas frias, e vendeu a empresa. Hoje ele é CEO e investidor na Capton Impulsionadora de Negócios, e junta estratégia comercial e tecnologia nos negócios em que investe.
 
-O episódio traz a visão de um empreendedor experiente sobre o papel do CTO: equilíbrio no desenvolvimento, como fazer o time remar junto, como lidar com investidores no crescimento da startup e o que ajuda a valorizar a empresa comercialmente.
+Na conversa, ele dá a visão de quem já empreendeu bastante sobre o papel do CTO: equilíbrio no desenvolvimento, como fazer o time remar junto, como lidar com investidores no crescimento da startup e o que ajuda a valorizar a empresa comercialmente.

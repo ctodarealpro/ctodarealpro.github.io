@@ -8,7 +8,7 @@ spotifyUrl: https://open.spotify.com/episode/1Sje4f4b6J0aGmqRheKObA
 cover: ../../assets/episodes/HwrcKNvv1JM.jpg
 date: 2023-11-03
 duration: 4090  # segundos
-summary: "Jackson Cenci, CTO da NDD Tech, tem mais de 20 anos de experiência e lidera um time de mais de 200 programadores. Ele fala sobre ser ponte estratégica com o negócio, gerir a pressão, motivar o time e as etapas críticas do desenvolvimento de produto."
+summary: "Jackson Cenci, CTO da NDD Tech, tem mais de 20 anos de experiência e lidera um time de mais de 200 programadores. Ele fala sobre fazer a ponte entre a tecnologia e o negócio, gerir a pressão, motivar o time e as etapas críticas do desenvolvimento de produto."
 chapters:
   - { start: 0, title: "Introdução" }
   - { start: 150, title: "Apresentação Jackson" }
@@ -27,6 +27,6 @@ chapters:
   - { start: 4053, title: "Próximo Episódio" }
 ---
 
-Segundo episódio da primeira temporada. Descobrimos as principais habilidades da função de CTO com Jackson Cenci, CTO da NDD Tech, que tem mais de 20 anos de experiência na área e lidera um time de mais de 200 programadores.
+Segundo episódio da primeira temporada. Conversei sobre as principais habilidades de um CTO com Jackson Cenci, CTO da NDD Tech, que tem mais de 20 anos de experiência na área e lidera um time de mais de 200 programadores.
 
 A conversa passa pela gestão estratégica da tecnologia, pela experiência do cliente e do desenvolvedor, por conselhos para novos profissionais e por como a carreira influenciou a forma como ele lidera.

@@ -19,7 +19,7 @@ const { tag, posts } = Astro.props;
 
 <BaseLayout
   title={`${tag} · Blog · CTO da Real.PRO`}
-  description={`Artigos do blog CTO da Real sobre ${tag.toLowerCase()}.`}
+  description={`Textos do Marco Aurélio Cevey sobre ${tag === 'IA na prática' ? tag : tag.toLowerCase()}, no blog do CTO da Real.PRO.`}
   current="blog"
   image={ogBlog}
   imageAlt="Blog do CTO da Real.PRO: notas da cadeira de CTO"

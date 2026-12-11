@@ -28,6 +28,6 @@ chapters:
   - { start: 3225, title: "Próximo Episódio" }
 ---
 
-Terceiro episódio da primeira temporada. Conversamos com Gabriel Schenato, CTO da ilergic healthtech, startup focada em pessoas com restrições alimentares e com mais de 18 mil usuários.
+Terceiro episódio da primeira temporada. Conversei com Gabriel Schenato, CTO da ilergic healthtech, startup focada em pessoas com restrições alimentares e com mais de 18 mil usuários.
 
 Gabriel fala sobre o que mais pesa na criação de um produto para a saúde, como superou um desafio técnico importante, como lidar com estimativas e dá dicas para CTOs iniciantes e para quem está montando uma startup do zero.

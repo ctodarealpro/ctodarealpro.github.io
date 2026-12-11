@@ -34,4 +34,4 @@ chapters:
 
 Quinto e último episódio da primeira temporada, com a primeira liderança feminina de tecnologia do podcast. Mariane Lima de Andrade é coordenadora de desenvolvimento na NDD Tech e está na área desde 2012: começou como testadora, virou programadora e seguiu para a liderança de pessoas.
 
-Ela compartilha a rotina, os desafios e os aprendizados de liderar pessoas num produto desafiador, e dá dicas para quem quer mudar de carreira, se posicionar e chegar a um cargo de liderança.
+Ela conta a rotina, os desafios e o que aprendeu liderando pessoas num produto difícil, e dá dicas para quem quer mudar de carreira, se posicionar e chegar a um cargo de liderança.
