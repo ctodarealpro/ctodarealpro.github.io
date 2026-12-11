@@ -29,7 +29,7 @@ const homeJsonLd = {
 ---
 
 <BaseLayout
-  title="CTO da Real.PRO · Tecnologia a serviço do negócio, sem teatro"
+  title="CTO da Real.PRO · Marco Aurélio Cevey, tecnologia e IA para empresas"
   description={SITE.description}
   current="home"
   jsonLd={homeJsonLd}
@@ -38,13 +38,14 @@ const homeJsonLd = {
   <section id="topo" class="container hero">
     <div class="hero__text">
       <SectionLabel size="lg" class="hero__label">Business · Tech · Dev · IA</SectionLabel>
-      <h1 class="serif hero__title">Tecnologia a serviço do <em>negócio</em>, sem teatro.</h1>
+      <h1 class="serif hero__title">Eu ajudo empresas a decidir onde investir em tecnologia e a <em>colocar isso para rodar</em>.</h1>
       <p class="hero__lead">
-        Sou Marco Aurélio Cevey. Ajudo startups e empresas em crescimento a tomar decisões de tecnologia que fazem
-        sentido para o caixa, o time e o cliente. Da ideia à execução.
+        Sou o Marco Aurélio Cevey. Trabalho com produto digital e tecnologia há mais de 12 anos. Hoje sou cofundador
+        da YouDeserve, trabalho na Cevey Adegas e atendo empresas que precisam de alguém para pensar a tecnologia
+        junto com o negócio.
       </p>
       <div class="hero__actions">
-        <Button href={SCHEDULE_HREF} size="lg" target="_blank" rel="noopener">Agendar uma conversa</Button>
+        <Button href={SCHEDULE_HREF} size="lg" target="_blank" rel="noopener">Marcar uma conversa</Button>
         <Button href="#podcast" variant="outline" size="lg">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="var(--teal)">
             <path d="M4 2.5v11l9-5.5z"></path>
@@ -75,7 +76,10 @@ const homeJsonLd = {
       <p class="band__title">
         Biz<span>,</span> Tech<span>,</span> Dev<span>.</span>
       </p>
-      <p class="band__quote">A tecnologia é o meio. O fim é o negócio de pé.</p>
+      <p class="band__quote">
+        No mesmo dia eu converso com o sócio sobre margem e com o dev sobre arquitetura. É nesse meio do caminho
+        que eu trabalho.
+      </p>
     </div>
   </section>
 
@@ -84,9 +88,9 @@ const homeJsonLd = {
     <div class="section-head">
       <div>
         <SectionLabel>Como te ajudo</SectionLabel>
-        <h2 id="servicos-titulo" class="h2">Cinco formas de trabalharmos juntos</h2>
+        <h2 id="servicos-titulo" class="h2">Como eu posso te ajudar</h2>
       </div>
-      <a href="#contato" class="link-underline">Solicitar orçamento</a>
+      <a href="#contato" class="link-underline">Pedir um orçamento</a>
     </div>
     <div class="services__grid">
       {
@@ -117,8 +121,8 @@ const homeJsonLd = {
         ))
       }
       <a href="#contato" class="service service--cta">
-        <span class="serif service__cta-text">Não sabe por onde começar? <em>Vamos conversar.</em></span>
-        <span class="service__cta-btn">Solicitar orçamento</span>
+        <span class="serif service__cta-text">Não sabe qual deles é o seu caso? <em>Me chama que a gente descobre junto.</em></span>
+        <span class="service__cta-btn">Pedir um orçamento</span>
       </a>
     </div>
   </section>
@@ -128,10 +132,10 @@ const homeJsonLd = {
     <div class="container ai__inner">
       <div class="ai__text">
         <SectionLabel>IA na prática</SectionLabel>
-        <h2 id="ia-titulo" class="h2 serif">IA que entra na operação, <em>não só no slide.</em></h2>
+        <h2 id="ia-titulo" class="h2 serif">Eu uso IA nas minhas empresas <em>antes de recomendar para a sua.</em></h2>
         <p class="ai__lead">
-          Antes de escolher ferramenta, a gente descobre onde a IA paga a conta. Depois coloca para rodar, conectada
-          aos sistemas que você já usa.
+          Na Cevey Adegas, agentes de IA preparam as respostas para os clientes dos marketplaces e conferem estoque e
+          preço entre os canais. Eu reviso e aprovo antes de sair. É esse aprendizado que eu levo para os clientes.
         </p>
         <div class="ai__items">
           {
@@ -169,7 +173,7 @@ const homeJsonLd = {
     <div class="section-head section-head--blog">
       <div>
         <SectionLabel>Blog</SectionLabel>
-        <h2 id="blog-titulo" class="h2">Notas da cadeira de CTO</h2>
+        <h2 id="blog-titulo" class="h2">O que eu ando escrevendo</h2>
       </div>
       <a href="/blog/" class="link-underline">Ver todos os artigos</a>
     </div>
@@ -185,15 +189,14 @@ const homeJsonLd = {
   <!-- Sobre -->
   <section id="sobre" class="about" aria-labelledby="sobre-titulo">
     <div class="container about__inner">
-      <h2 id="sobre-titulo" class="serif about__title">Empreendedor que escreve código e lê balanço.</h2>
+      <h2 id="sobre-titulo" class="serif about__title">Quem sou eu</h2>
       <div class="about__text">
+        <p>Sou de Lages, em Santa Catarina, e trabalho com tecnologia e negócios digitais há mais de 12 anos.</p>
         <p>
-          São mais de 12 anos desenvolvendo produtos e negócios digitais, com foco em startups e tecnologia
-          emergente. Minha abordagem junta profundidade técnica com visão de negócio para transformar ideias em
-          soluções concretas e sustentáveis.
+          Hoje divido o meu tempo entre a YouDeserve, que eu cofundei, a Cevey Adegas e projetos com outras empresas.
+          Também sou conselheiro no Instituto Orion e gravo o podcast A Real Missão do CTO.
         </p>
-        <p>{SITE.bio}</p>
-        <a href={SITE.linkedin} class="link-underline about__link">Ver trajetória no LinkedIn</a>
+        <a href={SITE.linkedin} class="link-underline about__link">Ver minha trajetória no LinkedIn</a>
       </div>
     </div>
   </section>
