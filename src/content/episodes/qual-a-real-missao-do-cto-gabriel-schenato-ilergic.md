@@ -15,17 +15,17 @@ chapters:
   - { start: 175, title: "Apresentação Gabriel" }
   - { start: 373, title: "Patrocinadores" }
   - { start: 439, title: "História ilergic e Gabriel" }
-  - { start: 752, title: "Como o Modelo de Negócios Impacta no Formato do Produto" }
-  - { start: 945, title: "O que Mais Impacta na Criação de Um Produto Para a Saúde" }
-  - { start: 1042, title: "Superação de Um Desafio Técnico" }
-  - { start: 1289, title: "Como Validar Hipóteses na Startup" }
-  - { start: 1523, title: "Dicas para CTOs Iniciais" }
-  - { start: 1716, title: "Desafios Técnicos Trabalhando com uma Healthtech" }
-  - { start: 2302, title: "Dicas Para quem Está Montando Uma Startup do Zero" }
-  - { start: 2483, title: "Desafios com Estimativas" }
-  - { start: 3008, title: "Qual a Real Missão do CTO?" }
+  - { start: 752, title: "Como o modelo de negócios impacta o formato do produto" }
+  - { start: 945, title: "O que mais pesa na criação de um produto para a saúde" }
+  - { start: 1042, title: "Superação de um desafio técnico" }
+  - { start: 1289, title: "Como validar hipóteses na startup" }
+  - { start: 1523, title: "Dicas para CTOs iniciantes" }
+  - { start: 1716, title: "Desafios técnicos trabalhando com uma healthtech" }
+  - { start: 2302, title: "Dicas para quem está montando uma startup do zero" }
+  - { start: 2483, title: "Desafios com estimativas" }
+  - { start: 3008, title: "Qual a real missão do CTO?" }
   - { start: 3113, title: "Agradecimentos" }
-  - { start: 3225, title: "Próximo Episódio" }
+  - { start: 3225, title: "Próximo episódio" }
 ---
 
 Terceiro episódio da primeira temporada. Conversei com Gabriel Schenato, CTO da ilergic healthtech, startup focada em pessoas com restrições alimentares e com mais de 18 mil usuários.

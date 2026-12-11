@@ -13,18 +13,18 @@ chapters:
   - { start: 0, title: "Introdução" }
   - { start: 80, title: "Patrocinadores" }
   - { start: 91, title: "Apresentação Leo" }
-  - { start: 250, title: "O que a Quiron Faz" }
-  - { start: 350, title: "Quais os Principais Desafios" }
-  - { start: 625, title: "Como Sair do Tecniquês" }
-  - { start: 675, title: "Momentos Decisivos" }
-  - { start: 1257, title: "Lidando Com a Pressão" }
-  - { start: 1542, title: "Aplicando Novas Tecnologias na Quiron" }
-  - { start: 1707, title: "E a Gestão da Equipe" }
-  - { start: 1895, title: "A Relação com a Cultura Empresarial" }
-  - { start: 2134, title: "O Papel do CTO Com os Outros Setores da Empresa" }
-  - { start: 2466, title: "Trade Offs na Criação de Produtos Digitais" }
-  - { start: 2925, title: "Principais Aprendizados e Conselhos" }
-  - { start: 3077, title: "Qual é a Real Missão do CTO?" }
+  - { start: 250, title: "O que a Quiron faz" }
+  - { start: 350, title: "Quais os principais desafios" }
+  - { start: 625, title: "Como sair do tecniquês" }
+  - { start: 675, title: "Momentos decisivos" }
+  - { start: 1257, title: "Lidando com a pressão" }
+  - { start: 1542, title: "Aplicando novas tecnologias na Quiron" }
+  - { start: 1707, title: "E a gestão da equipe" }
+  - { start: 1895, title: "A relação com a cultura empresarial" }
+  - { start: 2134, title: "O papel do CTO com os outros setores da empresa" }
+  - { start: 2466, title: "Trade-offs na criação de produtos digitais" }
+  - { start: 2925, title: "Principais aprendizados e conselhos" }
+  - { start: 3077, title: "Qual é a real missão do CTO?" }
   - { start: 3166, title: "Agradecimentos" }
 ---
 
