@@ -7,7 +7,7 @@ export const services = [
   },
   {
     title: 'CTO & Board as a Service',
-    text: 'Liderança técnica sob demanda ou assento no conselho: decisões estratégicas, estrutura de time e validação de soluções.',
+    text: 'Liderança técnica sob demanda ou assento no conselho: decisões estratégicas, estrutura de time e validação de escolhas técnicas.',
     icon: '<circle cx="12" cy="7" r="3"/><path d="M6 20v-1a6 6 0 0 1 12 0v1"/><circle cx="4.5" cy="10" r="2"/><circle cx="19.5" cy="10" r="2"/><path d="M2 18a3 3 0 0 1 3-3M22 18a3 3 0 0 0-3-3"/>',
   },
   {
@@ -30,7 +30,7 @@ export const services = [
 export const aiItems = [
   {
     title: 'Diagnóstico de IA',
-    text: 'Mapeamos processos, dados e custos para achar onde a IA gera retorno de verdade e o que não vale o esforço agora.',
+    text: 'Mapeamos processos, dados e custos para achar onde a IA gera retorno concreto e o que não vale o esforço agora.',
   },
   {
     title: 'Agentes e automações',
