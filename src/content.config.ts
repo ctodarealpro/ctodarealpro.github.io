@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-export const TAGS = ['Liderança', 'Estratégia', 'IA na prática'] as const;
+export const TAGS = ['Liderança', 'Estratégia', 'IA na prática', 'Impressão 3D'] as const;
 
 const blog = defineCollection({
   loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),

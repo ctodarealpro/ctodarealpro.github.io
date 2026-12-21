@@ -34,7 +34,7 @@ export function personNode(photoUrl: string) {
     image: photoUrl,
     description: SITE.description,
     sameAs: [SITE.linkedin, SITE.youtube, SITE.instagram],
-    knowsAbout: ['Estratégia de tecnologia', 'Liderança técnica', 'IA generativa', 'Produtos digitais', 'Startups'],
+    knowsAbout: ['Estratégia de tecnologia', 'Liderança técnica', 'IA generativa', 'Produtos digitais', 'Startups', 'Manufatura aditiva'],
   };
 }
 

@@ -1,0 +1,88 @@
+---
+title: 'Projetei com IA uma capa para o meu secador de filamentos e publiquei no MakerWorld'
+description: 'Não achei a peça pronta, medi a tela e pedi ao Claude para projetar. Foram quatro rodadas de ajuste até a capa funcionar. Conto o processo e o que a IA muda na manufatura aditiva.'
+date: 2026-12-21
+tag: Impressão 3D
+featured: false
+cover: ./imagens/capa-impressao-3d-ia-capa-articulada.jpg
+coverAlt: Bancada de trabalho à noite com uma impressora 3D imprimindo uma capa articulada, um secador de filamentos, rolos coloridos, paquímetro e um notebook com um modelo 3D e um assistente de IA.
+draft: false
+---
+
+import Resumo from '../../components/Resumo.astro';
+
+Fora do trabalho com tecnologia, eu imprimo peças em 3D. Começou como hobby e virou uma boa forma de testar, na prática, o que a IA consegue fazer fora da tela.
+
+Este post conta a primeira peça que projetei com ajuda do Claude e publiquei para qualquer pessoa baixar: uma capa articulada para o meu secador de filamentos.
+
+<Resumo>
+- Precisei de uma capa para o secador de filamentos e não encontrei nenhuma pronta.
+- Medi as peças, reuni outros modelos como referência e pedi ao Claude para projetar a nova.
+- Foram quatro rodadas de melhoria de design até a peça funcionar. Hoje eu uso a capa e ela está publicada no MakerWorld.
+- O que muda é o custo de ter uma ideia e testá-la: ficou muito menor.
+</Resumo>
+
+## O problema: uma capa que ninguém tinha feito
+
+Meu secador de filamentos é o Chitu FilaPartner E1. A tela touchscreen de 3,5 polegadas fica exposta à poeira e a toques acidentais, então eu queria uma capa articulada para ela. Procurei nos lugares de sempre e não achei nada que servisse.
+
+Isso acontece com frequência em impressão 3D: quem tem um equipamento específico muitas vezes fica sem a peça que precisa. Antes, o caminho era aprender modelagem 3D do zero ou desistir da ideia.
+
+## Como foi o processo
+
+Foi menos mágico e mais parecido com um projeto comum, com medição, referência e revisão.
+
+1. **Medi a tela e as peças.** Sem equipamento especial: larguras, alturas e o espaço que a capa precisaria ocupar. A tela do secador tem 102 x 70 mm e 11 mm de espessura.
+2. **Juntei outros modelos como referência.** Peças parecidas, de outros autores, para mostrar ao Claude o tipo de solução de articulação e de encaixe que eu queria.
+3. **Pedi ao Claude para projetar a capa** com base nas minhas medidas e nessas referências.
+4. **Imprimi, testei e voltei com os problemas.** Foram quatro rodadas de melhoria de design, cada uma corrigindo o que a anterior deixou a desejar na bancada.
+
+A quarta versão funcionou. Eu uso a capa hoje no secador, e o modelo está publicado aqui: [Hinged Screen Cover for Chitu FilaPartner E1, no MakerWorld](https://makerworld.com/en/models/3867819-hinged-screen-cover-for-chitu-filapartner-e1).
+
+O ponto mais interessante é o ciclo. Cada impressão virava uma informação concreta sobre o que ajustar, e a IA ajudava a converter essa informação em uma nova versão do projeto. É o mesmo ciclo de qualquer produto: construir, medir, aprender.
+
+## O resultado
+
+São duas peças, sem parafusos, ímãs, cola nem suportes de impressão:
+
+- **Um anel** que se encaixa na tela por trás, com seis linguetas flexíveis (duas de cada lado e duas embaixo).
+- **Uma tampa articulada** que encaixa no anel, abre mais de 135 graus para não atrapalhar o uso do touch e fecha com um pequeno clique na parte de baixo.
+
+A tampa tem duas versões: lisa, ou com o logotipo da Chitu em uma segunda cor de filamento. A versão com logo é só para uso pessoal, e a página deixa claro que o acessório é não oficial e não tem ligação com a Chitu Systems.
+
+![Capa articulada aberta sobre a tela touchscreen do secador de filamentos Chitu FilaPartner E1.](./imagens/impressao-3d-capa-aberta-no-secador.jpg)
+
+![Capa fechada, na versão com o logotipo da Chitu impresso em preto sobre a tampa branca.](./imagens/impressao-3d-capa-fechada-com-logo.jpg)
+
+Para imprimir, testei na Bambu Lab A1, com PLA, bico de 0,4 mm, camadas de 0,20 mm e sem suportes. O anel leva cerca de 39 minutos e 15 g de filamento, a tampa lisa cerca de 37 minutos e 21 g, e a tampa com logo cerca de 46 minutos e 22 g. Os detalhes de montagem e as configurações completas estão na página do modelo.
+
+## Por que publiquei
+
+Se eu tive essa necessidade, provavelmente outras pessoas com o mesmo secador também tiveram. Publicar custa pouco e abre a chance de ajudar quem estava na mesma busca. Na descrição, já deixei avisado que as medidas podem variar um pouco entre lotes do equipamento e que respondo aos comentários e ajusto as tolerâncias se alguém precisar.
+
+O MakerWorld é um repositório aberto de modelos para impressão 3D. Quem baixa imprime com o próprio filamento e a própria impressora, e a comunidade pode ajudar a melhorar o projeto com o uso.
+
+## As possibilidades que isso abre
+
+A impressão 3D com filamento se popularizou, e a comunidade compartilha modelos o tempo todo. A IA entra no passo que antes exigia mais conhecimento técnico: levar uma ideia e algumas medidas até um modelo que dá para imprimir.
+
+Para um negócio, isso aponta para usos práticos:
+
+- **Protótipos rápidos.** Testar o formato de uma peça ou de um produto em horas, antes de investir em molde ou em fornecedor.
+- **Peças sob medida.** Suportes, encaixes, gabaritos e capas que não existem no mercado ou não compensam para a indústria.
+- **Reposição de peças.** Um componente quebrado de um equipamento antigo pode voltar a existir.
+- **Produtos personalizados.** Pequenas séries ou itens únicos, com a cara do cliente.
+
+Nada disso substitui a produção industrial em escala. O ganho está no espaço entre a ideia e o primeiro produto, que ficou muito mais barato de percorrer.
+
+## O que vem depois: propriedade intelectual
+
+Uma pergunta que esse caminho levanta é de quem é a criação. Quando uma pessoa mede, define o problema, escolhe as referências e conduz a IA por várias rodadas, e depois publica o resultado para outros usarem, como ficam a autoria, as licenças e o uso de modelos de outras pessoas como referência?
+
+Ainda não tenho uma resposta fechada, e é um tema grande o bastante para um post próprio. Pretendo trazer isso em outro momento.
+
+## Como posso ajudar
+
+Eu uso a impressão 3D como hobby e também como ferramenta de trabalho. Se a sua empresa quer entender onde a manufatura aditiva faz sentido, seja para prototipação, produção de peças ou produtos personalizados, [vamos conversar](/#contato).
+
+E se você tem o mesmo secador de filamentos, a capa está lá no MakerWorld. Se imprimir, me conta como ficou.

@@ -25,6 +25,11 @@ export const services = [
     text: 'O time já usa ChatGPT por conta própria e ninguém sabe que dado está saindo da empresa. Eu ajudo a organizar: regras de uso, cuidado com os dados e com a LGPD, escolha das ferramentas e acompanhamento do time nas primeiras semanas. Pode ser para a empresa toda ou para um caso específico.',
     icon: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/><path d="M5 16v4M3 18h4"/>',
   },
+  {
+    title: 'Impressão 3D na empresa',
+    text: 'Você quer testar um produto antes de investir em molde, ou precisa de uma peça que não existe pronta. Eu ajudo a adotar manufatura aditiva com impressoras 3D para prototipação, produção de peças e produtos personalizados, usando IA no projeto.',
+    icon: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+  },
 ];
 
 export const aiItems = [
