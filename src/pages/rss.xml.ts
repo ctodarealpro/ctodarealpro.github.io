@@ -7,7 +7,7 @@ export async function GET(context: APIContext) {
   const posts = await getPosts();
   return rss({
     title: 'CTO da Real.PRO, blog',
-    description: 'Notas da cadeira de CTO: liderança técnica, estratégia e IA aplicada.',
+    description: 'O que eu ando escrevendo sobre liderança técnica, estratégia e uso de IA nas empresas.',
     site: context.site ?? SITE.url,
     items: posts.map((post) => ({
       title: post.data.title,

@@ -18,7 +18,7 @@ export const GET: APIRoute = async () => {
     '',
     `> ${SITE.description}`,
     '',
-    `Site de ${SITE.author}. ${SITE.bio} Os artigos tratam de liderança técnica, estratégia de tecnologia e adoção de IA com governança nas empresas, sempre com dados e fontes.`,
+    `Site de ${SITE.author}. ${SITE.bio} Os artigos falam de liderança técnica, estratégia de tecnologia e uso de IA nas empresas, sempre com dados e fontes.`,
     '',
     `Contato: ${SITE.email} · ${abs('/#contato')}`,
     '',
