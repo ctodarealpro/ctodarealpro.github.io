@@ -84,7 +84,7 @@ const homeJsonLd = {
     <div class="section-head">
       <div>
         <SectionLabel>Como te ajudo</SectionLabel>
-        <h2 id="servicos-titulo" class="h2">Cinco formas de trabalharmos juntos</h2>
+        <h2 id="servicos-titulo" class="h2">Seis formas de trabalharmos juntos</h2>
       </div>
       <a href="#contato" class="link-underline">Solicitar orçamento</a>
     </div>
@@ -193,6 +193,10 @@ const homeJsonLd = {
           soluções concretas e sustentáveis.
         </p>
         <p>{SITE.bio}</p>
+        <p>
+          Fora do escritório, imprimo peças em 3D. Projeto algumas com ajuda de IA e publico no MakerWorld, como a
+          <a href="/blog/impressao-3d-ia-capa-secador-filamento-makerworld/" class="link-underline">capa que fiz para o meu secador de filamentos</a>.
+        </p>
         <a href={SITE.linkedin} class="link-underline about__link">Ver trajetória no LinkedIn</a>
       </div>
     </div>
@@ -418,6 +422,7 @@ const homeJsonLd = {
   }
 
   .service--cta {
+    grid-column: 1 / -1;
     background: var(--surface);
     justify-content: space-between;
     gap: 24px;

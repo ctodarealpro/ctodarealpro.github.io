@@ -25,6 +25,11 @@ export const services = [
     text: 'Apoio para a empresa adotar IA generativa com governança: políticas de uso, segurança de dados, conformidade com a LGPD e acompanhamento da adoção pelo time, no todo ou em casos específicos.',
     icon: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/><path d="M5 16v4M3 18h4"/>',
   },
+  {
+    title: 'Manufatura aditiva e impressão 3D',
+    text: 'Como adotar impressoras 3D na empresa para prototipação, produção de peças e produtos personalizados, com apoio de IA no projeto.',
+    icon: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+  },
 ];
 
 export const aiItems = [

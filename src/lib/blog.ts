@@ -11,6 +11,7 @@ export const TAG_SLUGS: Record<Tag, string> = {
   Liderança: 'lideranca',
   Estratégia: 'estrategia',
   'IA na prática': 'ia-na-pratica',
+  'Impressão 3D': 'impressao-3d',
 };
 
 export const tagHref = (tag: Tag) => `/blog/tema/${TAG_SLUGS[tag]}/`;
