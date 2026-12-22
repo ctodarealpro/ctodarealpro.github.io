@@ -1,11 +1,11 @@
 ---
 /**
- * Player do YouTube leve: mostra a capa e só carrega o iframe quando a pessoa clica.
- * Sem JavaScript, o botão vira um link para o vídeo no YouTube.
- * Links com data-yt-start="<segundos>" na mesma página (capítulos) abrem o vídeo naquele ponto.
+ * Player do YouTube já presente no HTML da página (iframe com carregamento preguiçoso).
+ * Assim o Google enxerga o vídeo como conteúdo da página, o que é preciso para o vídeo ser indexado.
+ * Links com data-yt-start="<segundos>" na mesma página (capítulos) tocam o vídeo naquele ponto.
+ * A capa do episódio (cover) segue valendo para o compartilhamento e o JSON-LD, não para o player.
  */
 import type { ImageMetadata } from 'astro';
-import { Image } from 'astro:assets';
 
 type Props = {
   id: string;
@@ -13,63 +13,32 @@ type Props = {
   cover?: ImageMetadata;
 };
 
-const { id, title, cover } = Astro.props;
-const watchUrl = `https://www.youtube.com/watch?v=${id}`;
+const { id, title } = Astro.props;
+const embedUrl = `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
 ---
 
-<div class="yt" data-yt-id={id} data-yt-title={title}>
-  {
-    cover ? (
-      <Image
-        src={cover}
-        alt=""
-        widths={[640, 1040, 1280]}
-        sizes="(max-width: 1104px) 100vw, 1040px"
-        class="yt__cover"
-        loading="eager"
-        fetchpriority="high"
-      />
-    ) : (
-      <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" class="yt__cover" width="480" height="360" />
-    )
-  }
-  <a href={watchUrl} class="yt__play" data-yt-play>
-    <span class="yt__icon" aria-hidden="true">
-      <svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"></path></svg>
-    </span>
-    <span class="sr-only">Assistir ao vídeo: {title}</span>
-  </a>
+<div class="yt" data-yt-id={id}>
+  <iframe
+    class="yt__iframe"
+    src={embedUrl}
+    title={title}
+    loading="lazy"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen
+  ></iframe>
 </div>
 
 <script>
-  function load(box: HTMLElement, start = 0) {
-    const id = box.dataset.ytId;
-    if (!id) return;
-    const params = new URLSearchParams({ autoplay: '1', rel: '0', start: String(start) });
-    const iframe = document.createElement('iframe');
-    iframe.src = `https://www.youtube-nocookie.com/embed/${id}?${params}`;
-    iframe.title = box.dataset.ytTitle ?? 'Vídeo do YouTube';
-    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    iframe.allowFullscreen = true;
-    iframe.className = 'yt__iframe';
-    box.replaceChildren(iframe);
-    iframe.focus();
-  }
-
-  document.querySelectorAll<HTMLElement>('[data-yt-id]').forEach((box) => {
-    box.querySelector('[data-yt-play]')?.addEventListener('click', (event) => {
-      event.preventDefault();
-      load(box);
-    });
-  });
-
-  // Capítulos: abre o player no ponto escolhido, sem sair da página.
+  // Capítulos: toca o vídeo no ponto escolhido, sem sair da página.
   document.querySelectorAll<HTMLAnchorElement>('[data-yt-start]').forEach((link) => {
     link.addEventListener('click', (event) => {
       const box = document.querySelector<HTMLElement>('[data-yt-id]');
-      if (!box) return;
+      const iframe = box?.querySelector('iframe');
+      if (!box || !iframe) return;
       event.preventDefault();
-      load(box, Number(link.dataset.ytStart) || 0);
+      const params = new URLSearchParams({ autoplay: '1', rel: '0', start: String(Number(link.dataset.ytStart) || 0) });
+      iframe.src = `https://www.youtube-nocookie.com/embed/${box.dataset.ytId}?${params}`;
       box.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   });
@@ -85,48 +54,7 @@ const watchUrl = `https://www.youtube.com/watch?v=${id}`;
     background: var(--surface-2);
   }
 
-  .yt__cover {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .yt__play {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(180deg, rgba(18, 13, 28, 0) 40%, rgba(18, 13, 28, 0.45));
-  }
-
-  .yt__icon {
-    width: 84px;
-    height: 84px;
-    border-radius: var(--radius-pill);
-    background: var(--accent);
-    color: var(--bg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-left: 4px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
-    transition:
-      transform 0.15s ease,
-      background-color 0.15s ease;
-  }
-
-  .yt__play:hover .yt__icon {
-    background: var(--accent-hover);
-    transform: scale(1.05);
-  }
-
-  .yt__play:focus-visible {
-    outline-offset: -6px;
-  }
-
-  .yt :global(.yt__iframe) {
+  .yt__iframe {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -137,10 +65,6 @@ const watchUrl = `https://www.youtube.com/watch?v=${id}`;
   @media (max-width: 480px) {
     .yt {
       border-radius: 16px;
-    }
-    .yt__icon {
-      width: 64px;
-      height: 64px;
     }
   }
 </style>
