@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import { SITE } from '../lib/site';
+
+const atualizado = '21 de dezembro de 2026';
+---
+
+<BaseLayout
+  title="Política de privacidade · CTO da Real.PRO"
+  description="Quais dados o site ctodareal.pro coleta, para quê, por quanto tempo e como falar comigo sobre eles."
+>
+  <article class="container policy">
+    <SectionLabel size="lg">Privacidade</SectionLabel>
+    <h1 class="serif policy__title">Política de <em>privacidade</em></h1>
+    <p class="policy__meta">Atualizada em {atualizado}</p>
+
+    <div class="prose">
+      <p>
+        Este site é de {SITE.author}. Aqui eu explico, em linguagem simples, o que o site coleta sobre quem o visita, para
+        que serve e como você pode falar comigo sobre isso. Sigo a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).
+      </p>
+
+      <h2>Quem é o responsável</h2>
+      <p>
+        {SITE.author} é o controlador dos dados tratados neste site. O contato para qualquer assunto de privacidade é
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+
+      <h2>O que o site coleta</h2>
+      <ul>
+        <li>
+          <strong>Dados de navegação.</strong> Páginas visitadas, tempo na página, tipo de aparelho e navegador, país e
+          cidade aproximada, e de onde você chegou. É medido com o Google Analytics, por meio do Google Tag Manager. Os
+          cliques nos botões de WhatsApp, e-mail, "Resuma com IA" e compartilhar também são contados.
+        </li>
+        <li>
+          <strong>Sua escolha no aviso de cookies.</strong> Ao clicar em OK, o navegador guarda essa informação para o aviso
+          não aparecer de novo.
+        </li>
+        <li>
+          <strong>Contato.</strong> Se você me escrever por e-mail ou WhatsApp, eu recebo o seu nome, o seu contato e o que
+          você enviar. Esses canais são dos próprios serviços (Google e WhatsApp), com as políticas deles.
+        </li>
+        <li>
+          <strong>Vídeos do YouTube.</strong> Os episódios do podcast são abertos pelo player do YouTube, no modo de
+          privacidade ampliada. O YouTube só passa a tratar dados seus quando você aperta o play.
+        </li>
+      </ul>
+
+      <h2>Para que uso esses dados</h2>
+      <p>
+        Para entender quais textos e episódios ajudam quem lê, melhorar o site e responder a quem entra em contato. Não
+        vendo dados e não uso o site para montar lista de contatos sem a sua autorização.
+      </p>
+
+      <h2>Cookies e consentimento</h2>
+      <p>
+        O site usa cookies de medição (Google Analytics e Google Tag Manager). Eles só são ativados depois que você clica em
+        OK no aviso. Se você não concordar, a forma de não ser medido é não continuar no site. Você também pode apagar os
+        cookies e os dados do site nas configurações do navegador a qualquer momento, e o aviso volta a aparecer.
+      </p>
+
+      <h2>Com quem os dados são compartilhados</h2>
+      <p>
+        Os dados de navegação ficam com o Google, que atua como operador do Analytics. O Google pode tratar dados fora do
+        Brasil, sob as regras e os mecanismos de transferência previstos na LGPD e nas políticas dele. As hospedagens e
+        ferramentas que mantêm o site no ar também podem registrar dados técnicos, como o endereço IP, para o funcionamento
+        e a segurança do serviço.
+      </p>
+
+      <h2>Por quanto tempo guardo</h2>
+      <p>
+        Os dados de medição seguem o prazo de retenção configurado no Google Analytics. Mensagens enviadas por e-mail ou
+        WhatsApp ficam comigo pelo tempo necessário para atender ao seu pedido e para cumprir obrigações legais.
+      </p>
+
+      <h2>Seus direitos</h2>
+      <p>
+        Você pode pedir a confirmação de que tratamos dados seus, o acesso, a correção, a anonimização ou a exclusão deles, a
+        informação sobre com quem foram compartilhados e a revogação do consentimento. Basta escrever para
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Também é possível reclamar à Autoridade Nacional de Proteção de
+        Dados (ANPD).
+      </p>
+
+      <h2>Mudanças nesta política</h2>
+      <p>
+        Quando o site passar a coletar algo novo, como uma newsletter, esta página será atualizada antes e a data no topo
+        muda.
+      </p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .policy {
+    padding-top: 96px;
+    padding-bottom: 120px;
+    max-width: calc(var(--article-width) + var(--gutter) * 2);
+  }
+
+  .policy__title {
+    font-size: clamp(44px, 5.4vw, 72px);
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+  }
+
+  .policy__meta {
+    margin: 20px 0 40px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+</style>

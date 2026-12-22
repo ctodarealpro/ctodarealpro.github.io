@@ -11,7 +11,7 @@ const enabled = Boolean(import.meta.env.PUBLIC_GTM_ID || import.meta.env.PUBLIC_
     <div class="consent" id="consent" role="region" aria-label="Aviso de cookies" hidden>
       <p class="consent__text">
         Este site usa cookies para medir as visitas e avaliar o que ajuda quem lê. Para continuar, clique em OK. Se
-        preferir não aceitar, é só sair do site.
+        preferir não aceitar, é só sair do site. <a href="/privacidade/">Política de privacidade</a>.
       </p>
       <button type="button" class="consent__btn" id="consent-ok">
         OK
@@ -76,6 +76,11 @@ const enabled = Boolean(import.meta.env.PUBLIC_GTM_ID || import.meta.env.PUBLIC_
     font-size: 14px;
     line-height: 1.5;
     color: var(--text-body);
+  }
+
+  .consent__text a {
+    color: var(--text);
+    text-decoration: underline;
   }
 
   .consent__btn {
