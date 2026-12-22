@@ -1,0 +1,106 @@
+---
+/**
+ * Aviso de cookies com um único botão. Quem não quiser aceitar, sai do site.
+ * Só aparece quando a medição está ligada (PUBLIC_GTM_ID ou PUBLIC_GA_ID).
+ */
+const enabled = Boolean(import.meta.env.PUBLIC_GTM_ID || import.meta.env.PUBLIC_GA_ID);
+---
+
+{
+  enabled && (
+    <div class="consent" id="consent" role="region" aria-label="Aviso de cookies" hidden>
+      <p class="consent__text">
+        Este site usa cookies para medir as visitas e avaliar o que ajuda quem lê. Para continuar, clique em OK. Se
+        preferir não aceitar, é só sair do site.
+      </p>
+      <button type="button" class="consent__btn" id="consent-ok">
+        OK
+      </button>
+    </div>
+  )
+}
+
+<script is:inline>
+  (function () {
+    var box = document.getElementById('consent');
+    if (!box) return;
+    var accepted = false;
+    try {
+      accepted = localStorage.getItem('consent-v1') === 'ok';
+    } catch (e) {}
+    if (accepted) return;
+    box.hidden = false;
+    document.getElementById('consent-ok').addEventListener('click', function () {
+      try {
+        localStorage.setItem('consent-v1', 'ok');
+      } catch (e) {}
+      if (window.gtag) {
+        gtag('consent', 'update', {
+          ad_storage: 'granted',
+          ad_user_data: 'granted',
+          ad_personalization: 'granted',
+          analytics_storage: 'granted',
+        });
+      }
+      if (window.dataLayer) dataLayer.push({ event: 'consentimento_ok' });
+      box.hidden = true;
+    });
+  })();
+</script>
+
+<style>
+  .consent {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 100;
+    max-width: 720px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 20px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgb(0 0 0 / 0.45);
+  }
+
+  .consent[hidden] {
+    display: none;
+  }
+
+  .consent__text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-body);
+  }
+
+  .consent__btn {
+    flex: none;
+    min-height: 44px;
+    padding: 0 28px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .consent__btn:hover {
+    background: var(--accent-hover);
+  }
+
+  @media (max-width: 560px) {
+    .consent {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+  }
+</style>

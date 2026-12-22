@@ -5,6 +5,8 @@ interface ImportMetaEnv {
   readonly PUBLIC_TURNSTILE_SITE_KEY?: string;
   /** ID de medição do Google Analytics 4 (G-XXXXXXXXXX). Sem ele, o Analytics fica desligado. */
   readonly PUBLIC_GA_ID?: string;
+  /** ID do contêiner do Google Tag Manager (GTM-XXXXXXX). Quando existe, o GTM assume a medição. */
+  readonly PUBLIC_GTM_ID?: string;
 }
 
 interface ImportMeta {

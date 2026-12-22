@@ -1,24 +1,72 @@
 ---
 /**
- * Google Analytics 4. Fica desligado até existir PUBLIC_GA_ID (G-XXXXXXXXXX) no ambiente do build.
- * Além das visitas, registra os cliques que importam para o negócio:
- * agendar pelo WhatsApp, e-mail, "Resuma com IA" e compartilhar.
+ * Medição do site, com consentimento (Consent Mode v2).
+ *
+ * - Com PUBLIC_GTM_ID (GTM-XXXXXXX): carrega o Google Tag Manager. O Analytics e as demais tags
+ *   passam a ser configurados no painel do GTM, sem mexer no código.
+ * - Sem GTM, mas com PUBLIC_GA_ID (G-XXXXXXXXXX): carrega o Google Analytics 4 direto, como antes.
+ * - Sem nenhum dos dois, nada é carregado e o aviso de cookies não aparece.
+ *
+ * O consentimento começa negado e só passa a concedido quando a pessoa clica em OK no aviso
+ * (ver ConsentBanner.astro). A escolha fica salva no navegador (localStorage, chave "consent-v1").
+ *
+ * Eventos de clique (contato_whatsapp, contato_email, resumo_ia, compartilhar) vão para o dataLayer
+ * com o mesmo nome, para virarem gatilhos do GTM ("Evento personalizado").
  */
+const gtmId = import.meta.env.PUBLIC_GTM_ID;
 const gaId = import.meta.env.PUBLIC_GA_ID;
 ---
 
 {
-  gaId && (
+  (gtmId || gaId) && (
     <>
-      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
-      <script is:inline define:vars={{ gaId }}>
+      <script is:inline>
         window.dataLayer = window.dataLayer || [];
         function gtag() {
           dataLayer.push(arguments);
         }
         window.gtag = gtag;
-        gtag('js', new Date());
-        gtag('config', gaId);
+        var consentOk = false;
+        try {
+          consentOk = localStorage.getItem('consent-v1') === 'ok';
+        } catch (e) {}
+        var state = consentOk ? 'granted' : 'denied';
+        gtag('consent', 'default', {
+          ad_storage: state,
+          ad_user_data: state,
+          ad_personalization: state,
+          analytics_storage: state,
+          wait_for_update: 500,
+        });
+      </script>
+      {gtmId ? (
+        <script is:inline define:vars={{ gtmId }}>
+          (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var f = d.getElementsByTagName(s)[0],
+              j = d.createElement(s),
+              dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+          })(window, document, 'script', 'dataLayer', gtmId);
+        </script>
+      ) : (
+        <>
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+          <script is:inline define:vars={{ gaId }}>
+            gtag('js', new Date());
+            gtag('config', gaId);
+          </script>
+        </>
+      )}
+      <script is:inline define:vars={{ viaGtm: Boolean(gtmId) }}>
+        function track(name, params) {
+          if (viaGtm) dataLayer.push(Object.assign({ event: name }, params));
+          else gtag('event', name, params);
+        }
+        window.track = track;
 
         document.addEventListener('click', (e) => {
           const el = e.target instanceof Element ? e.target.closest('a, button') : null;
@@ -26,7 +74,6 @@ const gaId = import.meta.env.PUBLIC_GA_ID;
           const href = el.getAttribute('href') || '';
           const label = (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 80);
           let name = '';
-          let params = { link_text: label, page_path: location.pathname };
           if (el.closest('.ai-sum')) {
             name = 'resumo_ia';
           } else if (el.closest('.share')) {
@@ -36,7 +83,7 @@ const gaId = import.meta.env.PUBLIC_GA_ID;
           } else if (href.startsWith('mailto:')) {
             name = 'contato_email';
           }
-          if (name) gtag('event', name, params);
+          if (name) track(name, { link_text: label, page_path: location.pathname });
         });
       </script>
     </>
