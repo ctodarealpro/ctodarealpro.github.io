@@ -239,6 +239,18 @@ Como ligar:
 
 Eventos registrados além das visitas: `contato_whatsapp`, `contato_email`, `resumo_ia` e `compartilhar`, cada um com o texto do botão e a página. Para virarem conversões, marque `contato_whatsapp` e `contato_email` como eventos principais no Analytics.
 
+## Google Tag Manager e aviso de cookies
+
+A medição passa por `src/components/Analytics.astro`:
+
+- Com `PUBLIC_GTM_ID` (GTM-XXXXXXX), o site carrega o Google Tag Manager e o Analytics vira uma tag dentro dele. Novas ferramentas (Clarity, pixels e outras) entram pelo painel do GTM, sem PR.
+- Sem GTM, mas com `PUBLIC_GA_ID`, o Analytics carrega direto, como antes.
+- Sem nenhum dos dois, nada carrega e o aviso de cookies não aparece.
+
+Para ligar o GTM, crie a variável `PUBLIC_GTM_ID` no GitHub (Settings, Secrets and variables, Actions, Variables) e rode o deploy de novo. No GTM, a tag do Google Analytics 4 deve usar o gatilho "Initialization - All Pages" e **não** pode coexistir com o `PUBLIC_GA_ID` carregando direto, senão a visita conta em dobro.
+
+O aviso de cookies (`src/components/ConsentBanner.astro`) tem só o botão OK. O consentimento começa negado (Consent Mode v2) e passa a concedido quando a pessoa clica. A escolha fica no navegador (`localStorage`, chave `consent-v1`). Os cliques medidos (`contato_whatsapp`, `contato_email`, `resumo_ia`, `compartilhar`) vão ao dataLayer com esses nomes, para serem usados como gatilhos de "Evento personalizado" no GTM.
+
 ## Imagens de compartilhamento e SEO
 
 - Cada post usa a própria capa como imagem de compartilhamento, recortada em 1200x630 (o tamanho que WhatsApp, LinkedIn, X e Facebook esperam). Episódios usam a capa do episódio.
