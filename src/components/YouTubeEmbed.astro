@@ -14,7 +14,7 @@ type Props = {
 };
 
 const { id, title } = Astro.props;
-const embedUrl = `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
+const embedUrl = `https://www.youtube.com/embed/${id}?rel=0`;
 ---
 
 <div class="yt" data-yt-id={id}>
@@ -38,7 +38,7 @@ const embedUrl = `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
       if (!box || !iframe) return;
       event.preventDefault();
       const params = new URLSearchParams({ autoplay: '1', rel: '0', start: String(Number(link.dataset.ytStart) || 0) });
-      iframe.src = `https://www.youtube-nocookie.com/embed/${box.dataset.ytId}?${params}`;
+      iframe.src = `https://www.youtube.com/embed/${box.dataset.ytId}?${params}`;
       box.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   });
