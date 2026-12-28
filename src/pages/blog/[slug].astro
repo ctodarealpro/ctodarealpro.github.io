@@ -8,7 +8,7 @@ import ContactBlock from '../../components/ContactBlock.astro';
 import marco from '../../assets/marco-pb.jpg';
 import { getPosts, formatDate, readingTime, tagHref, type Post } from '../../lib/blog';
 import { getCollection } from 'astro:content';
-import { isScheduled } from '../../lib/blog';
+import { isPublished, isScheduled } from '../../lib/blog';
 import PostFaq from '../../components/PostFaq.astro';
 import PostSeries from '../../components/PostSeries.astro';
 import { SITE } from '../../lib/site';
@@ -33,7 +33,7 @@ export async function getStaticPaths() {
         title: p.data.title,
         date: p.data.date,
         parte: p.data.parte!,
-        visible: !import.meta.env.PROD || (!p.data.draft && p.data.date.toISOString().slice(0, 10) <= new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date())),
+        visible: !import.meta.env.PROD || isPublished(p),
       })) : [];
     return { params: { slug: post.id }, props: { post, related, seriesPosts } };
   });
