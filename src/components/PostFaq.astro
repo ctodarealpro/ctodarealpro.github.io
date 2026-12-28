@@ -1,0 +1,25 @@
+---
+type Faq = { pergunta: string; resposta: string };
+const { faq } = Astro.props as { faq: Faq[] };
+---
+
+{faq?.length > 0 && (
+<section class="post-faq" aria-labelledby="perguntas-frequentes">
+  <h2 id="perguntas-frequentes">Perguntas frequentes</h2>
+  {faq.map((item) => (
+    <details class="post-faq__item">
+      <summary>{item.pergunta}</summary>
+      <p>{item.resposta}</p>
+    </details>
+  ))}
+</section>
+)}
+
+<style>
+  .post-faq { margin: 48px 0; }
+  .post-faq h2 { margin-bottom: 18px; }
+  .post-faq__item { border-top: 1px solid var(--border-2); padding: 16px 0; }
+  .post-faq__item:last-child { border-bottom: 1px solid var(--border-2); }
+  .post-faq__item summary { cursor: pointer; font-weight: 600; }
+  .post-faq__item p { margin: 12px 0 0; color: var(--muted); }
+</style>

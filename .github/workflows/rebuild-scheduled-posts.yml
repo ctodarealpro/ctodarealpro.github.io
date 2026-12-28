@@ -1,0 +1,21 @@
+name: Rebuild scheduled posts
+
+on:
+  schedule:
+    # 10:00 UTC is 07:00 in São Paulo (UTC-3).
+    - cron: '0 10 * * *'
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the Netlify build hook
+        env:
+          NETLIFY_BUILD_HOOK_URL: ${{ secrets.NETLIFY_BUILD_HOOK_URL }}
+        run: |
+          if [ -z "$NETLIFY_BUILD_HOOK_URL" ]; then
+            echo "Configure NETLIFY_BUILD_HOOK_URL in GitHub Actions secrets."
+            exit 1
+          fi
+          curl --fail --silent --show-error --request POST "$NETLIFY_BUILD_HOOK_URL"

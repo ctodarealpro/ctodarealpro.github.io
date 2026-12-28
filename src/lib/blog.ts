@@ -17,9 +17,29 @@ export const TAG_SLUGS: Record<Tag, string> = {
 export const tagHref = (tag: Tag) => `/blog/tema/${TAG_SLUGS[tag]}/`;
 export const postHref = (post: Post) => `/blog/${post.id}/`;
 
+/** Data civil de hoje em Brasília, usada para liberar posts na virada local. */
+export function saoPauloToday(now = new Date()): string {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(now);
+  const part = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+  return `${part('year')}-${part('month')}-${part('day')}`;
+}
+
+export function isScheduled(post: Post, now = new Date()): boolean {
+  return post.data.date.toISOString().slice(0, 10) > saoPauloToday(now);
+}
+
+export function isPublished(post: Post, now = new Date()): boolean {
+  return !post.data.draft && !isScheduled(post, now);
+}
+
 /** Posts publicados, do mais recente para o mais antigo. Rascunhos só aparecem em `npm run dev`. */
 export async function getPosts(): Promise<Post[]> {
-  const posts = await getCollection('blog', ({ data }) => (import.meta.env.PROD ? !data.draft : true));
+  const posts = await getCollection('blog', (post) => (import.meta.env.PROD ? isPublished(post) : true));
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 

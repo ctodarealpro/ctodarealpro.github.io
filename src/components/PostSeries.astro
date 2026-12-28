@@ -1,0 +1,42 @@
+---
+import { formatDate } from '../lib/blog';
+
+type SeriesPart = { id: string; title: string; date: Date; parte: number; visible: boolean };
+const { current, posts } = Astro.props as {
+  current: { data: { serie?: string; parte?: number; title: string } };
+  posts: SeriesPart[];
+};
+const parts = posts.sort((a, b) => a.parte - b.parte);
+const total = Math.max(...parts.map((post) => post.parte), current.data.parte ?? 0);
+---
+
+{current.data.serie && current.data.parte && (
+<nav class="post-series" aria-label={`Série ${current.data.serie}`}>
+  <h2>{current.data.serie}</h2>
+  <p>Parte {current.data.parte} de {total}</p>
+  <ol>
+    {Array.from({ length: total }, (_, index) => {
+      const number = index + 1;
+      const post = parts.find((candidate) => candidate.parte === number);
+      const live = post?.visible;
+      return (
+        <li aria-current={number === current.data.parte ? 'page' : undefined}>
+          {live ? <a href={`/blog/${post!.id}/`}>Parte {number}: {post!.title}</a> :
+            number === current.data.parte ? `Parte ${number}: ${current.data.title}` :
+            <span>Parte {number}: Em breve</span>}
+          {post && !live && <small> · {formatDate(post.date)}</small>}
+        </li>
+      );
+    })}
+  </ol>
+</nav>
+)}
+
+<style>
+  .post-series { margin: 42px 0; padding: 24px; border: 1px solid var(--border-2); border-radius: 16px; }
+  .post-series h2 { margin: 0; }
+  .post-series p { margin: 6px 0 14px; color: var(--muted); }
+  .post-series ol { margin: 0; padding-left: 22px; }
+  .post-series li + li { margin-top: 8px; }
+  .post-series small { color: var(--muted); }
+</style>

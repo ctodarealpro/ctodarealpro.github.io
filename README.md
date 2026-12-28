@@ -71,7 +71,7 @@ Mais texto.
 
 Pontos importantes:
 
-- **Rascunhos**: todo post começa como rascunho (`draft: true` é o padrão). Rascunhos aparecem em `npm run dev`, mas ficam fora do site publicado. Para publicar, coloque `draft: false`.
+- **Rascunhos e agendamento**: todo post começa como rascunho (`draft: true` é o padrão). Em produção, só entram posts com `draft: false` e `date` igual ou anterior ao dia atual em `America/Sao_Paulo`. Em `npm run dev`, todos aparecem; posts com data futura mostram o aviso "Agendado para...".
 - **Capa**: guarde a imagem perto do post (por exemplo em `src/content/blog/capas/`) e aponte em `cover`. O Astro otimiza e gera os tamanhos certos. Sem capa, o card mostra o placeholder `[Imagem de capa]`, e o compartilhamento usa a imagem padrão da marca.
 - **Destaque**: o post com `featured: true` vai para o topo de `/blog/`. Sem nenhum marcado, o mais recente fica em destaque.
 - **Tempo de leitura e data** são calculados sozinhos (cerca de 200 palavras por minuto, data no formato "4 de dezembro de 2026").
@@ -88,6 +88,20 @@ Pontos importantes:
   ```
 
 Os posts publicados servem de modelo, por exemplo `src/content/blog/qual-ia-usar-na-empresa-shadow-ai.mdx`. As capas ficam em `src/content/blog/imagens/`, em JPG 16:9 com o assunto centralizado (os cards cortam as laterais).
+
+### Agendar publicação
+
+Use `draft: false` e informe a data futura em `date`. O workflow `.github/workflows/rebuild-scheduled-posts.yml` chama o build hook da Netlify todo dia às 07:00 no horário de São Paulo. Para ativar:
+
+1. Na Netlify, crie um build hook para a branch de produção.
+2. No GitHub, abra **Settings → Secrets and variables → Actions** e crie o secret `NETLIFY_BUILD_HOOK_URL` com a URL do hook.
+3. Confirme que o workflow está habilitado e teste com **Actions → Rebuild scheduled posts → Run workflow**.
+
+Sem o secret, o workflow termina com erro e não dispara build. Posts com data futura ficam fora dos caminhos estáticos, listagens, RSS e sitemap até o rebuild do dia de publicação.
+
+### FAQ e séries
+
+O frontmatter aceita `faq` como lista de `{ pergunta, resposta }`; o mesmo conteúdo é exibido no fim do artigo e usado no JSON-LD `FAQPage`. Para uma série, use `serie` com o nome comum e `parte` com um inteiro positivo. O bloco de navegação conta as partes encontradas e deixa as ainda não publicadas como "Em breve".
 
 ## Como adicionar um episódio do podcast
 
