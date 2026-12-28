@@ -40,7 +40,13 @@ export function isPublished(post: Post, now = new Date()): boolean {
 /** Posts publicados, do mais recente para o mais antigo. Rascunhos só aparecem em `npm run dev`. */
 export async function getPosts(): Promise<Post[]> {
   const posts = await getCollection('blog', (post) => (import.meta.env.PROD ? isPublished(post) : true));
-  return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  // Mais recentes primeiro. Na mesma data, as partes de uma série saem na ordem (1, 2, 3...).
+  return posts.sort(
+    (a, b) =>
+      b.data.date.valueOf() - a.data.date.valueOf() ||
+      (a.data.serie ?? '').localeCompare(b.data.serie ?? '') ||
+      (a.data.parte ?? 0) - (b.data.parte ?? 0),
+  );
 }
 
 const dateFormatter = new Intl.DateTimeFormat('pt-BR', {
