@@ -24,12 +24,16 @@ import Resumo from '../../components/Resumo.astro';
 - Vibe coding é um caminho válido para experimentar e criar ferramentas pequenas.
 - Slopware aparece quando a primeira versão é tratada como produto sem perguntas sobre uso, acesso, falhas, dados, custo e manutenção.
 - A sensação de velocidade não basta. Estudos de produtividade mostram resultados que mudam conforme a amostra e o desenho da pesquisa.
-- Antes de publicar, cinco perguntas ajudam a descobrir quem usa, quem mantém e o que acontece quando a ferramenta falha.
+- Antes de publicar, sete perguntas ajudam a descobrir quem usa, quem mantém e o que acontece quando a ferramenta falha.
 </Resumo>
 
-## O app resolveu o problema de quem fez
+## Uma ferramenta para tirar fundo, e um app de fim de semana
 
-Uma pessoa de vendas cria um app num fim de semana. Ele junta alguns dados de clientes, calcula uma comissão e mostra um painel simples. Na segunda-feira, a pessoa apresenta o resultado para a equipe. Para ela, o problema está resolvido.
+Eu mesmo já fiz um. Quando comecei a usar IA para programar, montei uma ferramenta em Python para tirar o fundo das fotos de produto da Cevey Adegas. As opções que eu conhecia na época não eram tão boas, e eu queria rodar na minha máquina. Funcionou, e eu usei por um mês e pouco. Aí começaram os probleminhas: cada hora era uma coisa para corrigir. No fim descobri que as ferramentas prontas tinham evoluído. O Higgsfield, por exemplo, já fazia o recorte com muita qualidade e saía bem mais barato do que eu ficar mantendo a minha.
+
+A ferramenta não foi perda de tempo. Resolveu o problema naquele mês. O erro seria insistir nela depois que as opções prontas melhoraram. Foi um lembrete para perguntar se já existe algo pronto que faz isso e quem vai corrigir quando quebrar. Também faz sentido marcar uma data para reavaliar qualquer ferramenta interna, porque as alternativas e o custo de manutenção mudam.
+
+Agora imagine alguém de vendas que cria um app num fim de semana. Ele junta dados de clientes, calcula uma comissão e mostra um painel. Na segunda-feira, essa pessoa apresenta o resultado ao CEO e ao COO. O protótipo ajuda a explicar a ideia; se a empresa decide depender dele, entram perguntas sobre permissões, backup, erros, custo, dados pessoais e quem vai cuidar da próxima mudança. A primeira versão chega rápido. A manutenção não costuma chegar sozinha.
 
 Esse tipo de iniciativa me parece bom. A pessoa conhece uma dificuldade concreta, tenta algo e aprende. O risco começa quando o protótipo passa a ser usado por outras áreas sem uma conversa sobre permissões, backup, erros, custo, dados pessoais e quem vai cuidar da próxima mudança.
 
@@ -37,25 +41,21 @@ Esse tipo de iniciativa me parece bom. A pessoa conhece uma dificuldade concreta
 
 Vibe coding continua sendo útil. Protótipos e ferramentas internas de baixo risco podem economizar tempo e tornar uma ideia concreta. Já escrevi sobre como esse caminho pode ajudar empresas a resolver problemas de negócio em [Vibe coding, IA e o que dá para fazer agora](/blog/vibe-coding-ia-resolver-problemas-do-negocio/). Aqui, quero falar do momento em que vale parar e avaliar antes de ampliar o uso.
 
-Eu mesmo já fiz um. Quando comecei a usar IA para programar, montei uma ferramenta em Python para tirar o fundo das fotos de produto da Cevey Adegas. As opções que eu conhecia na época não eram tão boas, e eu queria rodar na minha máquina. Funcionou, e eu usei por um mês e pouco. Aí começaram os probleminhas: cada hora era uma coisa para corrigir. No fim descobri que as ferramentas prontas tinham evoluído. O Higgsfield, por exemplo, já fazia o recorte com muita qualidade e saía bem mais barato do que eu ficar mantendo a minha.
-
-A ferramenta não foi perda de tempo. Resolveu o problema naquele mês. O erro seria insistir nela depois que as opções prontas melhoraram. Foi um lembrete para perguntar se já existe algo pronto que faz isso e quem vai corrigir quando quebrar. Também faz sentido marcar uma data para reavaliar qualquer ferramenta interna, porque as alternativas e o custo de manutenção mudam.
-
 ## A sensação de rapidez não fecha a conta
 
-Em 2025, a METR publicou um estudo com desenvolvedores experientes de projetos open source trabalhando em tarefas dos próprios repositórios. Naquele experimento, as tarefas levaram 19% mais tempo quando os participantes usaram as ferramentas de IA disponíveis no começo de 2025. A estimativa tinha intervalo de confiança de 2% a 39% mais tempo. [A METR descreve o estudo e suas limitações](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/).
+Em 2025, a METR acompanhou desenvolvedores experientes de projetos open source em tarefas dos próprios repositórios. Eles achavam que tinham sido cerca de 20% mais rápidos com IA; na medição, levaram 19% mais tempo, com intervalo de 2% a 39% mais tempo. O estudo se limita a esse grupo e às ferramentas disponíveis na época. [A METR descreve o estudo](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/).
 
-Em fevereiro de 2026, a organização atualizou o retrato de um subconjunto dos mesmos desenvolvedores. A estimativa foi de 18% menos tempo para concluir tarefas, com intervalo de 38% menos tempo a 9% mais tempo. A METR diz que os dados são evidência fraca: houve seleção de participantes, queda na remuneração do estudo e dificuldade para medir pessoas usando vários agentes ao mesmo tempo. O intervalo inclui a possibilidade de desaceleração. [A atualização explica por que não dá para ler o número como resposta definitiva](https://metr.org/blog/2026-02-24-uplift-update/).
+Em fevereiro de 2026, uma atualização de um subconjunto dos mesmos desenvolvedores estimou 18% menos tempo, com intervalo de 38% menos a 9% mais. A METR classifica essa evidência como fraca, entre outros motivos pela seleção dos participantes e pela dificuldade de medir o uso de vários agentes. [A atualização detalha as limitações](https://metr.org/blog/2026-02-24-uplift-update/).
 
-Essa mudança de estimativa não prova que qualquer pessoa vai ganhar 18% de velocidade, nem que IA atrasa toda tarefa. Ela mostra que experiência, tipo de tarefa, ferramentas e desenho da medição mudam o resultado. Se eu pergunto a alguém se foi mais rápido, posso ouvir uma resposta honesta e ainda assim diferente do tempo medido.
+Eu guardo a diferença entre sensação e cronômetro: a pessoa pode sair da tarefa achando que ganhou tempo enquanto o trabalho medido levou mais. É por isso que conto manutenção e revisão junto da primeira versão.
 
 No protótipo, a pessoa costuma lembrar do tempo que levou para criar a primeira tela. Depois aparecem os pedidos de ajuste, o dado que faltou, a conta da API e a dúvida sobre quem tem acesso. Medir só o primeiro pedaço deixa a história incompleta.
 
-## O que a pesquisa de código consegue e não consegue dizer
+## O que a pesquisa de código mostra
 
 Um estudo publicado no arXiv acompanhou 302,6 mil commits atribuídos a ferramentas de programação com IA em 6.299 repositórios GitHub. Os autores usaram metadados explícitos para identificar esses commits, analisaram mudanças de código com ferramentas estáticas e acompanharam problemas encontrados. Eles relatam que entre 7,5% e 14,8% dos commits de cada assistente introduziram pelo menos um problema detectável. Dos problemas atribuídos à IA e acompanhados, 22,7% ainda estavam presentes na versão mais recente observada. [O resumo atualizado do estudo está no arXiv](https://arxiv.org/abs/2603.28592).
 
-Isso não diz que todo código feito com IA é defeituoso. A maioria dos commits da amostra não trouxe um problema detectado por aqueles analisadores. Também não diz que o código humano é perfeito. A pesquisa mede um subconjunto identificável de contribuições em projetos públicos, e ferramenta estática não percebe todo tipo de defeito.
+Naquele recorte de projetos públicos, a análise estática encontrou problemas em uma parcela dos commits atribuídos a assistentes; não é uma medida de todo código humano ou gerado.
 
 Outro recorte aparece no relatório de manutenção da GitClear. Na análise da empresa, blocos duplicados subiram 81% desde 2023 e linhas classificadas como refatoração caíram de 21% das linhas alteradas em 2022 para 3,8% no acumulado de 2026 até a publicação do relatório. A análise descreve padrões de mudança em repositórios sem atribuir cada linha duplicada à IA. [A GitClear apresenta os dados e o recorte temporal](https://www.gitclear.com/the_ai_code_quality_maintainability_gap).
 
@@ -63,7 +63,7 @@ Para mim, a pergunta prática não é se a ferramenta produziu código bonito. �
 
 ## Sete perguntas antes de chamar de produto
 
-Antes de abrir o acesso para um grupo maior, eu faria cinco perguntas. Não precisa responder com um documento de arquitetura de cinquenta páginas. Precisa haver alguém com respostas e um plano para o que ainda está em aberto.
+Antes de abrir o acesso para um grupo maior, eu faria sete perguntas. Não precisa responder com um documento de arquitetura de cinquenta páginas; precisa haver alguém com respostas e um plano para o que ainda está em aberto.
 
 1. Quem mais tem esse problema e consegue usar a ferramenta sem o autor explicar cada passo?
 2. Já existe algo pronto que faz isso bem o bastante para o caso?
@@ -78,8 +78,6 @@ Se ninguém sabe responder, isso não invalida o protótipo. Indica que a próxi
 ## O que o protótipo não mostra na tela
 
 Uma tela simples esconde decisões que precisam de dono. O login pode estar amarrado à conta pessoal de quem criou o app. O banco pode não ter cópia de segurança. A chave de uma API pode estar no código. Uma resposta errada pode parecer correta porque ninguém compara com o sistema de origem.
-
-{/* TODO Marco: acrescente um exemplo próprio de protótipo ou automação com IA, o que funcionou e o limite que apareceu. */}
 
 Também existe o custo de mudança. Uma ferramenta feita para uma pessoa pode carregar suposições que nunca foram escritas: formato de planilha, nome de coluna, horário em que alguém importa dados. Quando essas suposições mudam, o app pode continuar abrindo enquanto passa a produzir resultado errado. É o tipo de falha que um teste de “a página carregou” não encontra.
 

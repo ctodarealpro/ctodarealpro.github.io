@@ -29,7 +29,7 @@ import Resumo from '../../components/Resumo.astro';
 
 ## A piada virou uma oferta de serviço
 
-No começo, “vibe code cleanup specialist” parecia uma piada de rede social. Depois, a TechCrunch ouviu profissionais descrevendo uma necessidade recorrente: revisar e arrumar código que foi criado com ferramentas de vibe coding. A reportagem cita um mercado de trabalho com esse nome e registra a visão de engenheiros de que a IA é útil para protótipos, mas precisa de revisão humana antes de sustentar um produto. [A matéria da TechCrunch acompanha essa mudança](https://techcrunch.com/2025/09/14/vibe-coding-has-turned-senior-devs-into-ai-babysitters-but-they-say-its-worth-it/).
+No começo, “vibe code cleanup specialist” parecia uma piada de rede social. Depois, a TechCrunch ouviu profissionais descrevendo uma necessidade recorrente: revisar e arrumar código criado com ferramentas de vibe coding. A reportagem cita um mercado de trabalho com esse nome e a visão de engenheiros de que protótipos precisam de revisão antes de sustentar um produto. Cargo novo, checklist antigo. [A matéria da TechCrunch acompanha essa mudança](https://techcrunch.com/2025/09/14/vibe-coding-has-turned-senior-devs-into-ai-babysitters-but-they-say-its-worth-it/).
 
 Um exemplo mais direto é o serviço Slopfix. Segundo a [TechRadar](https://www.techradar.com/pro/this-software-team-will-charge-you-usd10-000-a-week-to-remove-all-ai-generated-code-from-your-systems-and-use-ai-to-do-it), a equipe anuncia até US$ 10 mil por uma semana de trabalho para revisar e reduzir código, com pagamento ligado ao alvo de redução combinado. A proposta inclui ajuda de ferramentas de IA. É uma oferta comercial específica, sem dizer quanto o serviço já faturou ou quantos clientes tem.
 
@@ -39,9 +39,9 @@ Eu não tomaria um serviço chamativo como prova de que haverá uma nova profiss
 
 Em software, o desafio não é só encontrar um erro óbvio. É entender se aquele código funciona no sistema existente, se lida com dados de forma segura, se o custo se mantém quando o uso aumenta e se outra pessoa consegue dar manutenção.
 
-Um preprint no arXiv analisou 302,6 mil commits atribuídos a assistentes de programação em 6.299 repositórios públicos. Na amostra, entre 7,5% e 14,8% dos commits de cada assistente introduziram pelo menos um problema detectável por análise estática. Dos problemas acompanhados, 22,7% ainda estavam no repositório na versão mais recente analisada. O estudo não compara a qualidade geral de toda programação humana e não cobre código sem metadados explícitos de autoria por IA. [Os autores detalham o método e os limites no arXiv](https://arxiv.org/abs/2603.28592).
+Na parte 3 da série, já mostrei o estudo de 302,6 mil commits atribuídos a assistentes de programação. O recorte ajuda a entender por que problemas detectáveis podem continuar no projeto depois que o código compila.
 
-O dado pede cuidado dos dois lados. Nem todo commit de IA causou um problema, e a pesquisa não diz que um desenvolvedor humano nunca deixa dívida. Ela aponta que defeitos detectáveis podem permanecer e que precisamos olhar para a manutenção depois da geração.
+O CEVIU/Boreal também aponta a lacuna entre gerar código e entender engenharia: concorrência, caching e fluxo de dados seguem exigindo leitura e julgamento técnico. [Leia o texto sobre correção de bugs em slopware](https://ceviu.com.br/newsletter/ceviu-web-dev/ia-nao-o-deixara-rico-mas-a-correcao-de-bugs-em-slopware-gerado-por-ia-sim).
 
 Uma pessoa que só lê o código procurando nomes de variáveis estranhos não vai encontrar todos os problemas. Ela precisa conhecer o comportamento esperado, os dados, os limites e o custo de operação. É por isso que contexto vale mais que a pose de “especialista em prompts”.
 
@@ -51,9 +51,7 @@ Um estudo de 2026 avaliou o GPT 5.2 em 20 problemas de pórticos usando três pr
 
 Outro estudo de análise de vigas começou com oito problemas e avaliou o Llama 3.3 70B Instruct. O modelo sem o fluxo de agente não foi confiável o bastante para aplicações de engenharia. Os autores então combinaram exemplos específicos, geração de código para OpenSeesPy e execução automática. O agente passou de 99% de confiabilidade no conjunto de referência, com resultados altos também em três tarefas adicionais. A amostra é pequena e construída para um tipo definido de análise. [O artigo descreve o benchmark, o agente e os resultados](https://arxiv.org/abs/2507.02938).
 
-Esse resultado não sustenta a frase “IA não calcula estrutura” nem a frase “basta dar ferramentas que ela calcula tudo”. O contraste mostra que modelo sozinho, ferramenta, exemplos e validação formam um sistema diferente. Para um cálculo com consequência real, o resultado ainda precisa ser conferido por profissional habilitado e tratado dentro das normas aplicáveis.
-
-Também não vou usar um acidente ou erro de obra como argumento. Não tenho uma fonte confirmada para afirmar que isso ocorreu por causa de IA, e não é preciso inventar um caso grave para explicar por que conferência importa.
+O contraste mostra que modelo, ferramenta, exemplos e validação formam um sistema; para um cálculo com consequência real, o resultado precisa ser conferido por profissional habilitado e tratado dentro das normas aplicáveis.
 
 ## A responsabilidade não mudou de dono
 
