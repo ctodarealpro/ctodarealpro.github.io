@@ -21,8 +21,8 @@ const total = Math.max(...parts.map((post) => post.parte), current.data.parte ??
       const live = post?.visible;
       return (
         <li aria-current={number === current.data.parte ? 'page' : undefined}>
-          {live ? <a href={`/blog/${post!.id}/`}>Parte {number}: {post!.title}</a> :
-            number === current.data.parte ? `Parte ${number}: ${current.data.title}` :
+          {number === current.data.parte ? <strong>Parte {number}: {current.data.title}</strong> :
+            live ? <a href={`/blog/${post!.id}/`}>Parte {number}: {post!.title}</a> :
             <span>Parte {number}: Em breve</span>}
           {post && !live && <small> · {formatDate(post.date)}</small>}
         </li>
@@ -36,7 +36,11 @@ const total = Math.max(...parts.map((post) => post.parte), current.data.parte ??
   .post-series { margin: 42px 0; padding: 24px; border: 1px solid var(--border-2); border-radius: 16px; }
   .post-series h2 { margin: 0; }
   .post-series p { margin: 6px 0 14px; color: var(--muted); }
-  .post-series ol { margin: 0; padding-left: 22px; }
+  .post-series ol { margin: 0; padding: 0; list-style: none; }
+  .post-series li { padding-left: 12px; border-left: 3px solid transparent; }
+  .post-series li[aria-current] { border-left-color: var(--accent); }
+  .post-series a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+  .post-series a:hover { color: var(--accent-hover); }
   .post-series li + li { margin-top: 8px; }
   .post-series small { color: var(--muted); }
 </style>

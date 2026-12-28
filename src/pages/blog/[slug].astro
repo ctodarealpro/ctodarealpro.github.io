@@ -20,9 +20,13 @@ export async function getStaticPaths() {
   const posts = await getPosts();
   const allPosts = await getCollection('blog');
   return posts.map((post) => {
-    // "Continue lendo": primeiro os do mesmo tema, depois os mais recentes.
-    const others = posts.filter((p) => p.id !== post.id);
+    // "Continue lendo": a próxima parte da série, depois os do mesmo tema, depois os mais recentes.
+    const next = post.data.serie && post.data.parte
+      ? posts.find((p) => p.data.serie === post.data.serie && p.data.parte === post.data.parte! + 1)
+      : undefined;
+    const others = posts.filter((p) => p.id !== post.id && p.id !== next?.id);
     const related = [
+      ...(next ? [next] : []),
       ...others.filter((p) => p.data.tag === post.data.tag),
       ...others.filter((p) => p.data.tag !== post.data.tag),
     ].slice(0, 2);
@@ -184,10 +188,10 @@ const jsonLd = {
     <div class="prose">
       <Content />
     </div>
-    <div class="container prose"><PostFaq faq={data.faq ?? []} /></div>
+    <div class="prose post-extra"><PostFaq faq={data.faq ?? []} /></div>
   </article>
 
-  <div class="container"><PostSeries current={post} posts={seriesPosts} /></div>
+  <div class="post-column"><PostSeries current={post} posts={seriesPosts} /></div>
 
   <div class="share">
     <span class="share__label" id="compartilhar">Compartilhe este artigo</span>
@@ -491,6 +495,18 @@ const jsonLd = {
 
   .share__status:empty {
     display: none;
+  }
+
+  /* FAQ e caixa da série, alinhados à coluna do texto */
+  .post-extra {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .post-column {
+    max-width: calc(var(--article-width) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: 0 var(--gutter);
   }
 
   /* Bio */
