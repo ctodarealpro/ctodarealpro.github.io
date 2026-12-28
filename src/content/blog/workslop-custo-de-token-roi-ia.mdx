@@ -1,0 +1,110 @@
+---
+title: 'Workslop: o trabalho que parece pronto e sobra para o colega'
+description: 'Token consumido não é resultado. Entenda o custo do workslop, como ele pesa na confiança da equipe e quais métricas ajudam a avaliar o retorno da IA.'
+date: 2027-01-12
+tag: Liderança
+featured: false
+draft: false
+serie: "Slop: contexto, critério e responsabilidade"
+parte: 2
+faq:
+  - pergunta: O que é workslop?
+    resposta: É um material com aparência de pronto, muitas vezes feito com IA, que não resolve a tarefa e transfere para outra pessoa o trabalho de conferir, completar ou refazer.
+  - pergunta: Como identificar workslop?
+    resposta: Procure conclusões sem evidência, arquivos sem contexto, recomendações que não cabem na decisão e entregas que exigem que o destinatário reconstrua o pedido original.
+  - pergunta: Consumo de tokens serve como métrica de ROI?
+    resposta: Não sozinho. Tokens mostram uso e podem ajudar a estimar custo, mas não dizem se uma tarefa foi concluída, aceita ou se reduziu retrabalho.
+  - pergunta: Como criar uma regra simples para o time?
+    resposta: Defina quais tarefas podem usar IA, quem revisa antes de enviar, como sinalizar uso relevante e qual é o limite de gasto. Depois acompanhe qualidade, retrabalho e tempo até a decisão.
+---
+
+import Resumo from '../../components/Resumo.astro';
+
+<Resumo>
+- Workslop é uma entrega com aparência de pronta que deixa o raciocínio e a limpeza para quem recebe.
+- Em uma pesquisa com 1.150 trabalhadores de escritório nos Estados Unidos, 40% disseram ter recebido workslop no mês anterior.
+- Tokens medem consumo. Não medem se o trabalho foi aceito, se alguém precisou refazer ou se a decisão ficou melhor.
+- O time precisa combinar qualidade esperada, responsabilidade, transparência e um teto de gasto.
+</Resumo>
+
+## O relatório está bonito. E agora?
+
+Em dezembro recebi três e-mails da mesma pessoa em cinco dias, todos às 17h29. O último chegou num domingo e começava com “espero que esteja bem!”. O primeiro dizia que tinha uma oportunidade que se encaixava perfeitamente no segmento da minha empresa, sem dizer qual era a oportunidade nem qual era o segmento. O nome da YouDeserve veio colado com o slogan e até com o emoji de coração, do jeito que aparece no perfil. Ninguém tinha lido nada sobre a gente.
+
+Esse e-mail veio de fora da empresa, mas é parente do workslop que acontece dentro. A mensagem parece pronta para mim e deixa comigo o trabalho de descobrir o que a pessoa realmente quer oferecer. Em vez de um relatório para refazer, é uma conversa que começa sem contexto.
+
+BetterUp Labs e Stanford Social Media Lab chamaram esse tipo de entrega de workslop. A definição deles é conteúdo gerado por IA que parece ter substância, mas não a tem, e deixa o pensamento ou a limpeza para o colega. Pode ser um relatório, um resumo, uma apresentação ou código sem contexto. [A pesquisa e os dados estão reunidos pela BetterUp](https://www.betterup.com/workslop).
+
+O problema não começou com IA. Sempre houve relatório ruim, e-mail confuso e apresentação que ocupa a reunião inteira sem ajudar a decidir. A diferença é que agora dá para produzir esse material mais rápido e em mais formatos. A velocidade de saída aumenta. O custo de conferir continua com alguém.
+
+Tem também uma newsletter que me cumprimenta todo mês assim: “Olá, , espero que você esteja bem!”. O espaço entre as vírgulas é onde deveria estar o meu nome. Contei seis edições seguidas, de julho a dezembro, e ninguém do outro lado percebeu.
+
+A frase “espero que esteja bem” sozinha não prova nada. Gente de verdade, como advogada e cliente, também escreve assim. O problema é quando o resto da mensagem serviria para qualquer pessoa. Aí o destinatário precisa descobrir se existe uma proposta concreta no meio do texto genérico.
+
+## Quanto custa uma entrega que parece pronta
+
+Em setembro de 2025, BetterUp e Stanford Social Media Lab fizeram uma pesquisa online com 1.150 trabalhadores de escritório em tempo integral nos Estados Unidos. Quarenta por cento disseram ter recebido workslop no mês anterior. A estimativa foi de cerca de 1 hora e 56 minutos para lidar com cada ocorrência e US$ 186 mensais por pessoa em tempo perdido, segundo o cálculo dos pesquisadores. Os resultados se limitam aos autorrelatos desse grupo americano. [A Axios resume os dados e deixa clara a base da estimativa](https://www.axios.com/2025/09/24/ai-workslop-workplace-efficiency-study).
+
+O custo que aparece na planilha é só uma parte. Na mesma pesquisa, 54% dos destinatários passaram a ver quem enviou o material como menos criativo, 49% como menos confiável e 42% como menos digno de confiança. Isso não prova que todo conteúdo feito com IA prejudica relações. Descreve a percepção relatada depois de receber workslop.
+
+É fácil olhar para uma entrega ruim e concluir que a pessoa foi preguiçosa. Às vezes foi isso. Mas também pode haver uma meta de uso sem instruções, um prazo impossível ou a crença de que mostrar um arquivo com cara profissional é o mesmo que concluir a tarefa. Corrigir só a pessoa sem olhar o processo costuma deixar a causa intacta.
+
+## Quando o uso vira a meta
+
+Tokens são uma unidade de consumo dos modelos. Em geral, mais tokens significam mais entrada e saída processadas e podem aumentar a conta. Por isso, acompanhar consumo ajuda a entender custo e capacidade. Mas algumas empresas começaram a tratar o volume usado como evidência de adoção ou produtividade, até com rankings internos.
+
+Esse comportamento ganhou o apelido de tokenmaxxing. A IBM descreve o termo como incentivo para as pessoas maximizarem o uso de tokens para demonstrar experimentação e adoção. [A explicação da IBM](https://www.ibm.com/think/topics/tokenmaxxing) também ajuda a separar uso de valor.
+
+O DORA relata casos de desenvolvedores rodando agentes em tarefas sem utilidade só para calibrar gastos ou subir em rankings. A organização relaciona o fenômeno à Lei de Goodhart: quando uma medida vira alvo, deixa de funcionar bem como medida. Se a equipe é premiada por gastar, ela aprende a gastar. Isso não responde se entregou algo que alguém precisava. [O DORA discute esse risco e o custo de uso](https://dora.dev/insights/finding-balance-in-the-era-of-tokenmaxxing/).
+
+Uma métrica pode começar como um atalho razoável. Se quase ninguém usa a ferramenta, talvez olhar para adoção ajude a achar o bloqueio. Mas, quando o número vira meta de desempenho, ele muda o comportamento. A empresa pode acabar celebrando chamadas ao modelo e ignorando horas de retrabalho.
+
+## Um caso caro de revisão que faltou
+
+O caso da Deloitte na Austrália ajuda a enxergar o que está em jogo quando a revisão falha. A empresa concordou em devolver a última parcela de um contrato de aproximadamente A$ 440 mil por uma revisão entregue ao governo australiano. A versão anterior tinha referências e uma citação judicial incorretas. O relatório revisado revelou o uso de uma cadeia de ferramentas com Azure OpenAI GPT 4o em parte do trabalho. A devolução cobriu apenas a última parcela. [A Associated Press registrou os detalhes e a moeda](https://apnews.com/article/ab54858680ffc4ae6555b31c8fb987f3).
+
+Não é correto resumir isso como “IA escreveu o relatório e deu errado”. Houve trabalho humano, contrato, revisão e uma versão corrigida. O caso mostra uma questão de prestação de contas: se a empresa aceita uma ferramenta no processo, alguém ainda precisa conferir as fontes, a análise e o que vai ser entregue ao cliente.
+
+Esse tipo de revisão tem custo. Só que o custo de não revisar também existe, e pode aparecer depois como perda de confiança, decisão ruim ou retrabalho. Um orçamento de IA que não inclui revisão está incompleto.
+
+## Métricas que ajudam a tomar decisão
+
+Antes de criar um painel, eu tentaria responder a uma pergunta simples: o que conta como tarefa concluída e aceita? Sem uma definição, a equipe vai comparar números que não medem a mesma coisa.
+
+| Métrica de vaidade | Métrica que ajuda |
+|---|---|
+| Tokens consumidos | Custo por tarefa concluída e aceita |
+| Quantidade de textos gerados | Percentual de entregas que exigem retrabalho |
+| Velocidade para criar o primeiro rascunho | Tempo entre o pedido e uma decisão útil |
+| Número de pessoas com acesso | Uso recorrente em tarefas com resultado verificável |
+
+Essas medidas também têm limites. “Aceita” pode significar que a pessoa não teve tempo de contestar. O tempo até uma decisão depende de outras áreas. A taxa de retrabalho precisa de uma definição estável. Mesmo assim, olhar para o caminho completo é melhor do que tratar consumo como resultado.
+
+Eu acompanharia um processo pequeno primeiro. Quanto custa hoje? Quanto tempo leva? Quantas vezes o material volta? O que muda quando entra IA? A resposta pode ser que a ferramenta economiza tempo em uma etapa, mas exige mais revisão em outra. Esse dado ainda é útil para escolher onde usar.
+
+## O papel do CTO
+
+O CTO precisa ligar a conta do fornecedor ao custo da operação. A fatura de tokens não inclui automaticamente revisão, integração, treinamento, armazenamento de dados nem o tempo de quem recebe uma entrega ruim.
+
+Também precisa evitar fazer do uso uma competição. Uma equipe que está descobrindo onde a IA ajuda pode ter motivos para experimentar. Mas ranking individual de consumo tende a premiar volume e deixa a qualidade fora da conta. O CIO discute o risco de métricas de adoção que passam a orientar o comportamento e empurram o retorno de negócio para segundo plano. [A análise do CIO sobre tokenmaxxing](https://www.cio.com/article/4178320/tokenmaxxing-when-ai-adoption-metrics-go-bad.html) é um bom contraponto ao painel que só mostra atividade.
+
+Eu separaria as tarefas. Um modelo mais caro pode ajudar a planejar, comparar alternativas e mapear riscos. Um mais simples pode executar etapas repetitivas, com limites e exemplos claros. É o meu padrão em alguns trabalhos. Ainda assim, eu conto o custo de execução e de revisão, e comparo com o que a equipe fazia antes.
+
+## Como barrar o workslop
+
+1. Combine quando usar IA e quando a pessoa deve fazer a tarefa diretamente, especialmente se o contexto estiver incompleto ou a consequência for alta.
+2. Defina quem responde pelo conteúdo enviado. O nome no e-mail é de uma pessoa, mesmo quando o rascunho veio de um modelo.
+3. Peça que a pessoa sinalize onde usou IA quando isso ajudar quem recebe a conferir ou continuar o trabalho.
+4. Estabeleça um teto de gasto por equipe e uma forma de pedir exceção com justificativa.
+5. Meça retrabalho e aceitação com uma regra comum, além de olhar custo e tempo.
+6. Dê ao destinatário um jeito simples de apontar o contexto que faltou, sem acusar quem enviou.
+
+No meu time, eu não quero que alguém esconda o uso para evitar julgamento. Quero que a gente consiga discutir o que funcionou, o que não funcionou e quem faz a última conferência. Sem isso, a organização aprende menos justamente quando está pagando para experimentar.
+
+## Como posso ajudar
+
+Se o uso de IA está crescendo e o custo por tarefa ainda é um palpite, posso ajudar a desenhar as métricas e limites para um piloto. [Vamos conversar](/#contato).
+
+## A série continua
+
+O próximo texto é sobre [slopware e os limites do vibe coding](/blog/slopware-vibe-coding-limites/). O primeiro foi sobre [AI slop e conteúdo](/blog/ai-slop-conteudo-autentico/), e a série termina com [o trabalho de revisar e consertar](/blog/corrigir-slop-ia-oportunidade-2027/).

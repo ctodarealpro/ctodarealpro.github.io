@@ -1,0 +1,101 @@
+---
+title: 'Quem conserta o slop: a oportunidade de 2027 para quem tem base técnica'
+description: 'Quanto mais código e conteúdo saem de modelos, mais importa saber conferir. Veja o trabalho de revisão, o que estudos de engenharia mostram e como se preparar.'
+date: 2027-01-26
+tag: Liderança
+featured: false
+draft: false
+serie: "Slop: contexto, critério e responsabilidade"
+parte: 4
+faq:
+  - pergunta: O que faz quem corrige código de IA?
+    resposta: Entende o problema, verifica o comportamento, identifica riscos, reduz duplicação e deixa testes e documentação suficientes para outra pessoa manter o sistema.
+  - pergunta: A IA pode fazer cálculo estrutural?
+    resposta: Modelos podem ajudar a montar análises e gerar código, mas estudos pequenos mostram resultados que variam conforme a ferramenta, os exemplos e a validação. Um profissional habilitado precisa conferir e assumir a responsabilidade técnica.
+  - pergunta: O que estudar em 2027?
+    resposta: Aprenda fundamentos da sua área, leitura crítica, testes, segurança, uso de ferramentas de IA e como comparar resultados com referências confiáveis.
+  - pergunta: Preciso ser desenvolvedor para trabalhar com isso?
+    resposta: Não. Profissionais de várias áreas podem revisar tarefas apoiadas por IA, desde que tenham conhecimento do domínio, critérios claros e treinamento para reconhecer limites.
+---
+
+import Resumo from '../../components/Resumo.astro';
+
+<Resumo>
+- Já existe serviço cobrando pela revisão e redução de código gerado com IA.
+- Em software e engenharia, estudos pequenos mostram que contexto, exemplos, execução e conferência alteram bastante o resultado.
+- A responsabilidade profissional continua com quem aprova e assina o trabalho.
+- Em 2027, uma boa preparação combina fundamento da área, revisão, testes e habilidade para orientar ferramentas.
+</Resumo>
+
+## A piada virou uma oferta de serviço
+
+No começo, “vibe code cleanup specialist” parecia uma piada de rede social. Depois, a TechCrunch ouviu profissionais descrevendo uma necessidade recorrente: revisar e arrumar código que foi criado com ferramentas de vibe coding. A reportagem cita um mercado de trabalho com esse nome e registra a visão de engenheiros de que a IA é útil para protótipos, mas precisa de revisão humana antes de sustentar um produto. [A matéria da TechCrunch acompanha essa mudança](https://techcrunch.com/2025/09/14/vibe-coding-has-turned-senior-devs-into-ai-babysitters-but-they-say-its-worth-it/).
+
+Um exemplo mais direto é o serviço Slopfix. Segundo a [TechRadar](https://www.techradar.com/pro/this-software-team-will-charge-you-usd10-000-a-week-to-remove-all-ai-generated-code-from-your-systems-and-use-ai-to-do-it), a equipe anuncia até US$ 10 mil por uma semana de trabalho para revisar e reduzir código, com pagamento ligado ao alvo de redução combinado. A proposta inclui ajuda de ferramentas de IA. É uma oferta comercial específica, sem dizer quanto o serviço já faturou ou quantos clientes tem.
+
+Eu não tomaria um serviço chamativo como prova de que haverá uma nova profissão para milhões de pessoas. Mas ele mostra uma necessidade que já conhecemos: alguém precisa entender o que foi gerado, decidir o que manter e responder pelo resultado.
+
+## A parte difícil é conferir no contexto
+
+Em software, o desafio não é só encontrar um erro óbvio. É entender se aquele código funciona no sistema existente, se lida com dados de forma segura, se o custo se mantém quando o uso aumenta e se outra pessoa consegue dar manutenção.
+
+Um preprint no arXiv analisou 302,6 mil commits atribuídos a assistentes de programação em 6.299 repositórios públicos. Na amostra, entre 7,5% e 14,8% dos commits de cada assistente introduziram pelo menos um problema detectável por análise estática. Dos problemas acompanhados, 22,7% ainda estavam no repositório na versão mais recente analisada. O estudo não compara a qualidade geral de toda programação humana e não cobre código sem metadados explícitos de autoria por IA. [Os autores detalham o método e os limites no arXiv](https://arxiv.org/abs/2603.28592).
+
+O dado pede cuidado dos dois lados. Nem todo commit de IA causou um problema, e a pesquisa não diz que um desenvolvedor humano nunca deixa dívida. Ela aponta que defeitos detectáveis podem permanecer e que precisamos olhar para a manutenção depois da geração.
+
+Uma pessoa que só lê o código procurando nomes de variáveis estranhos não vai encontrar todos os problemas. Ela precisa conhecer o comportamento esperado, os dados, os limites e o custo de operação. É por isso que contexto vale mais que a pose de “especialista em prompts”.
+
+## Em estruturas, os resultados mudam com a ferramenta e o fluxo
+
+Um estudo de 2026 avaliou o GPT 5.2 em 20 problemas de pórticos usando três programas de análise estrutural. No benchmark, a precisão média foi de 18% no OpenSees e 0% no SAP2000 e no ETABS. O artigo também mede a execução dos scripts: em parte dos casos, o código executava sem que o resultado estivesse correto. O estudo é um preprint, tem um conjunto delimitado de problemas e não representa todas as formas de usar esses programas. [O resumo e a versão integral estão no arXiv](https://arxiv.org/abs/2604.09866).
+
+Outro estudo de análise de vigas começou com oito problemas e avaliou o Llama 3.3 70B Instruct. O modelo sem o fluxo de agente não foi confiável o bastante para aplicações de engenharia. Os autores então combinaram exemplos específicos, geração de código para OpenSeesPy e execução automática. O agente passou de 99% de confiabilidade no conjunto de referência, com resultados altos também em três tarefas adicionais. A amostra é pequena e construída para um tipo definido de análise. [O artigo descreve o benchmark, o agente e os resultados](https://arxiv.org/abs/2507.02938).
+
+Esse resultado não sustenta a frase “IA não calcula estrutura” nem a frase “basta dar ferramentas que ela calcula tudo”. O contraste mostra que modelo sozinho, ferramenta, exemplos e validação formam um sistema diferente. Para um cálculo com consequência real, o resultado ainda precisa ser conferido por profissional habilitado e tratado dentro das normas aplicáveis.
+
+Também não vou usar um acidente ou erro de obra como argumento. Não tenho uma fonte confirmada para afirmar que isso ocorreu por causa de IA, e não é preciso inventar um caso grave para explicar por que conferência importa.
+
+## A responsabilidade não mudou de dono
+
+Em uma equipe, o rascunho pode ser do modelo, do fornecedor ou de alguém que está aprendendo. A responsabilidade de decidir se ele pode ser usado continua com pessoas e organizações.
+
+Isso aparece em várias profissões. Uma analista pode usar IA para resumir uma planilha, mas precisa conferir se os filtros preservaram as exceções. Um advogado pode pedir uma primeira organização de documentos, mas deve verificar citações e contexto. Uma pessoa de engenharia pode gerar código para um programa de cálculo, mas tem de verificar se o modelo representa a estrutura descrita.
+
+Esse trabalho de revisão não é só apontar erro. Inclui escolher a pergunta certa, descobrir o que ficou fora, comparar com uma referência e registrar a decisão. Em alguns casos, o melhor resultado é pedir uma nova versão. Em outros, é guardar o rascunho e fazer a análise de outra forma.
+
+## Dois caminhos para se preparar em 2027
+
+Quem já tem base técnica pode começar por deixar o próprio julgamento mais explícito. Escreva critérios de revisão, monte testes para os erros que aparecem com frequência e transforme rotinas repetidas em uma habilidade documentada. Isso ajuda a ferramenta e também ajuda outra pessoa da equipe a conferir o resultado.
+
+Quem está começando precisa aprender o fundamento antes de delegar o raciocínio inteiro. Se quer trabalhar com código, pratique ler, executar, testar e corrigir programas pequenos. Se quer trabalhar com dados, aprenda como a informação foi coletada e como identificar uma comparação ruim. Use IA para fazer perguntas, explicar alternativas e criar exercícios. Depois, refaça à mão o que precisa saber avaliar.
+
+Nos dois caminhos, vale aprender a trabalhar com referências. Um bom fluxo registra de onde veio uma afirmação, qual ferramenta gerou um resultado e quem revisou. Isso é especialmente importante quando outra pessoa vai usar o material para tomar uma decisão.
+
+Também é útil saber falar de custo. Um modelo mais caro pode ajudar a planejar um problema difícil. Um modelo mais simples pode executar etapas claras. Esse arranjo só faz sentido quando alguém mede o custo completo e consegue comparar o resultado. Eu uso essa divisão em alguns trabalhos, mas não trato como regra universal.
+
+## O papel do CTO
+
+O CTO precisa montar um ambiente em que revisão seja trabalho reconhecido, não uma etapa invisível que alguém faz depois do expediente. Isso inclui reservar tempo, definir o que precisa de aprovação técnica e limitar a autonomia de ferramentas conforme o risco.
+
+Também precisa evitar a concentração do conhecimento em uma pessoa que “sabe promptar”. Se só uma pessoa entende o fluxo, a organização não consegue auditar nem manter o que usa. Documentação, testes e exemplos transformam parte desse conhecimento em prática compartilhada.
+
+Existe uma oportunidade para quem sabe revisar, mas ela não depende de um cargo da moda. A base técnica, a experiência de domínio e a capacidade de explicar uma decisão já eram valiosas. Com mais material gerado, essas capacidades podem aparecer em mais tarefas e profissões.
+
+## Como evitar o slop no trabalho técnico
+
+1. Peça que a ferramenta registre as premissas e as fontes usadas.
+2. Execute testes e compare o resultado com uma solução conhecida antes de ampliar o uso.
+3. Revise segurança, acesso e dados junto com a funcionalidade.
+4. Documente as decisões e os limites que a próxima pessoa precisa conhecer.
+5. Defina quem aprova a entrega e quem assume suporte depois da publicação.
+6. Meça o custo de uso e revisão por tarefa concluída, além do volume produzido.
+
+Se eu resumisse a série em um roteiro curto, seria este: dê contexto, traga referência, confira o resultado e nomeie quem responde. A geração pode ficar mais barata. O trabalho de entender o que vale usar continua exigindo gente preparada.
+
+## Como posso ajudar
+
+Se você quer decidir onde a IA pode entrar no trabalho da equipe e o que precisa de revisão humana, posso ajudar a montar esse processo. [Vamos conversar](/#contato).
+
+## A série completa
+
+Leia [AI slop e conteúdo](/blog/ai-slop-conteudo-autentico/), [workslop e custo de tokens](/blog/workslop-custo-de-token-roi-ia/) e [slopware e vibe coding](/blog/slopware-vibe-coding-limites/).
