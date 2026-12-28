@@ -91,13 +91,13 @@ Os posts publicados servem de modelo, por exemplo `src/content/blog/qual-ia-usar
 
 ### Agendar publicação
 
-Use `draft: false` e informe a data futura em `date`. O workflow `.github/workflows/rebuild-scheduled-posts.yml` chama o build hook da Netlify todo dia às 07:00 no horário de São Paulo. Para ativar:
+Use `draft: false` e informe a data futura em `date`. O workflow `.github/workflows/deploy.yml`, o mesmo que publica a cada push na `main`, também roda todo dia às 07:17 no horário de São Paulo (10:17 UTC) e gera o site de novo. Não precisa de secret nem de configuração extra.
 
-1. Na Netlify, crie um build hook para a branch de produção.
-2. No GitHub, abra **Settings → Secrets and variables → Actions** e crie o secret `NETLIFY_BUILD_HOOK_URL` com a URL do hook.
-3. Confirme que o workflow está habilitado e teste com **Actions → Rebuild scheduled posts → Run workflow**.
+Posts com data futura ficam fora dos caminhos estáticos, listagens, RSS e sitemap até o build do dia de publicação. Pontos de atenção:
 
-Sem o secret, o workflow termina com erro e não dispara build. Posts com data futura ficam fora dos caminhos estáticos, listagens, RSS e sitemap até o rebuild do dia de publicação.
+- O agendamento só vale depois que o post e o workflow estão na `main`.
+- O GitHub pode atrasar execuções agendadas. Para publicar na hora, use **Actions → Publicar no GitHub Pages → Run workflow**.
+- Em repositório público, o GitHub desativa workflows agendados após 60 dias sem atividade no repositório. Se isso acontecer, reative na aba **Actions**.
 
 ### FAQ e séries
 
