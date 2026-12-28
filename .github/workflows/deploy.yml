@@ -1,9 +1,12 @@
-# Publica o site no GitHub Pages a cada push na branch main.
+# Publica o site no GitHub Pages a cada push na branch main e uma vez por dia, para liberar posts agendados.
 name: Publicar no GitHub Pages
 
 on:
   push:
     branches: [main]
+  schedule:
+    # 10:17 UTC = 07:17 em São Paulo. Gera o site de novo para publicar os posts com a data de hoje.
+    - cron: '17 10 * * *'
   workflow_dispatch:
 
 permissions:

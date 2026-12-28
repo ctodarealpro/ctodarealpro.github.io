@@ -17,6 +17,14 @@ function contentDates() {
       const head = readFileSync(`${dir}/${file}`, 'utf8').split('---')[1] ?? '';
       if (/^draft:\s*true/m.test(head)) continue;
       const pick = (key) => head.match(new RegExp(`^${key}:\\s*['"]?([0-9-]{10})`, 'm'))?.[1];
+      const publicationDate = pick('date');
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Sao_Paulo',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).format(new Date());
+      if (!publicationDate || publicationDate > parts) continue;
       const date = pick('updated') ?? pick('date');
       if (date) dates.set(`https://ctodareal.pro${prefix}${file.replace(/\.mdx?$/, '')}/`, date);
     }

@@ -7,6 +7,10 @@ import PostCard from '../../components/PostCard.astro';
 import ContactBlock from '../../components/ContactBlock.astro';
 import marco from '../../assets/marco-pb.jpg';
 import { getPosts, formatDate, readingTime, tagHref, type Post } from '../../lib/blog';
+import { getCollection } from 'astro:content';
+import { isPublished, isScheduled } from '../../lib/blog';
+import PostFaq from '../../components/PostFaq.astro';
+import PostSeries from '../../components/PostSeries.astro';
 import { SITE } from '../../lib/site';
 import { aiLinks, shareLinks, withUtm } from '../../lib/share';
 import BrandIcon from '../../components/BrandIcon.astro';
@@ -14,6 +18,7 @@ import { BLOG_ID, authorNode, breadcrumb } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
+  const allPosts = await getCollection('blog');
   return posts.map((post) => {
     // "Continue lendo": primeiro os do mesmo tema, depois os mais recentes.
     const others = posts.filter((p) => p.id !== post.id);
@@ -21,12 +26,21 @@ export async function getStaticPaths() {
       ...others.filter((p) => p.data.tag === post.data.tag),
       ...others.filter((p) => p.data.tag !== post.data.tag),
     ].slice(0, 2);
-    return { params: { slug: post.id }, props: { post, related } };
+    const seriesPosts = post.data.serie ? allPosts
+      .filter((p) => p.data.serie === post.data.serie && p.data.parte)
+      .map((p) => ({
+        id: p.id,
+        title: p.data.title,
+        date: p.data.date,
+        parte: p.data.parte!,
+        visible: !import.meta.env.PROD || isPublished(p),
+      })) : [];
+    return { params: { slug: post.id }, props: { post, related, seriesPosts } };
   });
 }
 
-type Props = { post: Post; related: Post[] };
-const { post, related } = Astro.props;
+type Props = { post: Post; related: Post[]; seriesPosts: Array<{ id: string; title: string; date: Date; parte: number; visible: boolean }> };
+const { post, related, seriesPosts } = Astro.props;
 const { data } = post;
 const { Content } = await render(post);
 const minutes = readingTime(post.body);
@@ -66,6 +80,14 @@ const jsonLd = {
       ['Blog', `${SITE.url}/blog/`],
       [data.title, url],
     ]),
+    ...(data.faq?.length ? [{
+      '@type': 'FAQPage',
+      mainEntity: data.faq.map((item) => ({
+        '@type': 'Question',
+        name: item.pergunta,
+        acceptedAnswer: { '@type': 'Answer', text: item.resposta },
+      })),
+    }] : []),
   ],
 };
 ---
@@ -123,6 +145,7 @@ const jsonLd = {
           </div>
         </div>
       </div>
+      {!import.meta.env.PROD && isScheduled(post) && <p class="post-scheduled">Agendado para {formatDate(data.date)}</p>}
 
       <div class="ai-sum">
         <p class="ai-sum__label" id="resuma-com-ia">Resuma este post com IA:</p>
@@ -161,7 +184,10 @@ const jsonLd = {
     <div class="prose">
       <Content />
     </div>
+    <div class="container prose"><PostFaq faq={data.faq ?? []} /></div>
   </article>
+
+  <div class="container"><PostSeries current={post} posts={seriesPosts} /></div>
 
   <div class="share">
     <span class="share__label" id="compartilhar">Compartilhe este artigo</span>

@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { formatDate, postHref, readingTime, type Post, type Tag } from '../lib/blog';
+import { formatDate, isScheduled, postHref, readingTime, type Post, type Tag } from '../lib/blog';
 
 type Props = {
   /** Sem post, o card mostra os placeholders do design. */
@@ -32,6 +32,7 @@ const Wrapper = post ? 'a' : 'div';
     )
   }
   <span class="tag-label">{post ? post.data.tag : placeholderTag}</span>
+  {post && !import.meta.env.PROD && isScheduled(post) && <span class="post-card__scheduled">Agendado para {formatDate(post.data.date)}</span>}
   <Heading class:list={['post-card__title', `post-card__title--${titleSize}`]}>
     {post ? post.data.title : '[Título do artigo]'}
   </Heading>
@@ -95,4 +96,6 @@ const Wrapper = post ? 'a' : 'div';
     font-size: 14px;
     color: var(--muted);
   }
+
+  .post-card__scheduled { color: var(--accent); font-size: 13px; font-weight: 600; }
 </style>

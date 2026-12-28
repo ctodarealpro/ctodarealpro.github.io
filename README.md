@@ -71,7 +71,7 @@ Mais texto.
 
 Pontos importantes:
 
-- **Rascunhos**: todo post começa como rascunho (`draft: true` é o padrão). Rascunhos aparecem em `npm run dev`, mas ficam fora do site publicado. Para publicar, coloque `draft: false`.
+- **Rascunhos e agendamento**: todo post começa como rascunho (`draft: true` é o padrão). Em produção, só entram posts com `draft: false` e `date` igual ou anterior ao dia atual em `America/Sao_Paulo`. Em `npm run dev`, todos aparecem; posts com data futura mostram o aviso "Agendado para...".
 - **Capa**: guarde a imagem perto do post (por exemplo em `src/content/blog/capas/`) e aponte em `cover`. O Astro otimiza e gera os tamanhos certos. Sem capa, o card mostra o placeholder `[Imagem de capa]`, e o compartilhamento usa a imagem padrão da marca.
 - **Destaque**: o post com `featured: true` vai para o topo de `/blog/`. Sem nenhum marcado, o mais recente fica em destaque.
 - **Tempo de leitura e data** são calculados sozinhos (cerca de 200 palavras por minuto, data no formato "4 de dezembro de 2026").
@@ -88,6 +88,20 @@ Pontos importantes:
   ```
 
 Os posts publicados servem de modelo, por exemplo `src/content/blog/qual-ia-usar-na-empresa-shadow-ai.mdx`. As capas ficam em `src/content/blog/imagens/`, em JPG 16:9 com o assunto centralizado (os cards cortam as laterais).
+
+### Agendar publicação
+
+Use `draft: false` e informe a data futura em `date`. O workflow `.github/workflows/deploy.yml`, o mesmo que publica a cada push na `main`, também roda todo dia às 07:17 no horário de São Paulo (10:17 UTC) e gera o site de novo. Não precisa de secret nem de configuração extra.
+
+Posts com data futura ficam fora dos caminhos estáticos, listagens, RSS e sitemap até o build do dia de publicação. Pontos de atenção:
+
+- O agendamento só vale depois que o post e o workflow estão na `main`.
+- O GitHub pode atrasar execuções agendadas. Para publicar na hora, use **Actions → Publicar no GitHub Pages → Run workflow**.
+- Em repositório público, o GitHub desativa workflows agendados após 60 dias sem atividade no repositório. Se isso acontecer, reative na aba **Actions**.
+
+### FAQ e séries
+
+O frontmatter aceita `faq` como lista de `{ pergunta, resposta }`; o mesmo conteúdo é exibido no fim do artigo e usado no JSON-LD `FAQPage`. Para uma série, use `serie` com o nome comum e `parte` com um inteiro positivo. O bloco de navegação conta as partes encontradas e deixa as ainda não publicadas como "Em breve".
 
 ## Como adicionar um episódio do podcast
 

@@ -17,6 +17,9 @@ const blog = defineCollection({
       coverAlt: z.string().optional(),
       featured: z.boolean().optional(),
       draft: z.boolean().default(true),
+      faq: z.array(z.object({ pergunta: z.string(), resposta: z.string() })).optional(),
+      serie: z.string().optional(),
+      parte: z.number().int().positive().optional(),
     }),
 });
 
