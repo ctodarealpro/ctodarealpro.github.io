@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import { formatDate, isScheduled, postHref, readingTime, type Post, type Tag } from '../lib/blog';
 
 type Props = {
@@ -13,6 +14,14 @@ type Props = {
 
 const { post, placeholderTag, titleSize = 'lg', headingLevel: Heading = 'h3' } = Astro.props;
 const Wrapper = post ? 'a' : 'div';
+
+// Em série, o card mostra a ordem de leitura, ex.: "Série Slop · Parte 1 de 4".
+let serie: string | undefined;
+if (post?.data.serie && post.data.parte) {
+  const parts = await getCollection('blog', (p) => p.data.serie === post.data.serie);
+  const total = Math.max(...parts.map((p) => p.data.parte ?? 0));
+  serie = `Série ${post.data.serie.split(':')[0]} · Parte ${post.data.parte} de ${total}`;
+}
 ---
 
 <Wrapper href={post ? postHref(post) : undefined} class:list={['post-card', { 'post-card--placeholder': !post }]}>
@@ -32,6 +41,7 @@ const Wrapper = post ? 'a' : 'div';
     )
   }
   <span class="tag-label">{post ? post.data.tag : placeholderTag}</span>
+  {serie && <span class="post-card__serie">{serie}</span>}
   {post && !import.meta.env.PROD && isScheduled(post) && <span class="post-card__scheduled">Agendado para {formatDate(post.data.date)}</span>}
   <Heading class:list={['post-card__title', `post-card__title--${titleSize}`]}>
     {post ? post.data.title : '[Título do artigo]'}
@@ -70,6 +80,15 @@ const Wrapper = post ? 'a' : 'div';
 
   div.post-card__cover {
     display: flex;
+  }
+
+  .post-card__serie {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    color: var(--text);
   }
 
   .post-card__title {
