@@ -15,6 +15,7 @@ const blog = defineCollection({
       tag: z.enum(TAGS),
       cover: image().optional(),
       coverAlt: z.string().optional(),
+      coverCredit: z.string().optional(),
       featured: z.boolean().optional(),
       draft: z.boolean().default(true),
       faq: z.array(z.object({ pergunta: z.string(), resposta: z.string() })).optional(),
