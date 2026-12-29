@@ -37,6 +37,7 @@ export const GET: APIRoute = async () => {
     '## Opcional',
     '',
     `- [Base de conhecimento em JSON](${abs('/conhecimento.json')}): texto dos artigos e episódios, serviços e dados do autor.`,
+    `- [Texto completo dos artigos](${abs('/llms-full.txt')}): corpo em Markdown e FAQ de cada post publicado.`,
     `- [RSS do blog](${abs('/rss.xml')})`,
     `- [Sitemap](${abs('/sitemap-index.xml')})`,
     '',

@@ -168,7 +168,7 @@ const jsonLd = {
       </div>
     </header>
 
-    <div class="post-cover">
+    <figure class="post-cover">
       {
         data.cover ? (
           <Image
@@ -183,7 +183,8 @@ const jsonLd = {
           <div class="img-placeholder">[Imagem de capa]</div>
         )
       }
-    </div>
+      {data.coverCredit && <figcaption>{data.coverCredit}</figcaption>}
+    </figure>
 
     <div class="prose">
       <Content />
@@ -368,6 +369,13 @@ const jsonLd = {
     max-width: calc(1040px + 2 * var(--gutter));
     margin: 0 auto;
     padding: 0 var(--gutter);
+  }
+
+  .post-cover figcaption {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.45;
   }
 
   .post-cover img,
