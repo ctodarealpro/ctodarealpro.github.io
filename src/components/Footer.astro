@@ -15,6 +15,7 @@ const year = new Date().getFullYear();
       <li><a href={SITE.instagram}>Instagram</a></li>
     </ul>
     <span>© {year} {SITE.author} · <a href="/privacidade/">Privacidade</a></span>
+    <p class="footer__ai-note">Uso IA para pesquisar, organizar e revisar. As histórias, as opiniões e a decisão de publicar são minhas.</p>
   </div>
 </footer>
 
@@ -54,5 +55,13 @@ const year = new Date().getFullYear();
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+  }
+
+  .footer__ai-note {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--faint);
+    font-size: 12px;
+    line-height: 1.5;
   }
 </style>
